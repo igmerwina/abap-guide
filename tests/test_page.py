@@ -17,5 +17,9 @@ with sync_playwright() as p:
     for i in g.eval_on_selector_all('.view','e=>e.map(x=>x.id.slice(2))'):
         g.goto(U+'#'+i);g.wait_for_timeout(20)
         if g.evaluate('document.documentElement.scrollWidth')>375:fail+=1;print('terlalu lebar',i)
+    c=b.new_context(color_scheme='dark',viewport={'width':375,'height':780});g=c.new_page();g.goto(U)
+    bg=lambda:g.evaluate('getComputedStyle(document.body).backgroundColor')
+    awal=bg();g.click('#tema');terang=bg();g.reload();lagi=bg()
+    if not(awal!='rgb(255, 255, 255)' and terang==lagi=='rgb(255, 255, 255)'):fail+=1;print('tema salah',awal,terang,lagi)
     b.close()
 print('soal:',len(D['cases']),'gagal:',fail,'error konsol:',err);sys.exit(bool(fail or err))

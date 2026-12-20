@@ -22,12 +22,13 @@ code,pre,textarea,.gut{font-variant-ligatures:none!important}
 pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
 pre{background:var(--code);border-radius:6px;padding:16px;margin:0;font-size:15px;line-height:1.55;tab-size:2}pre code{overflow-wrap:normal;white-space:pre}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><script>try{const t=localStorage.getItem("abap-java-tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:8px max(16px,2vw);min-height:60px}
 .top>a{font-family:"Libre Caslon Text",Georgia,serif;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
 .top output{font-size:14px;color:var(--mut);white-space:nowrap}.bar{height:6px;width:min(22vw,200px);background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
 #menu{display:none}
+#tema{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:1px solid var(--line);border-radius:4px}#tema:hover{border-color:var(--teal);color:var(--teal)}#tema .sun,#tema.gelap .moon{display:none}#tema.gelap .sun{display:inline}
 .wrap{display:grid;grid-template-columns:290px minmax(0,1fr)}
 nav{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;border-right:1px solid var(--line);padding:16px 12px 40px 16px}
 nav b{display:block;font-size:14px;font-weight:600;color:var(--teal);margin:20px 0 4px 8px}
@@ -37,9 +38,9 @@ nav a:hover{background:var(--soft)}nav a[aria-current]{background:var(--soft);co
 .done .tick{background:var(--fill);border-color:var(--fill)}.done .tick::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .sq{border-radius:3px}
 #none{font-size:14px;color:var(--mut);padding:8px}
-@media(max-width:900px){#menu{display:inline-flex;padding:8px 12px}.wrap{display:block}nav{display:none;position:fixed;inset:60px 0 0;height:auto;background:var(--bg);z-index:4;border:0}nav.open{display:block}.bar{display:none}#menu{white-space:nowrap}}@media(max-width:600px){.top>a{font-size:0}.top>a::after{content:"Beranda";font-size:16px}}
+@media(max-width:900px){#menu{display:inline-flex;padding:8px 12px}.wrap{display:block}nav{display:none;position:fixed;inset:60px 0 0;height:auto;background:var(--bg);z-index:4;border:0}nav.open{display:block}.bar{display:none}#menu{white-space:nowrap}}@media(max-width:600px){.top{gap:8px}.top>a{font-size:0}.top>a::after{content:"Beranda";font-size:16px}}
 </style>
-<header class="top"><button class="btn alt" id="menu" aria-expanded="false" aria-controls="nav">Daftar bab</button><a href="#mulai">Belajar ABAP dari Java</a><div class="bar" aria-hidden="true"><i id="bar"></i></div><output id="pct">0 dari {{N}} bab</output></header>
+<header class="top"><button class="btn alt" id="menu" aria-expanded="false" aria-controls="nav">Daftar bab</button><a href="#mulai">Belajar ABAP dari Java</a><div class="bar" aria-hidden="true"><i id="bar"></i></div><output id="pct">0 dari {{N}} bab</output><button type="button" id="tema"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header>
 <div class="wrap">
 <nav id="nav" aria-label="Daftar bab"><input id="cari" type="search" placeholder="Cari, misalnya AL11" aria-label="Cari di semua bab"><div id="none" hidden>Tidak ada bab yang cocok.</div><b>Praktik</b><a href="#playground" data-pg><span class="tick sq"></span><span>Playground dan soal kasus nyata</span></a><a href="#cc" data-cc><span class="tick sq"></span><span>Clean code ABAP</span></a>{{NAV}}</nav>
 <main>
@@ -125,6 +126,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CS=JSON.parse($('#cases').textContent);
 const fmt=n=>n.toLocaleString('id-ID');
 const ids=$$('.ch:not(.pg)').map(e=>e.id.slice(2)),title=id=>$('#v-'+id+' h1').textContent;
+
+// Tema: ikut perangkat sampai pengguna memilih sendiri
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const gelap=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const tema=()=>{const g=gelap(),b=$('#tema'),s=g?'Ganti ke tema terang':'Ganti ke tema gelap';b.classList.toggle('gelap',g);b.title=s;b.setAttribute('aria-label',s)};
+$('#tema').onclick=()=>{const v=gelap()?'light':'dark';root.dataset.theme=v;try{localStorage.setItem('abap-java-tema',v)}catch(e){}tema()};
+mq.addEventListener('change',tema);const temaObs=new MutationObserver(tema);temaObs.observe(root,{attributes:true,attributeFilter:['data-theme']});tema();
 
 // Penyimpanan: tiap kunci berisi [nilai, waktu]. Saat digabung, waktu terbaru menang.
 function store(key,name,onmerge){const o={st:{},doc:null};let tm=0,busy=false,dirty=false;
