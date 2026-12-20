@@ -12,10 +12,16 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 - **21 soal kasus nyata** yang dicek otomatis, termasuk soal refactor.
 - **52 latihan dan 65 kuis**, dengan progres yang tersimpan di browser.
 - **Simulator** jurnal GL dan parser CSV.
+- **Kolom perintah** (`Ctrl K`): ketik T-code atau topik, lalu lompat ke bagian yang cocok.
+- Tema terang dan gelap, dan bisa dipakai penuh dengan keyboard.
 
 | Playground | Clean code |
 |---|---|
 | ![Playground](docs/screenshots/playground.png) | ![Clean code](docs/screenshots/clean-code.png) |
+
+| Isi bab | Pencarian |
+|---|---|
+| ![Isi bab](docs/screenshots/bab.png) | ![Pencarian](docs/screenshots/cari.png) |
 
 | Simulator jurnal | Tampilan HP |
 |---|---|
@@ -88,6 +94,6 @@ Satu bab dimulai dengan baris `@@ id | modul | judul | menit | jenis`. Di dalamn
 
 ## Kredit
 
-Playground dibangun dengan [abaplint](https://github.com/abaplint), [open-abap](https://github.com/open-abap/open-abap-core), dan [sql.js](https://github.com/sql-js/sql.js). Teks lisensinya ada di [THIRD_PARTY_NOTICES.txt](public/THIRD_PARTY_NOTICES.txt). Bab clean code mengacu ke [Clean ABAP](https://github.com/SAP/styleguides) dari SAP.
+Playground dibangun dengan [abaplint](https://github.com/abaplint), [open-abap](https://github.com/open-abap/open-abap-core), dan [sql.js](https://github.com/sql-js/sql.js). Font memakai [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) dari Braille Institute. Teks lisensinya ada di [THIRD_PARTY_NOTICES.txt](public/THIRD_PARTY_NOTICES.txt). Bab clean code mengacu ke [Clean ABAP](https://github.com/SAP/styleguides) dari SAP.
 
 Proyek ini tidak berafiliasi dengan SAP. SAP, ABAP, dan HANA adalah merek dagang SAP SE.

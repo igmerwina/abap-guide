@@ -15,10 +15,18 @@ TX002;20261219;620100;CC100;500000;Beban sewa
 TX002;20261219;111200;;-500000;Bank
 TX003;20261319;111200;;750.000;Salah format
 TX003;20261219;113100;;-750000;Piutang</textarea><ul id="csvout" aria-live="polite"></ul></div>'''
+def label(lang,code):
+    if lang=='abap':
+        if re.search(r'^(managed|unmanaged|define behavior)|^\s*(draft|internal)? ?(action|determination|validation|event) ',code,flags=re.M):return 'Behavior definition'
+        if re.search(r'^(define |extend view|annotate |@)',code,flags=re.M):return 'CDS'
+        return 'ABAP'
+    return {'java':'Java','groovy':'Groovy','http':'HTTP','text':'Isi file','bash':'Terminal'}.get(lang,'Contoh')
+def slug(s):
+    s=re.sub('<[^>]+>','',s);return re.sub('[^a-z0-9]+','-',html.unescape(s).lower()).strip('-')
 def md(t):
     h=markdown.markdown(t,extensions=['fenced_code','tables','sane_lists'])
     h=h.replace('<table>','<div class="scroll tb"><table>').replace('</table>','</table></div>')
-    h=re.sub(r'<pre>(.*?)</pre>',lambda m:'<div class="cb"><pre>'+m[1]+'</pre></div>',h,flags=re.S)
+    h=re.sub(r'<pre>(<code(?: class="language-(\w+)")?>(.*?)</code>)</pre>',lambda m:f'<div class="cb"><div class="cbh"><span>{label(m[2],m[3])}</span></div><pre>{m[1]}</pre></div>',h,flags=re.S)
     return h
 import json,os
 CS=json.load(open('playground/cases.json'))
@@ -28,6 +36,9 @@ chs=[];PAIRS=[]
 for f in sorted(glob.glob('content/*.md')):
     for part in re.split(r'^@@ ',open(f).read(),flags=re.M)[1:]:
         head,body=part.split(NL,1);chs.append([x.strip() for x in head.split('|')]+[body])
+STASIUN=['Spring Boot','PI/PO','AL11','Kode ABAP','GL posting','HANA']
+JALUR={c:i for i,s in enumerate(['http','idoc pipo1 pipo2 pipo3 cpi event','al11 file2','modular clean rap1 rap2 eml odata','fi glbapi glrap glrobust','hana cds cds2 amdp perf']) for c in s.split()}
+KET={'Fondasi':'Sintaks, tabel, SQL, OOP, dan cara membaca kode lama','Clean code':'Aturan menulis ABAP yang rapi, dengan contoh buruk dan baik','HANA dan data':'CDS view, SQLScript, dan performa','ABAP modern':'RAP, OData, enhancement, otorisasi, dan test','Finance dan GL':'Dasar akuntansi sampai posting jurnal yang aman','Integrasi':'File, IDoc, REST, PI/PO, dan event','Operasional':'Job, lock, log, support harian, dan Git','Penutup':'Proyek akhir dan kamus Java ke ABAP'}
 def chapter(i,c):
     cid,mod,title,mins,kind,body=c;n={'l':0,'q':0}
     main=[];lat=[];quiz=[]
@@ -40,8 +51,9 @@ def chapter(i,c):
         elif k=='warn':main.append('<div class="box warn"><b>Hati-hati</b>'+md(t)+'</div>')
         elif k=='pair':
             pre,x=t.split('::bad\n');bd,gd=x.split('::good\n');PAIRS.append((cid,arg,bd,gd))
-            f=lambda c,l,s:f'<div class="{c}"><p class="lab {"e" if c=="bad" else "g"}">{l}</p>{md("```abap"+NL+s+"```")}</div>'
-            main.append(f'<div class="pair"><h3>{md(arg)[3:-4]}</h3>{md(pre)}<div class="two">{f("bad","Hindari",bd)}{f("good","Lebih baik",gd)}</div></div>')
+            f=lambda c,l,s:f'<div class="{c}">'+re.sub('(class="cbh"><span>)[^<]*',lambda m:m[1]+l,md("```abap"+NL+s+"```"))+'</div>'
+            sbs=' sbs' if max(map(len,(bd+gd).split(NL)))<=36 else ''
+            main.append(f'<div class="pair{sbs}"><h3>{md(arg)[3:-4]}</h3>{md(pre)}<div class="two">{f("bad","Hindari",bd)}{f("good","Lebih baik",gd)}</div></div>')
         elif k=='lat':
             q,a=t.split('::jawab\n');key=f"l:{cid}:{n['l']}";n['l']+=1
             lat.append(f'<div class="lat"><h3>{html.escape(arg)}</h3>{md(q)}<details><summary>Lihat jawaban</summary>{md(a)}</details><label><input type="checkbox" id="{key.replace(":","-")}" data-k="{key}">Sudah saya kerjakan</label></div>')
@@ -53,30 +65,38 @@ def chapter(i,c):
     h=''.join(main).replace('<p>{{SIM_GL}}</p>',SIM_GL).replace('<p>{{SIM_CSV}}</p>',SIM_CSV)
     kd={'Konsep':'Konsep','Klasik':'ABAP klasik','Modern':'ABAP modern','Keduanya':'Klasik dan modern'}[kind]
     prev=f'<a class="btn alt" href="#{chs[i-1][0]}">Bab sebelumnya</a>' if i else ''
+    nxt=f'<a class="btn alt" href="#{chs[i+1][0]}">Bab berikutnya</a>' if i+1<len(chs) else ''
     rc=[c for c in CS['cases'] if c['ch']==cid]
-    rel='<h3>Soal kode di playground</h3><ul class="cases">'+''.join(f'<li><a href="#soal-{c["id"]}" data-case="{c["id"]}"><span class="tick sq"></span><span>{html.escape(c["t"])}</span><small>{c["lv"]}</small></a></li>' for c in rc)+'</ul>' if rc else ''
+    rel='<h2>Soal kode</h2><ul class="cases">'+''.join(f'<li><a href="#soal-{c["id"]}" data-case="{c["id"]}"><span class="tick"></span><span>{html.escape(c["t"])}</span><small>{c["lv"]}</small></a></li>' for c in rc)+'</ul>' if rc else ''
+    body=h+'<h2>Latihan</h2>'+NL.join(lat)+rel+'<h2>Kuis</h2>'+NL.join(quiz)
+    toc=[];seen=set()
+    def hid(m):
+        s=cid+'--'+slug(m[1]);k=s;n=2
+        while k in seen:k=f'{s}-{n}';n+=1
+        seen.add(k);toc.append((k,m[1]));t=re.sub('<[^>]+>','',m[1])
+        return f'<h2 id="{k}">{m[1]}<a class="anc" href="#{k}" aria-label="Link ke bagian {t}">#</a></h2>'
+    body=re.sub(r'<h2>(.*?)</h2>',hid,body)
+    st=JALUR.get(cid);strip='' if st is None else '<ol class="strip" aria-label="Posisi di perjalanan jurnal">'+''.join(f'<li{" aria-current=\"step\"" if k==st else ""}>{s}</li>' for k,s in enumerate(STASIUN))+'</ol>'
     return f'''<article class="view ch" id="v-{cid}" hidden>
-<p class="meta">Bab {i+1}, {mod}. {kd}. Sekitar {mins} menit.</p><h1>{html.escape(title)}</h1>
-{h}
-<h2>Latihan</h2>
-{NL.join(lat)}
-{rel}<h2>Kuis</h2>
-{NL.join(quiz)}
-<div class="foot"><button type="button" class="btn fin" data-id="{cid}">Tandai selesai dan lanjut</button>{prev}</div>
+<header><p class="meta">Bab {i+1}, {mod}. {kd}. Sekitar {mins} menit.</p><h1>{html.escape(title)}</h1>{strip}</header>
+<details class="toc"><summary>Di bab ini</summary><ul>{''.join(f'<li><a href="#{k}">{t}</a></li>' for k,t in toc)}</ul></details>
+<div class="body">{body}
+<div class="foot"><button type="button" class="btn fin" data-id="{cid}">Tandai selesai dan lanjut</button>{prev}{nxt}</div></div>
 </article>'''
 mods=[]
 for c in chs:
     if c[1] not in mods:mods.append(c[1])
-nav=''.join(f'<div data-m><b>{m}</b>'+''.join(f'<a href="#{c[0]}" data-ch="{c[0]}"><span class="tick"></span><span>{html.escape(c[2])}</span></a>' for c in chs if c[1]==m)+'</div>\n' for m in mods)
-ml=''.join(f'<section><h2>{m}</h2>'+''.join(f'<a href="#{c[0]}" data-ch="{c[0]}"><span class="tick"></span><span>{html.escape(c[2])}</span><small>{c[3]} mnt</small></a>' for c in chs if c[1]==m)+'</section>\n' for m in mods)
-cl=''.join(f'<h2>{lv}</h2><ul class="cases">'+''.join(f'<li><a href="#soal-{c["id"]}" data-case="{c["id"]}"><span class="tick sq"></span><span>{html.escape(c["t"])}</span></a></li>' for c in CS['cases'] if c['lv']==lv)+'</ul>' for lv in('Mudah','Sedang','Sulit'))
+link=lambda c,x='':f'<a href="#{c[0]}" data-ch="{c[0]}"><span class="tick"></span><span>{html.escape(c[2])}<span class="vh"></span></span>{x}</a>'
+nav=''.join(f'<details data-m><summary><span>{m}</span><small></small></summary>'+''.join(link(c) for c in chs if c[1]==m)+'</details>\n' for m in mods)
+ml=''.join(f'<details class="mod" data-m><summary><b>{m}</b><span>{KET[m]}</span><div class="bar" aria-hidden="true"><i></i></div><small></small></summary><div class="isi">'+''.join(link(c,f'<small>{c[3]} mnt</small>') for c in chs if c[1]==m)+'</div></details>\n' for m in mods)
+cl=''.join(f'<h2>{lv}</h2><ul class="cases">'+''.join(f'<li><a href="#soal-{c["id"]}" data-case="{c["id"]}"><span class="tick"></span><span>{html.escape(c["t"])}</span></a></li>' for c in CS['cases'] if c['lv']==lv)+'</ul>' for lv in('Mudah','Sedang','Sulit'))
 MB=str(round((os.path.getsize('public/abap-compiler.js')+os.path.getsize('public/abap-runtime.js'))/1048576,1)).replace('.',',')
 t=open('template.html').read()
 for k,v in dict(N=str(len(chs)),NC=str(len(CS['cases'])),CASELIST=cl,CASES=json.dumps(CS,ensure_ascii=False).replace('<','\\u003c'),MB=MB,NAV=nav,MODS=ml,BODY=NL.join(chapter(i,c) for i,c in enumerate(chs))).items():t=t.replace('{{'+k+'}}',v)
 json.dump(PAIRS,open('playground/pairs.json','w'))
 import os;os.makedirs('public',exist_ok=True);open('public/index.html','w').write(t)
-ids={c[0] for c in chs}|{'mulai','playground','bebas'}|{'soal-'+c['id'] for c in CS['cases']}
-bad=[x for x in re.findall(r'href="#([^"$]+)"',t) if x not in ids]
+ids={c[0] for c in chs}|{'mulai','playground','bebas'}|{'soal-'+c['id'] for c in CS['cases']}|{'isi'}|set(re.findall(r'<h2 id="([^"]+)"',t))
+bad=[x for x in re.findall(r'href="#([^"$]+)"',t.split('<script>{')[0]) if x not in ids]
 assert not bad,('link rusak',bad)
 assert not re.findall(r'\{\{[A-Z_]+\}\}',t)
 print('bab:',len(chs),'soal:',len(CS['cases']),'latihan:',t.count('class="lat"'),'kuis:',t.count('class="quiz"'),'contoh clean code:',len(PAIRS))
