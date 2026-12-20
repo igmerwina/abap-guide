@@ -1,13 +1,16 @@
 """Menggabungkan content/*.md, template.html, dan soal playground menjadi public/index.html."""
 import re,html,markdown,glob
 NL='\n'
+import base64
+# Font ditanam di halaman: tidak ada permintaan ke server lain dan teks tidak berganti bentuk setelah dimuat
+FONTS=''.join(f'@font-face{{font-family:"Atkinson Hyperlegible {f.title()}";font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(open(f"fonts/{f}-{w}.woff2","rb").read()).decode()}) format("woff2")}}' for f,w in[('next',400),('next',600),('next',700),('mono',400),('mono',600)])
 SIM_GL='''<div class="sim"><h3>Simulator jurnal</h3><p class="hd">Akun contoh, company code 1000, mata uang IDR. Ini tiruan di browser, tidak terhubung ke SAP.</p>
 <div class="acts"><button type="button" class="btn alt" data-set="cair">Pencairan pinjaman</button><button type="button" class="btn alt" data-set="angs">Latihan angsuran</button><button type="button" class="btn alt" data-set="sewa">Beban sewa</button></div>
 <div class="row hd" aria-hidden="true"><span>Akun</span><span>Cost center</span><span>Debit</span><span>Kredit</span></div><div id="glrows"></div>
 <div class="acts"><button type="button" class="btn" id="gladd">Tambah baris</button><label class="in1">Periode <select id="glper"><option value="1">Terbuka</option><option value="0">Tertutup</option></select></label></div>
 <ul id="glout" aria-live="polite"></ul><p class="hd">Isi tabel BAPI yang dihasilkan</p><pre id="glpay"></pre></div>'''
 SIM_CSV='''<div class="sim"><h3>Simulator parser CSV</h3><p class="hd">Memakai aturan akun yang sama dengan simulator jurnal. Tidak terhubung ke SAP.</p>
-<textarea id="csv" aria-label="Isi file CSV" spellcheck="false">ext_id;tgl;akun;cost_center;nilai;teks
+<label class="lbl" for="csv">Isi file CSV</label><textarea id="csv" spellcheck="false">ext_id;tgl;akun;cost_center;nilai;teks
 TX001;20261219;113100;;10000000;Piutang
 TX001;20261219;111200;;-9900000;Bank
 TX001;20261219;410500;;-100000;Admin
@@ -92,7 +95,7 @@ ml=''.join(f'<details class="mod" data-m><summary><b>{m}</b><span>{KET[m]}</span
 cl=''.join(f'<h2>{lv}</h2><ul class="cases">'+''.join(f'<li><a href="#soal-{c["id"]}" data-case="{c["id"]}"><span class="tick"></span><span>{html.escape(c["t"])}</span></a></li>' for c in CS['cases'] if c['lv']==lv)+'</ul>' for lv in('Mudah','Sedang','Sulit'))
 MB=str(round((os.path.getsize('public/abap-compiler.js')+os.path.getsize('public/abap-runtime.js'))/1048576,1)).replace('.',',')
 t=open('template.html').read()
-for k,v in dict(N=str(len(chs)),NC=str(len(CS['cases'])),CASELIST=cl,CASES=json.dumps(CS,ensure_ascii=False).replace('<','\\u003c'),MB=MB,NAV=nav,MODS=ml,BODY=NL.join(chapter(i,c) for i,c in enumerate(chs))).items():t=t.replace('{{'+k+'}}',v)
+for k,v in dict(FONTS=FONTS,N=str(len(chs)),NC=str(len(CS['cases'])),CASELIST=cl,CASES=json.dumps(CS,ensure_ascii=False).replace('<','\\u003c'),MB=MB,NAV=nav,MODS=ml,BODY=NL.join(chapter(i,c) for i,c in enumerate(chs))).items():t=t.replace('{{'+k+'}}',v)
 json.dump(PAIRS,open('playground/pairs.json','w'))
 import os;os.makedirs('public',exist_ok=True);open('public/index.html','w').write(t)
 ids={c[0] for c in chs}|{'mulai','playground','bebas'}|{'soal-'+c['id'] for c in CS['cases']}|{'isi'}|set(re.findall(r'<h2 id="([^"]+)"',t))

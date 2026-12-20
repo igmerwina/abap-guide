@@ -17,7 +17,7 @@ with sync_playwright() as p:
     for i in g.eval_on_selector_all('.view','e=>e.map(x=>x.id.slice(2))'):
         g.goto(U+'#'+i);g.wait_for_timeout(20)
         if g.evaluate('document.documentElement.scrollWidth')>375:fail+=1;print('terlalu lebar',i)
-    g.set_viewport_size({'width':1440,'height':900});g.goto(U+'#peta');g.keyboard.press('Control+k');g.keyboard.type('AL11');g.keyboard.press('Enter');g.wait_for_timeout(100)
+    g.set_viewport_size({'width':1440,'height':900});g.goto(U+'#peta');g.wait_for_timeout(150);g.keyboard.press('Control+k');g.keyboard.type('AL11');g.keyboard.press('Enter');g.wait_for_timeout(100)
     if not g.url.split('#')[1].startswith('al11'):fail+=1;print('pencarian salah',g.url)
     g.goto(U+'#sql--join-dan-agregasi');g.wait_for_timeout(150);y=g.evaluate("document.getElementById('sql--join-dan-agregasi').getBoundingClientRect().top")
     if not 0<y<200 or 'ABAP SQL' not in g.title():fail+=1;print('link bagian salah',y,g.title())

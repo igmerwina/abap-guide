@@ -49,6 +49,8 @@ Situs ini statis. `vercel.json` sudah mengarahkan Vercel ke folder `public/` tan
 | `playground/cases.mjs` | Soal, solusi, dan test tersembunyi |
 | `playground/lib.mjs` | Tabel contoh dan BAPI tiruan |
 | `template.html` | Tampilan dan logika halaman |
+| `DESIGN.md` | Arah desain dan alasan tiap keputusan tampilan |
+| `fonts/` | Font Atkinson Hyperlegible dan lisensinya |
 | `build.py` | Menggabungkan semuanya jadi `public/index.html` |
 | `tests/` | Uji soal dan halaman di Chromium |
 | `public/` | Hasil build yang di-deploy |
@@ -71,6 +73,7 @@ Menjalankan test:
 pip install playwright && playwright install chromium
 python3 tests/test_cases.py
 python3 tests/test_page.py
+python3 tests/test_klik.py
 ```
 
 ### Format materi
