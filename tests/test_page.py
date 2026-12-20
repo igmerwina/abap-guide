@@ -1,0 +1,21 @@
+"""Uji halaman di Chromium: semua soal lewat UI, lebar HP, dan error konsol."""
+import functools,http.server,json,os,sys,threading
+from playwright.sync_api import sync_playwright
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a):pass
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',8124),functools.partial(Q,directory=ROOT+'/public'))
+threading.Thread(target=srv.serve_forever,daemon=True).start()
+U='http://127.0.0.1:8124/';D=json.load(open(ROOT+'/playground/cases.json'));err=[];fail=0
+with sync_playwright() as p:
+    b=p.chromium.launch();g=b.new_page(viewport={'width':1280,'height':900})
+    g.on('pageerror',lambda e:err.append(str(e)));g.on('console',lambda m:err.append(m.text) if m.type=='error' else None)
+    for c in D['cases']:
+        g.goto(U+'#soal-'+c['id']);g.click('#sol');g.click('#pakai');g.click('#cek');g.wait_for_selector('#run:not([disabled])')
+        if 'Semua test lolos' not in g.inner_text('#pane'):fail+=1;print('GAGAL',c['id'])
+    g.set_viewport_size({'width':375,'height':780})
+    for i in g.eval_on_selector_all('.view','e=>e.map(x=>x.id.slice(2))'):
+        g.goto(U+'#'+i);g.wait_for_timeout(20)
+        if g.evaluate('document.documentElement.scrollWidth')>375:fail+=1;print('terlalu lebar',i)
+    b.close()
+print('soal:',len(D['cases']),'gagal:',fail,'error konsol:',err);sys.exit(bool(fail or err))

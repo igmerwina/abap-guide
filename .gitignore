@@ -1,0 +1,10 @@
+node_modules/
+playground/vendor/
+playground/lib.json
+playground/lib.run.js
+playground/cases.json
+playground/pairs.json
+__pycache__/
+.vercel
+.env*
+.DS_Store

@@ -1,0 +1,93 @@
+# Belajar ABAP dari Java
+
+Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer yang sudah terbiasa dengan Java dan Spring Boot. Kode ABAP bisa langsung dijalankan di browser, tanpa server SAP.
+
+![Beranda](docs/screenshots/beranda.png)
+
+## Isi
+
+- **51 bab**: fondasi ABAP, clean code, HANA dan CDS, RAP, OData, GL posting, AL11, IDoc, PI/PO, Integration Suite, sampai operasional.
+- **Padanan Java** di hampir semua bab, misalnya RAP dibanding Spring Boot.
+- **Playground ABAP** dengan tabel contoh, folder AL11 tiruan, dan BAPI posting tiruan.
+- **21 soal kasus nyata** yang dicek otomatis, termasuk soal refactor.
+- **52 latihan dan 65 kuis**, dengan progres yang tersimpan di browser.
+- **Simulator** jurnal GL dan parser CSV.
+
+| Playground | Clean code |
+|---|---|
+| ![Playground](docs/screenshots/playground.png) | ![Clean code](docs/screenshots/clean-code.png) |
+
+| Simulator jurnal | Tampilan HP |
+|---|---|
+| ![Simulator jurnal](docs/screenshots/simulator-jurnal.png) | <img src="docs/screenshots/hp.png" alt="Tampilan HP" width="260"> |
+
+## Menjalankan di lokal
+
+Hasil build sudah ada di `public/`, jadi cukup jalankan web server statis:
+
+```bash
+python3 -m http.server 8000 --directory public
+```
+
+Buka <http://localhost:8000>. Jangan membuka `index.html` langsung dari folder, karena browser akan memblokir pemuatan mesin playground.
+
+## Deploy
+
+Situs ini statis. `vercel.json` sudah mengarahkan Vercel ke folder `public/` tanpa proses build.
+
+## Struktur
+
+| Lokasi | Isi |
+|---|---|
+| `content/*.md` | Materi bab, latihan, dan kuis |
+| `playground/cases.mjs` | Soal, solusi, dan test tersembunyi |
+| `playground/lib.mjs` | Tabel contoh dan BAPI tiruan |
+| `template.html` | Tampilan dan logika halaman |
+| `build.py` | Menggabungkan semuanya jadi `public/index.html` |
+| `tests/` | Uji soal dan halaman di Chromium |
+| `public/` | Hasil build yang di-deploy |
+
+## Mengubah isi
+
+Butuh Python 3, Node.js, dan Git.
+
+```bash
+pip install markdown
+./playground/build.sh   # mesin playground dan soal
+python3 build.py        # halaman
+```
+
+`playground/build.sh` wajib dijalankan minimal sekali setelah clone, dan setiap kali isi `playground/` berubah. Kalau hanya mengubah materi, cukup `python3 build.py`.
+
+Menjalankan test:
+
+```bash
+pip install playwright && playwright install chromium
+python3 tests/test_cases.py
+python3 tests/test_page.py
+```
+
+### Format materi
+
+Satu bab dimulai dengan baris `@@ id | modul | judul | menit | jenis`. Di dalamnya ada blok khusus yang ditutup dengan `::end`:
+
+| Blok | Fungsi |
+|---|---|
+| `::java` | Padanan di Java |
+| `::warn` | Peringatan |
+| `::pair Judul` + `::bad` + `::good` | Contoh hindari dan lebih baik |
+| `::lat Judul` + `::jawab` | Latihan dan jawaban |
+| `::quiz Pertanyaan` | Kuis. `+` jawaban benar, `-` salah, `>` penjelasan |
+
+## Batasan
+
+- Playground memakai compiler open source, **bukan sistem SAP asli**. CDS, RAP, AMDP, Dynpro, dan ALV tidak bisa dijalankan.
+- BAPI posting hanya tiruan dengan aturan sederhana. Cek kode di sistem DEV sebelum dipakai.
+- Contoh kode di materi belum dijalankan di sistem SAP asli, dan nama field bisa berbeda antar rilis.
+- Semua nama nasabah, nomor akun, dan nilai adalah data fiktif.
+
+## Kredit
+
+Playground dibangun dengan [abaplint](https://github.com/abaplint), [open-abap](https://github.com/open-abap/open-abap-core), dan [sql.js](https://github.com/sql-js/sql.js). Teks lisensinya ada di [THIRD_PARTY_NOTICES.txt](public/THIRD_PARTY_NOTICES.txt). Bab clean code mengacu ke [Clean ABAP](https://github.com/SAP/styleguides) dari SAP.
+
+Proyek ini tidak berafiliasi dengan SAP. SAP, ABAP, dan HANA adalah merek dagang SAP SE.

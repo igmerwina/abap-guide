@@ -1,0 +1,19 @@
+{
+  "name": "abap-guide-playground",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compiler dan runtime ABAP untuk playground",
+  "scripts": {
+    "build": "./build.sh",
+    "check:examples": "node parse.mjs"
+  },
+  "dependencies": {
+    "@abaplint/core": "^2.120.149",
+    "@abaplint/database-sqlite": "^2.14.35",
+    "@abaplint/runtime": "^2.15.6",
+    "@abaplint/transpiler": "^2.15.6",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "sql.js": "^1.17.0"
+  }
+}
