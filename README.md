@@ -14,6 +14,7 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 - **Simulator** jurnal GL dan parser CSV.
 - **Kolom perintah** (`Ctrl K`): ketik T-code atau topik, lalu lompat ke bagian yang cocok.
 - Tema terang dan gelap, dan bisa dipakai penuh dengan keyboard.
+- Animasi yang menjawab aksi: kode ABAP muncul seperti diketik, jalur jurnal terisi, notifikasi bab selesai, neraca debit dan kredit. Mati otomatis kalau perangkat meminta gerak dikurangi.
 
 | Playground | Clean code |
 |---|---|

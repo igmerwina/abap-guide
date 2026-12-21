@@ -29,7 +29,40 @@ pre{background:var(--code);border-radius:8px;padding:16px 18px;margin:0;font:14.
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:fixed;left:12px;top:-80px;z-index:20}.skip:focus{top:10px}
 @media(max-width:600px){pre{font-size:14px;padding:14px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Gerak. Semua gerak menjawab aksi pembaca atau menunjukkan apa yang berubah. Mati kalau perangkat meminta gerak dikurangi. */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+@keyframes muncul{from{opacity:0;transform:translateY(8px)}}
+@keyframes pudar{from{opacity:0}}
+@keyframes ketik{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.32)}100%{transform:scale(1)}}
+@keyframes sinyal{0%{box-shadow:0 0 0 0 #ffd84dcc}100%{box-shadow:0 0 0 12px #ffd84d00}}
+@keyframes geleng{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes tekan{50%{transform:scale(1.02)}}
+@keyframes garis{from{transform:scaleX(0)}}
+@keyframes jalur{from{width:0}}
+@keyframes jalur2{from{height:0}}
+@keyframes turun{from{opacity:0;transform:translateY(-6px)}}
+@keyframes naik{from{opacity:0;transform:translate(-50%,16px)}}
+@keyframes pergi{to{opacity:0;transform:translate(-50%,16px)}}
+@keyframes gores{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes muat{from{background-position:-45% 0}to{background-position:145% 0}}
+@keyframes denyut{30%{background:var(--mark);color:var(--markink)}}
+@keyframes baca{to{transform:scaleX(1)}}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:vt-out .14s ease-in both}::view-transition-new(root){animation:vt-in .26s var(--ease) both}
+.top{view-transition-name:atas}nav#nav{view-transition-name:samping}::view-transition-group(atas),::view-transition-group(samping){animation-duration:.2s}
+html.vt-tema .top,html.vt-tema nav#nav{view-transition-name:none}html.vt-tema::view-transition-old(root),html.vt-tema::view-transition-new(root){animation:none;mix-blend-mode:normal}html.vt-tema::view-transition-old(root){z-index:0}html.vt-tema::view-transition-new(root){z-index:1}
+.baca{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--teal);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@supports(animation-timeline:scroll()){.baca{animation:baca linear both;animation-timeline:scroll(root)}}
+body[data-v=mulai] .baca,body[data-v=playground] .baca{display:none}
+.btn,.quiz button,#pilih button,.path button,.icon,#tema{transition:transform .08s,background-color .15s,color .15s}.btn:active,.quiz button:active,#pilih button:active,.icon:active,#tema:active{transform:scale(.97)}
+#tema svg{transition:transform .5s var(--ease)}#tema.gelap svg{transform:rotate(-90deg)}
+@supports selector(::details-content){:root{interpolate-size:allow-keywords}
+.lat details::details-content,.toc::details-content,.mod::details-content,nav details::details-content{block-size:0;overflow:clip;transition:block-size .28s var(--ease),content-visibility .28s allow-discrete}
+.lat details[open]::details-content,.toc[open]::details-content,.mod[open]::details-content,nav details[open]::details-content{block-size:auto}}
+nav summary::before,.mod summary::after{transition:transform .2s var(--ease),margin .2s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}.baca{display:none}}
 </style><script>try{const t=localStorage.getItem("abap-java-tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
 <a class="btn skip" href="#isi" id="skip">Langsung ke isi</a>
 <style>
@@ -53,7 +86,7 @@ nav a:hover,nav summary:hover{background:var(--soft)}nav a[aria-current]{backgro
 </style>
 <header class="top"><button type="button" class="icon" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Daftar bab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Bab</span></button><a class="brand" href="#mulai">Belajar ABAP dari Java</a>
 <div class="cmd" role="search"><label for="cari">Cari</label><input id="cari" type="text" role="combobox" aria-expanded="false" aria-controls="hasil" aria-autocomplete="list" aria-label="Cari T-code atau topik" placeholder="T-code atau topik" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><kbd>Ctrl K</kbd><ul id="hasil" role="listbox" aria-label="Hasil pencarian" hidden></ul></div>
-<output id="pct">0 dari {{N}} bab</output><button type="button" class="icon" id="tema"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header>
+<div class="baca" aria-hidden="true"></div><output id="pct">0 dari {{N}} bab</output><button type="button" class="icon" id="tema"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header>
 <div class="wrap">
 <nav id="nav" aria-label="Daftar bab"><a class="utama" href="#mulai" data-home>Beranda</a><a class="utama" href="#playground" data-pg><span>Soal dan playground</span><small id="npg">0/{{NC}}</small></a><hr>{{NAV}}</nav>
 <main id="isi">
@@ -68,6 +101,13 @@ nav a:hover,nav summary:hover{background:var(--soft)}nav a[aria-current]{backgro
 .path button{background:none;border:0;padding:0 4px;min-height:80px;line-height:1.3;position:relative;display:flex;flex-direction:column;align-items:center}
 .path button::before{content:"";flex:none;width:24px;height:24px;margin:10px auto 10px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
 .path button[aria-pressed=true]{font-weight:700}.path button[aria-pressed=true]::before{background:#ffd84d}
+/* Jalur jurnal: garis terisi sampai stasiun yang dipilih, seperti dokumen yang sedang berjalan */
+.path::after{content:"";position:absolute;left:8.4%;top:21px;height:3px;width:calc(83.2% * var(--k,0) / 5);background:var(--teal);transition:width .55s var(--ease)}
+.view:not([hidden]) .path::after{animation:jalur 1s var(--ease) .15s backwards}
+.path button::before{transition:background-color .3s}.path button.lewat::before{background:var(--teal)}
+.path button[aria-pressed=true]::before{animation:pop .45s var(--ease) .35s backwards,sinyal .9s ease-out .5s backwards}
+#stasiun>*{animation:muncul .3s var(--ease) backwards}#stasiun>:nth-child(2){animation-delay:.06s}
+.dua figure{animation:muncul .3s var(--ease) backwards}.dua figure+figure{animation-delay:.06s}.dua figure+figure pre{animation:ketik .6s steps(12,end) .15s backwards}#ket{animation:pudar .3s .2s backwards}
 #stasiun{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;background:var(--soft);border-radius:8px;padding:18px 22px;margin-top:6px}#stasiun p{margin:0}#stasiun a{display:inline-block;padding:9px 0}
 .kaki{grid-column:2;border-top:1px solid var(--line);padding:20px clamp(16px,4vw,56px) 32px;color:var(--mut);font-size:16px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}.kaki p{margin:0;flex:1 1 320px}.kaki a{padding:9px 0}nav{grid-row:1/3}
 .mod{border-top:1px solid var(--line)}.mod:last-of-type{border-bottom:1px solid var(--line)}.mod summary{display:grid;grid-template-columns:200px minmax(0,1fr) 130px 48px;gap:20px;align-items:center;padding:16px 4px;cursor:pointer;list-style:none}.mod summary::-webkit-details-marker{display:none}.mod summary:hover{background:var(--soft)}.mod summary b{font-size:18px}.mod summary span{color:var(--mut);line-height:1.4}.mod summary small{font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
@@ -75,7 +115,7 @@ nav a:hover,nav summary:hover{background:var(--soft)}nav a[aria-current]{backgro
 .mod div.isi{columns:2;column-gap:40px;padding:0 4px 18px}.mod a{display:flex;gap:10px;break-inside:avoid;padding:11px 0;color:var(--ink);text-decoration:none;line-height:1.4}.mod a:hover span:last-of-type{text-decoration:underline}.mod a small{margin-left:auto;color:var(--mut);white-space:nowrap}
 .reset{padding-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--mut)}
 @media(max-width:900px){.dua{grid-template-columns:1fr}.dua pre{min-height:0}.mod div.isi{columns:1}.mod summary{grid-template-columns:minmax(0,1fr) 48px;gap:4px 16px}.mod summary span{grid-column:1;grid-row:2}.mod .bar{display:none}}
-@media(max-width:640px){.path{grid-template-columns:1fr}.path::before{left:14.5px;right:auto;top:20px;bottom:20px;width:3px;height:auto}.path button{flex-direction:row;gap:14px;min-height:46px;text-align:left}.path button::before{margin:0}#stasiun{grid-template-columns:1fr}}
+@media(max-width:640px){.path{grid-template-columns:1fr}.path::before{left:14.5px;right:auto;top:20px;bottom:20px;width:3px;height:auto}.path::after{left:14.5px;top:20px;width:3px;height:calc((100% - 40px) * var(--k,0) / 5);transition:height .55s var(--ease)}.view:not([hidden]) .path::after{animation-name:jalur2}.path button{flex-direction:row;gap:14px;min-height:46px;text-align:left}.path button::before{margin:0}#stasiun{grid-template-columns:1fr}}
 </style>
 <article id="v-mulai" class="view">
 <div class="hero"><h1>Belajar ABAP dengan cara pikir Java</h1>
@@ -101,6 +141,19 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 .pair{margin:0 0 32px}.pair h3{margin:0 0 6px}.two{display:grid;gap:10px}.two .cb{margin:0}.bad .cb{background:var(--badbg)}.bad .cbh span{color:var(--bad);font-weight:700}.good .cb{background:var(--soft)}.good .cbh span{color:var(--teal);font-weight:700}
 .lat{border:1px solid var(--line);border-radius:8px;padding:20px 22px 12px;margin:0 0 20px}.lat details{margin:4px 0 8px}.lat summary{cursor:pointer;color:var(--teal);font-weight:600;padding:10px 0}.lat label{display:flex;gap:12px;align-items:center;min-height:46px}
 .quiz{border-top:1px solid var(--line);padding:22px 0 8px}.quiz p{font-weight:700;margin-bottom:12px!important}.quiz button{display:block;width:100%;text-align:left;background:none;border:1px solid var(--ctl);border-radius:6px;padding:11px 16px;min-height:46px;margin-bottom:8px;line-height:1.45}.quiz button:hover{background:var(--soft)}
+.quiz button.anim.ok{animation:tekan .35s var(--ease)}.quiz button.anim.no{animation:geleng .35s}.quiz .why:not([hidden]){animation:muncul .25s var(--ease)}
+.strip li:has(~[aria-current])::before{background:var(--teal);transform-origin:0 50%}.view:not([hidden]) .strip li:has(~[aria-current])::before{animation:garis .35s var(--ease) backwards}
+.strip li:nth-child(2)::before{animation-delay:.12s!important}.strip li:nth-child(3)::before{animation-delay:.24s!important}.strip li:nth-child(4)::before{animation-delay:.36s!important}.strip li:nth-child(5)::before{animation-delay:.48s!important}
+.view:not([hidden]) .strip li[aria-current]::after{animation:pop .45s var(--ease) .5s backwards,sinyal 1s ease-out .6s backwards}
+.view:not([hidden]) .mod .bar i{transform-origin:0 50%;animation:garis .8s var(--ease) .1s backwards}
+.done.baru>.tick{animation:pop .5s var(--ease),sinyal .9s ease-out}.denyut{animation:denyut .9s}.top output{border-radius:5px;padding:2px 6px}
+.cbh button.anim{animation:tekan .3s var(--ease)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:12px 20px 12px 14px;border-radius:8px;box-shadow:0 12px 32px #0004;font-weight:600;line-height:1.4;animation:naik .3s var(--ease)}#toast[hidden]{display:none}#toast.pergi{animation:pergi .25s ease-in forwards}
+.cek{flex:none;width:26px;height:26px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.cek circle{stroke:#ffd84d}.cek path{stroke:currentColor;stroke-dasharray:1;animation:gores .4s var(--ease) .15s backwards}#pane .cek{vertical-align:-7px;margin-right:6px}#pane .cek circle{stroke:var(--teal)}
+#pane .res li{animation:muncul .25s var(--ease) backwards}#pane .res li:nth-child(2){animation-delay:.05s}#pane .res li:nth-child(3){animation-delay:.1s}#pane .res li:nth-child(4){animation-delay:.15s}#pane .res li:nth-child(n+5){animation-delay:.2s}#pane>p:first-child,#pane .dump{animation:muncul .25s var(--ease) backwards}
+.muat{display:block;height:3px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--teal),transparent) no-repeat;background-size:45% 100%;animation:muat 1.1s linear infinite}
+.neraca{display:grid;gap:5px;margin-top:8px}.neraca span{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:14.5px;color:var(--mut)}.neraca i{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.neraca b{display:block;height:100%;width:var(--w);background:var(--teal);border-radius:4px;transition:width .4s var(--ease),background-color .3s}.neraca.timpang span+span b{background:var(--bad)}
+#glout li.anim{animation:muncul .25s var(--ease)}#hasil:not([hidden]){animation:turun .14s var(--ease)}
 .quiz .ok{background:var(--fill)!important;color:#fff;border-color:var(--fill)}.quiz .no{background:var(--badbg)!important;border-color:var(--bad);color:var(--bad)}.quiz .why{font-weight:400;padding-top:4px}
 .foot{display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);margin-top:36px;padding-top:24px}
 .sim{container-type:inline-size;border:2px solid var(--teal);border-radius:8px;padding:22px;margin:0 0 26px}.sim .row{display:grid;grid-template-columns:2.2fr 1.1fr 1.2fr 1.2fr 44px;gap:8px;margin-bottom:8px}.sim .hd{font-size:15.5px;color:var(--mut);margin-bottom:4px}.sim .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.x{border:1px solid var(--ctl);background:none;border-radius:6px;min-height:44px}
@@ -148,6 +201,7 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 </article>
 
 </main>
+<div id="toast" role="status" hidden></div>
 <footer class="kaki"><p>Proyek belajar pribadi, bukan produk resmi SAP. Contoh kode perlu dicek di sistem DEV sebelum dipakai.</p><a href="https://github.com/igmerwina/abap-guide">Kode sumber di GitHub</a><a href="https://github.com/igmerwina/abap-guide/blob/main/public/THIRD_PARTY_NOTICES.txt">Lisensi pihak ketiga</a></footer></div>
 <script type="application/json" id="cases">{{CASES}}</script>
 <script>{
@@ -161,7 +215,16 @@ const ids=$$('.ch:not(.pg)').map(e=>e.id.slice(2)),title=id=>$('#v-'+id+' h1').t
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
 const gelap=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
 const tema=()=>{const g=gelap(),b=$('#tema'),s=g?'Ganti ke tema terang':'Ganti ke tema gelap';b.classList.toggle('gelap',g);b.title=s;b.setAttribute('aria-label',s)};
-$('#tema').onclick=()=>{const v=gelap()?'light':'dark';root.dataset.theme=v;try{localStorage.setItem('abap-java-tema',v)}catch(e){}tema()};
+const gerak=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches&&!!document.startViewTransition;
+// Tema baru menyebar dari tombolnya, supaya jelas apa yang barusan berubah
+$('#tema').onclick=()=>{const v=gelap()?'light':'dark',ganti=()=>{root.dataset.theme=v;try{localStorage.setItem('abap-java-tema',v)}catch(e){}tema()};
+  if(!gerak())return ganti();const r=$('#tema').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  root.classList.add('vt-tema');const t=document.startViewTransition(ganti);
+  t.ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:520,easing:'cubic-bezier(.2,.7,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  t.finished.finally(()=>root.classList.remove('vt-tema'))};
+// Notifikasi singkat di bawah layar
+let tT;const toast=t=>{const e=$('#toast');clearTimeout(tT);e.classList.remove('pergi');e.hidden=true;void e.offsetWidth;e.innerHTML='<svg class="cek" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5"/><path d="M8 13.5l3.4 3.4L18.5 9.5" pathLength="1"/></svg><span></span>';e.lastChild.textContent=t;e.hidden=false;
+  tT=setTimeout(()=>{e.classList.add('pergi');tT=setTimeout(()=>{e.hidden=true;e.classList.remove('pergi')},260)},3200)};
 mq.addEventListener('change',tema);const temaObs=new MutationObserver(tema);temaObs.observe(root,{attributes:true,attributeFilter:['data-theme']});tema();
 
 // Penyimpanan: tiap kunci berisi [nilai, waktu]. Saat digabung, waktu terbaru menang.
@@ -202,10 +265,12 @@ $('#pct').textContent=n+' dari '+ids.length+' bab';
 }
 
 let tampil=null;
-function route(){
-  const raw=decodeURIComponent(location.hash.slice(1)),sec=raw.includes('--')&&document.getElementById(raw);let id=raw.split('--')[0];
-  const cs=id==='bebas'?{id:'bebas'}:CS.cases.find(c=>'soal-'+c.id===id),pg=cs||id==='playground';if(pg)id='playground';else if(!ids.includes(id))id='mulai';
-  const kunci=pg?raw:id,ganti=tampil!==kunci,awal=tampil===null;tampil=kunci;tutup();
+const tujuan=()=>{const raw=decodeURIComponent(location.hash.slice(1));let id=raw.split('--')[0];const cs=id==='bebas'?{id:'bebas'}:CS.cases.find(c=>'soal-'+c.id===id),pg=cs||id==='playground';if(pg)id='playground';else if(!ids.includes(id))id='mulai';return{raw,id,cs,pg,kunci:pg?raw:id}};
+// Pindah halaman memakai transisi singkat; pindah bagian di halaman yang sama tidak
+function route(){const k=tujuan().kunci;if(tampil!==null&&tampil!==k&&gerak()){const v=document.startViewTransition(ubah);v.ready.catch(()=>{});v.finished.catch(()=>{})}else ubah()}
+function ubah(){
+  const{raw,id,cs,pg,kunci}=tujuan(),sec=raw.includes('--')&&document.getElementById(raw);
+  const ganti=tampil!==kunci,awal=tampil===null;tampil=kunci;tutup();document.body.dataset.v=id;
   if(ganti){$$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);if(pg)openWork(cs);
     $$('nav a').forEach(a=>a.dataset.ch===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     if(pg)$('[data-pg]').setAttribute('aria-current','page');if(id==='mulai')$('[data-home]').setAttribute('aria-current','page')}
@@ -246,12 +311,14 @@ function hl(t,ab){const besar=ab&&/\b(DATA|METHODS?|SELECT|IF|CLASS|LOOP|WRITE|T
 $$('.cb').forEach(w=>{const c=w.querySelector('code'),t=c.textContent,ab=/abap/.test(c.className),jv=/java|groovy/.test(c.className);
   if(ab||jv)c.innerHTML=hl(t,ab);
   const b=document.createElement('button');b.type='button';b.textContent='Salin';w.querySelector('.cbh').append(b);
-  b.onclick=()=>navigator.clipboard.writeText(t).then(()=>b.textContent='Tersalin',()=>b.textContent='Gagal').finally(()=>setTimeout(()=>b.textContent='Salin',1500))});
+  b.onclick=()=>navigator.clipboard.writeText(t).then(()=>{b.textContent='Tersalin';b.classList.add('anim');setTimeout(()=>b.classList.remove('anim'),300)},()=>b.textContent='Gagal').finally(()=>setTimeout(()=>b.textContent='Salin',1500))});
 
 // Klik kuis, latihan, selesai
-$$('.quiz button').forEach(b=>b.onclick=()=>put(b.parentNode.dataset.k,[...b.parentNode.querySelectorAll('button')].indexOf(b)));
+$$('.quiz button').forEach(b=>b.onclick=()=>{put(b.parentNode.dataset.k,[...b.parentNode.querySelectorAll('button')].indexOf(b));b.classList.remove('anim');void b.offsetWidth;b.classList.add('anim');setTimeout(()=>b.classList.remove('anim'),400)});
 $$('.lat input').forEach(i=>i.onchange=()=>put(i.dataset.k,i.checked));
-$$('.fin').forEach(b=>b.onclick=()=>{const i=b.dataset.id,d=!val('d:'+i);put('d:'+i,d);if(d)location.hash=ids[ids.indexOf(i)+1]||'mulai'});
+$$('.fin').forEach(b=>b.onclick=()=>{const i=b.dataset.id,d=!val('d:'+i);put('d:'+i,d);if(!d)return;
+  const n=ids.filter(x=>val('d:'+x)).length,a=$('nav a[data-ch="'+i+'"]'),o=$('#pct');a.classList.add('baru');setTimeout(()=>a.classList.remove('baru'),900);o.classList.remove('denyut');void o.offsetWidth;o.classList.add('denyut');
+  toast(n===ids.length?'Semua '+n+' bab selesai.':'Bab '+title(i)+' selesai. '+n+' dari '+ids.length+' bab.');location.hash=ids[ids.indexOf(i)+1]||'mulai'});
 let arm=0;$('#reset').onclick=e=>{if(!arm){arm=setTimeout(()=>{arm=0;e.target.textContent='Reset progres'},4000);e.target.textContent='Yakin? Klik sekali lagi';return}
   clearTimeout(arm);arm=0;e.target.textContent='Reset progres';const t=Date.now(),st=P0.st;for(const k in st)st[k]=[k[0]==='q'?-1:k==='last'?'':false,t];P0.local();P0.push();paint()};
 
@@ -341,7 +408,7 @@ const P=[['Spring Boot','Aplikasi pinjamanmu mengirim satu jurnal lewat REST, RF
 ['GL posting','BAPI atau I_JournalEntryTP membuat dokumen akuntansi.','Debit positif, kredit negatif, total wajib nol. Ada simulatornya.','glbapi'],
 ['HANA','Jurnal tersimpan di ACDOCA dan dibaca lewat CDS view.','CDS itu @Entity, DTO, dan aturan akses dalam satu file.','cds']];
 $('#path').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
-const stn=i=>{$$('#path button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const p=P[i];$('#stasiun').innerHTML=`<p>${p[1]}</p><p>${p[2]}<br><a href="#${p[3]}">Buka bab ${esc(title(p[3]))}</a></p>`};
+const stn=i=>{$$('#path button').forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.classList.toggle('lewat',j<i)});$('#path').style.setProperty('--k',i);const p=P[i];$('#stasiun').innerHTML=`<p>${p[1]}</p><p>${p[2]}<br><a href="#${p[3]}">Buka bab ${esc(title(p[3]))}</a></p>`};
 $$('#path button').forEach((b,i)=>b.onclick=()=>stn(i));stn(4);
 
 // Aturan bersama kedua simulator
@@ -355,11 +422,12 @@ function check(rows,open=true){const e=[];if(rows.length<2)e.push('Minimal dua b
 
 // Simulator GL
 const SET={cair:[[113100,'',10000000,0],[111200,'',0,9900000],[410500,'',0,100000]],angs:[[111200,'',1200000,0],[113100,'',0,1000000],[410100,'',0,0]],sewa:[[620100,'',500000,0],[111200,'',0,500000]]};
-let gl=SET.cair.map(r=>[...r]);
+let gl=SET.cair.map(r=>[...r]),glSt='';
 function drawGL(){$('#glrows').innerHTML=gl.map((r,i)=>`<div class="row" data-i="${i}"><label><span>Akun</span><select aria-label="Akun baris ${i+1}">${Object.keys(ACC).map(k=>`<option value="${k}"${k==r[0]?' selected':''}>${k} ${ACC[k][0]}</option>`).join('')}</select></label><label><span>Cost center</span><input aria-label="Cost center baris ${i+1}" value="${esc(r[1])}"></label><label><span>Debit</span><input class="num" type="number" min="0" aria-label="Debit baris ${i+1}" value="${r[2]||''}"></label><label><span>Kredit</span><input class="num" type="number" min="0" aria-label="Kredit baris ${i+1}" value="${r[3]||''}"></label><button type="button" class="x" aria-label="Hapus baris ${i+1}">×</button></div>`).join('');resGL()}
 function resGL(){const rows=gl.map(r=>({acc:r[0],cc:r[1].trim(),amt:(+r[2]||0)-(+r[3]||0)})),e=check(rows,$('#glper').value==='1');
   const d=gl.reduce((s,r)=>s+(+r[2]||0),0),k=gl.reduce((s,r)=>s+(+r[3]||0),0);
-  $('#glout').innerHTML=`<li>Total debit ${fmt(d)}, total kredit ${fmt(k)}</li>`+(e.length?e.map(x=>`<li class="e">${esc(x)}</li>`).join(''):'<li class="g">Lolos pengecekan. Jurnal siap diposting.</li>');
+  const m=Math.max(d,k,1),st=e.join('|')||'ok',baru=st!==glSt;glSt=st;
+  $('#glout').innerHTML=`<li>Total debit ${fmt(d)}, total kredit ${fmt(k)}<div class="neraca${d!==k?' timpang':''}" aria-hidden="true"><span>Debit<i><b style="--w:${d/m*100}%"></b></i></span><span>Kredit<i><b style="--w:${k/m*100}%"></b></i></span></div></li>`+(e.length?e.map(x=>`<li class="e${baru?' anim':''}">${esc(x)}</li>`).join(''):`<li class="g${baru?' anim':''}">Lolos pengecekan. Jurnal siap diposting.</li>`);
   $('#glpay').textContent=rows.map((r,i)=>`ITEMNO_ACC ${i+1} | GL_ACCOUNT ${String(r.acc).padStart(10,'0')} | AMT_DOCCUR ${r.amt}`).join('\n')}
 $('#glrows').addEventListener('input',e=>{const w=e.target.closest('.row'),i=+w.dataset.i,j=[...w.children].indexOf(e.target.closest('label'));gl[i][j]=j===1?e.target.value:+e.target.value;resGL()});
 $('#glrows').addEventListener('click',e=>{const b=e.target.closest('.x');if(b){gl.splice(+b.parentNode.dataset.i,1);drawGL()}});
@@ -418,7 +486,7 @@ function show(){['t0','t1','t2'].forEach((t,i)=>$('#'+t).setAttribute('aria-sele
 $('#pane').addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(b)goLine(+b.dataset.line)});
 
 async function go(test){const me=++seq,code=src.value,c=cur,n=code.split('\n').length;const bs=[$('#cek'),$('#run')];bs.forEach(b=>b.disabled=true);
-  tab=0;paneHTML='<p class="small">Menjalankan… <span id="loadn"></span></p>';show();let o;
+  tab=0;paneHTML='<p class="small">Menjalankan… <span id="loadn"></span><span class="muat"></span></p>';show();let o;
   try{o=await exec(test?code+c.test:code)}catch(e){o={ok:false,issues:[{line:0,text:'Mesin ABAP gagal dimuat. Cek koneksi, lalu coba lagi. ('+(e.message||e)+')'}]}}
   bs.forEach(b=>b.disabled=false);if(me!==seq||cur!==c)return;
   if(!o.ok){const own=o.issues.filter(i=>!i.file||/^z/.test(i.file)),l=own.filter(i=>i.line<=n),x=l.length?l:[{line:0,text:'Test tidak cocok dengan kodemu. Jangan ubah nama class, method, parameter, atau tipe yang sudah ada.'}];
@@ -426,7 +494,7 @@ async function go(test){const me=++seq,code=src.value,c=cur,n=code.split('\n').l
   if(o.tables&&Object.keys(o.tables).length)last=o;
   const lines=(o.out||'').split('\n'),ts=test?lines.filter(l=>l.startsWith('##')).map(l=>l.split('\t')):[];let h='';
   if(test){const rule=broken(c.rule,code),pass=ts.length>0&&!o.err&&!rule.length&&ts.every(t=>t[0]==='##1');
-    h+=`<p class="${pass?'g':'e'}"><strong>${pass?'Semua test lolos. Soal ini selesai.':ts.filter(t=>t[0]==='##1').length+' dari '+ts.length+' test lolos.'}</strong></p><ul class="res">${ts.map(t=>t[0]==='##1'?`<li><span class="g">Lolos</span> ${esc(t[1])}</li>`:`<li><span class="e">Gagal</span> ${esc(t[1])}<br>Harapan: <code>${esc(t[2])||'(kosong)'}</code><br>Hasilmu: <code>${esc(t[3]||'')||'(kosong)'}</code></li>`).join('')}${rule.map(r=>`<li><span class="e">Gagal</span> ${esc(r[1])}</li>`).join('')}</ul>`;
+    h+=`<p class="${pass?'g':'e'}"><strong>${pass?'<svg class="cek" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5"/><path d="M8 13.5l3.4 3.4L18.5 9.5" pathLength="1"/></svg>Semua test lolos. Soal ini selesai.':ts.filter(t=>t[0]==='##1').length+' dari '+ts.length+' test lolos.'}</strong></p><ul class="res">${ts.map(t=>t[0]==='##1'?`<li><span class="g">Lolos</span> ${esc(t[1])}</li>`:`<li><span class="e">Gagal</span> ${esc(t[1])}<br>Harapan: <code>${esc(t[2])||'(kosong)'}</code><br>Hasilmu: <code>${esc(t[3]||'')||'(kosong)'}</code></li>`).join('')}${rule.map(r=>`<li><span class="e">Gagal</span> ${esc(r[1])}</li>`).join('')}</ul>`;
     if(pass)put('c:'+c.id,true)}
   if(o.err){const nm=o.err.name.replace(/^PROG-ZPROG-/,''),L=o.err.line>0&&o.err.line<=n?o.err.line:0,tx=o.err.text==='An exception was raised.'?'':o.err.text;draw(L?[L]:[]);
     h+=`<div class="dump"><p><strong>Dump: ${esc(nm)}</strong>${L?` di <button type="button" class="x" style="padding:2px 10px;min-height:32px" data-line="${L}">baris ${L}</button>`:''}</p>${tx?`<p>${esc(tx)}</p>`:''}${TIP[nm]?`<p>${esc(TIP[nm])}</p>`:''}</div>`}else draw();

@@ -23,7 +23,7 @@ with sync_playwright() as p:
     if not 0<y<200 or 'ABAP SQL' not in g.title():fail+=1;print('link bagian salah',y,g.title())
     c=b.new_context(color_scheme='dark',viewport={'width':375,'height':780});g=c.new_page();g.goto(U)
     bg=lambda:g.evaluate('getComputedStyle(document.body).backgroundColor')
-    awal=bg();g.click('#tema');terang=bg();g.reload();lagi=bg()
+    awal=bg();g.click('#tema');g.wait_for_timeout(700);terang=bg();g.reload();lagi=bg()
     if not(awal!='rgb(255, 255, 255)' and terang==lagi=='rgb(255, 255, 255)'):fail+=1;print('tema salah',awal,terang,lagi)
     b.close()
 print('soal:',len(D['cases']),'gagal:',fail,'error konsol:',err);sys.exit(bool(fail or err))

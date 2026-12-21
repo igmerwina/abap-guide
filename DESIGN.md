@@ -2,7 +2,7 @@
 
 Dibaca sebagai: situs belajar berisi banyak bacaan dan kode, untuk developer Java yang baru masuk SAP, dengan gaya tenang yang meminjam kebiasaan SAP GUI.
 
-Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
+Dial: ENERGY 2 / RHYTHM 2 / MOTION 3
 
 ## Alasan tiap keputusan
 
@@ -22,8 +22,25 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
 
 ## Batas
 
-- Tidak ada animasi masuk. Satu-satunya gerak adalah isi bar progres, dan itu mati kalau perangkat meminta gerak dikurangi.
 - Teks minimal 4,5:1. Garis tepi kontrol minimal 3:1.
 - Target sentuh minimal 44px di HP, kecuali tautan di dalam kalimat.
 - Teks UI tanpa em dash, emoji, atau kata promosi. Panah di materi hanya untuk menunjukkan alur data.
 - Angka di halaman (jumlah bab, soal) dihitung dari isi saat build. Data jurnal dan pinjaman adalah contoh dan diberi keterangan.
+
+## Gerak
+
+Setiap gerak menjawab aksi pembaca atau menunjukkan apa yang berubah. Tidak ada animasi hiasan yang berulang sendiri. Semua gerak mati kalau perangkat meminta gerak dikurangi.
+
+| Gerak | Kapan | Gunanya |
+|---|---|---|
+| Kode ABAP muncul baris demi baris | Ganti contoh di beranda | Kesan menerjemahkan Java ke ABAP |
+| Garis jalur terisi, stasiun berdenyut | Beranda dibuka, stasiun diklik, bab terkait dibuka | Menunjukkan posisi di alur data |
+| Transisi halaman | Pindah bab | Menandai isi sudah berganti |
+| Tema menyebar dari tombol | Ganti tema | Menunjukkan sumber perubahan |
+| Notifikasi dan centang | Tandai bab selesai | Konfirmasi, karena halaman langsung pindah ke bab berikutnya |
+| Geleng dan tekan | Jawab kuis salah atau benar | Umpan balik tanpa harus membaca dulu |
+| Neraca debit dan kredit | Ubah angka di simulator | Selisih terlihat sebelum dibaca |
+| Bar progres baca | Scroll di bab | Sisa bacaan |
+| Buka tutup halus | Daftar isi, jawaban, modul | Isi tidak melompat |
+
+Durasi 0,14 sampai 1 detik dengan easing `cubic-bezier(.2,.7,.2,1)`. Gerak hanya pada `transform`, `opacity`, `clip-path`, dan lebar bar.
