@@ -56,6 +56,8 @@ chs=[];PAIRS=[]
 for f in sorted(glob.glob('content/*.md')):
     for part in re.split(r'^@@ ',open(f).read(),flags=re.M)[1:]:
         head,body=part.split(NL,1);chs.append([x.strip() for x in head.split('|')]+[body])
+URUT=['Fondasi','HANA dan data','ABAP modern','Finance dan GL','Integrasi','Clean code','Operasional','Penutup']
+chs.sort(key=lambda c:URUT.index(c[1]))
 STASIUN=['Spring Boot','PI/PO','AL11','Kode ABAP','GL posting','HANA']
 JALUR={c:i for i,s in enumerate(['http','idoc pipo1 pipo2 pipo3 cpi event','al11 file2','modular clean rap1 rap2 eml odata','fi glbapi glrap glrobust','hana cds cds2 amdp perf']) for c in s.split()}
 KET={'Fondasi':'Sintaks, tabel, SQL, OOP, dan cara membaca kode lama','Clean code':'Aturan menulis ABAP yang rapi, dengan contoh buruk dan baik','HANA dan data':'CDS view, SQLScript, dan performa','ABAP modern':'RAP, OData, enhancement, otorisasi, dan test','Finance dan GL':'Dasar akuntansi sampai posting jurnal yang aman','Integrasi':'File, IDoc, REST, PI/PO, dan event','Operasional':'Job, lock, log, support harian, dan Git','Penutup':'Proyek akhir dan kamus Java ke ABAP'}
