@@ -101,7 +101,7 @@ def chapter(i,c):
     st=JALUR.get(cid);strip='' if st is None else '<ol class="strip" aria-label="Posisi di perjalanan jurnal">'+''.join(f'<li{" aria-current=\"step\"" if k==st else ""}>{s}</li>' for k,s in enumerate(STASIUN))+'</ol>'
     return f'''<article class="view ch" id="v-{cid}" hidden>
 <header><p class="meta">Bab {i+1}, {mod}. {kd}. Sekitar {mins} menit.</p><h1>{html.escape(title)}</h1>{strip}</header>
-<details class="toc"><summary>Di bab ini</summary><ul>{''.join(f'<li><a href="#{k}">{t}</a></li>' for k,t in toc)}</ul></details>
+<details class="toc"><summary><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Daftar isi</summary><ol>{''.join(f'<li><a href="#{k}"><span>{t}</span></a></li>' for k,t in toc)}</ol></details>
 <div class="body">{body}
 <div class="foot"><button type="button" class="btn fin" data-id="{cid}">Tandai selesai dan lanjut</button>{prev}{nxt}</div></div>
 </article>'''
