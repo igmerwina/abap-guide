@@ -6,7 +6,7 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 
 ## Isi
 
-- **51 bab**: fondasi ABAP, clean code, HANA dan CDS, RAP, OData, GL posting, AL11, IDoc, PI/PO, Integration Suite, sampai operasional.
+- **51 bab dalam 8 modul**, urut dari prioritas: Fondasi, HANA dan data, ABAP modern, Finance dan GL, Integrasi, Clean code, Operasional, Penutup.
 - **Padanan Java** di hampir semua bab, misalnya RAP dibanding Spring Boot.
 - **Playground ABAP** dengan tabel contoh, folder AL11 tiruan, dan BAPI posting tiruan.
 - **24 soal kasus nyata** yang dicek otomatis, termasuk soal refactor.
@@ -16,6 +16,8 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 - **52 latihan dan 65 kuis**, dengan progres yang tersimpan di browser.
 - **Simulator** jurnal GL dan parser CSV.
 - **Kolom perintah** (`Ctrl K`): ketik T-code atau topik, lalu lompat ke bagian yang cocok.
+- **Pengaturan baca** (tombol `Aa`): ukuran huruf 90% sampai 140%, huruf sans atau serif, dan lebar teks sempit, normal, atau lebar. Ukuran berlaku ke seluruh isi bab, termasuk tabel dan diagram.
+- **Sidebar bisa disembunyikan**: daftar bab di kiri dan daftar isi bab di kanan, masing-masing dengan tombolnya sendiri. Pilihan baca dan sidebar tersimpan di browser.
 - Tema terang dan gelap, dan bisa dipakai penuh dengan keyboard.
 - Animasi yang menjawab aksi: kode ABAP muncul seperti diketik, jalur jurnal terisi, notifikasi bab selesai, neraca debit dan kredit. Mati otomatis kalau perangkat meminta gerak dikurangi.
 
@@ -26,6 +28,10 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 | Isi bab | Pencarian |
 |---|---|
 | ![Isi bab](docs/screenshots/bab.png) | ![Pencarian](docs/screenshots/cari.png) |
+
+| Diagram alur | Pengaturan baca |
+|---|---|
+| ![Diagram alur status IDoc](docs/screenshots/diagram.png) | ![Pengaturan baca dengan huruf serif dan teks lebar](docs/screenshots/pengaturan-baca.png) |
 
 | Simulator jurnal | Tampilan HP |
 |---|---|
