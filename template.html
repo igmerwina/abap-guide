@@ -153,6 +153,36 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 #pane .res li{animation:muncul .25s var(--ease) backwards}#pane .res li:nth-child(2){animation-delay:.05s}#pane .res li:nth-child(3){animation-delay:.1s}#pane .res li:nth-child(4){animation-delay:.15s}#pane .res li:nth-child(n+5){animation-delay:.2s}#pane>p:first-child,#pane .dump{animation:muncul .25s var(--ease) backwards}
 .muat{display:block;height:3px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--teal),transparent) no-repeat;background-size:45% 100%;animation:muat 1.1s linear infinite}
 .neraca{display:grid;gap:5px;margin-top:8px}.neraca span{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;font-size:14.5px;color:var(--mut)}.neraca i{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.neraca b{display:block;height:100%;width:var(--w);background:var(--teal);border-radius:4px;transition:width .4s var(--ease),background-color .3s}.neraca.timpang span+span b{background:var(--bad)}
+/* Hasil tabel di playground: bentuk tabel sungguhan, header petrol seperti kepala tabel di SAP GUI */
+.htb{margin:6px 0 18px;border:1px solid var(--line);border-radius:8px;overflow:hidden;animation:muncul .25s var(--ease) backwards}.htb .scroll{max-height:440px;overflow:auto}
+.htb table{width:100%;border-collapse:separate;border-spacing:0;font:14px/1.45 var(--mono);margin:0}
+.htb th{position:sticky;top:0;z-index:1;background:var(--fill);color:#fff;font-weight:600;text-align:left;padding:9px 14px;white-space:nowrap;border:0}
+.htb td{padding:7px 14px;white-space:nowrap;border:0;border-top:1px solid var(--line)}.htb tbody tr:nth-child(even) td{background:var(--soft)}.htb tbody tr:hover td{background:var(--mark);color:var(--markink)}
+.htb .n{text-align:right;font-variant-numeric:tabular-nums}.htb>p{margin:0;padding:7px 14px;font-size:14.5px;color:var(--mut);border-top:1px solid var(--line)}
+/* Cara kerja playground */
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:62ch}
+.alur{list-style:none;counter-reset:a;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:26px 0 26px!important;padding:0!important}
+.alur li{counter-increment:a;position:relative;background:var(--soft);border-radius:8px;padding:18px 18px 20px;margin:0;line-height:1.45;animation:muncul .35s var(--ease) backwards;animation-delay:calc(var(--d,0)*1s)}
+.alur li:nth-child(2){--d:.08}.alur li:nth-child(3){--d:.16}.alur li:nth-child(4){--d:.24;background:var(--fill);color:#fff}
+.alur li:not(:last-child)::after{content:"";position:absolute;right:-20px;top:50%;width:12px;height:12px;border:solid var(--teal);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.alur b{display:block;font-size:17px;margin:10px 0 4px}.alur b::before{content:counter(a)". "}.alur span{font-size:15.5px;color:var(--mut)}.alur li:last-child span{color:#e6f2f2}
+.ik{width:34px;height:34px;padding:6px;border-radius:8px;background:var(--bg);fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.alur li:last-child .ik{background:#ffd84d;stroke:#0b2b2d}
+@media(max-width:900px){.alur{grid-template-columns:1fr 1fr}.alur li:nth-child(2)::after{display:none}}
+@media(max-width:560px){.alur{grid-template-columns:1fr;gap:22px}.alur li::after{right:auto!important;left:50%;top:auto!important;bottom:-17px;transform:translateX(-50%) rotate(135deg)!important;display:block!important}.alur li:last-child::after{display:none!important}}
+#pglist h3 small{font-size:15px;font-weight:400;color:var(--mut);margin-left:6px}
+.berkas{list-style:none;padding:0!important}.berkas li{display:flex;flex-wrap:wrap;gap:4px 16px;padding:11px 0;border-top:1px solid var(--line);margin:0}.berkas span{color:var(--mut)}
+/* Diagram relasi tabel */
+.er{container-type:inline-size;margin:14px 0 26px}.er-in{display:flex;align-items:stretch}
+.ent{flex:1 1 0;min-width:0;border:1px solid var(--ctl);border-radius:8px;overflow:hidden;background:var(--bg);animation:muncul .35s var(--ease) backwards;animation-delay:calc(var(--i)*.09s)}
+.ent>b{display:block;background:var(--fill);color:#fff;padding:8px 12px;font:600 15px/1.3 var(--mono)}.ent>small{display:block;padding:6px 12px 2px;font-size:14px;color:var(--mut);line-height:1.35}
+.ent ul{list-style:none;margin:0!important;padding:4px 12px 10px!important;font:13.5px/1.75 var(--mono)}.ent li{margin:0;overflow-wrap:anywhere}.ent li.k{font-weight:700;color:var(--teal)}.ent li.k::after{content:" kunci";font:400 12.5px "Atkinson Hyperlegible Next",system-ui,sans-serif;color:var(--mut)}
+.rel{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.rel small{display:none}
+.kar{display:flex;align-items:center;width:100%;font:700 14px var(--mono);color:var(--teal)}.kar i{flex:1;height:3px;background:var(--teal);margin:0 3px;transform-origin:0 50%;animation:garis .4s var(--ease) .3s backwards}
+.er figcaption{margin-top:12px;font-size:15.5px;color:var(--mut);max-width:70ch}
+@container(max-width:620px){.er-in{flex-direction:column}.ent{flex:none}.rel{flex-basis:auto;flex-direction:row;padding:6px 0 6px 18px;justify-content:flex-start;gap:12px}.kar{flex-direction:column;width:auto;height:66px}.kar i{width:3px;height:auto;margin:2px 0;transform-origin:50% 0}.rel small{display:block;font:13.5px var(--mono);color:var(--mut)}.ent ul{columns:2}}
+/* Editor: tombol kembali dan chip tabel */
+.balik{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-6px 0 6px -4px;padding:0 10px 0 4px;border-radius:6px;font-weight:600;text-decoration:none}.balik:hover{background:var(--soft)}.balik svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}.chips button{font:600 14px var(--mono);min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--ctl);background:var(--bg);color:var(--teal)}.chips button:hover{background:var(--soft)}
 #glout li.anim{animation:muncul .25s var(--ease)}#hasil:not([hidden]){animation:turun .14s var(--ease)}
 .quiz .ok{background:var(--fill)!important;color:#fff;border-color:var(--fill)}.quiz .no{background:var(--badbg)!important;border-color:var(--bad);color:var(--bad)}.quiz .why{font-weight:400;padding-top:4px}
 .foot{display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);margin-top:36px;padding-top:24px}
@@ -186,10 +216,27 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 </style>
 <article class="view ch pg" id="v-playground" hidden>
 <div id="pglist"><h1>Playground dan soal kasus nyata</h1>
-<p>Kode ABAP di sini benar-benar di-compile dan dijalankan di browser. Ada {{NC}} soal dari masalah yang umum di proyek SAP, masing-masing dicek otomatis.</p>
-<div class="acts"><a class="btn" href="#bebas">Buka editor bebas</a></div>{{CASELIST}}
+<p class="lead">Kode ABAP di sini benar-benar di-compile dan dijalankan di browser. Ada {{NC}} soal dari masalah yang umum di proyek SAP, masing-masing dicek otomatis.</p>
+<ol class="alur" aria-label="Cara kerja playground">
+<li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><b>Kode ABAP</b><span>Tulis di editor, atau mulai dari kode awal soal.</span></li>
+<li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><b>Compiler</b><span>abaplint mengecek sintaks dan tipe, lalu menerjemahkannya ke JavaScript.</span></li>
+<li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 9l5 3-5 3z"/></svg><b>Runtime</b><span>open-abap menjalankannya di browser, dengan database contoh dan folder AL11 tiruan.</span></li>
+<li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>Hasil</b><span>Output, isi tabel, dan file. Di soal, test tersembunyi menentukan lolos atau belum.</span></li>
+</ol>
+<div class="acts"><a class="btn" href="#bebas">Buka editor bebas</a><a class="btn alt" href="#playground--soal">Pilih soal</a></div>
+<h2 id="playground--soal">Pilih soal</h2>
+<p>Tiap soal berisi kasus, kode awal yang salah atau belum selesai, dan test tersembunyi. Kerjakan berurutan dari yang mudah, atau langsung ke topik yang sedang kamu pelajari.</p>
+{{CASELIST}}
+<h2 id="playground--data">Data yang bisa dipakai</h2>
+<p>Semua tabel ini sudah terisi setiap kali program dijalankan. Perubahan dari programmu hilang di run berikutnya, jadi bebas bereksperimen.</p>
+<h3>Flight model</h3>
+{{ER_FLIGHT}}
+<h3>Pinjaman dan jurnal</h3>
+{{ER_LOAN}}
+<h3>Folder AL11 tiruan</h3>
+<ul class="berkas"><li><code>/interface/in/jurnal.csv</code><span>Jurnal dari sistem lain, termasuk baris yang sengaja rusak</span></li><li><code>/interface/in/mutasi_bank.csv</code><span>Mutasi bank untuk latihan rekonsiliasi</span></li></ul>
 <div class="box"><b>Yang perlu diketahui</b><p>Mesinnya compiler open source (abaplint dan open-abap), bukan sistem SAP asli. Sintaks bahasa, internal table, OOP, ABAP SQL, dan OPEN DATASET didukung. CDS, RAP, AMDP, Dynpro, dan ALV tidak ada.</p><p>BAPI posting hanya tiruan dengan aturan sederhana. Tabel pinjaman (ZLOAN_*) memakai tipe desimal biasa. Tabel flight model (SCARR, SPFLI, SFLIGHT, SBOOK, SCUSTOM) mengikuti SAP: harga IDR dan JPY tersimpan dibagi 100. Semua tabel di sini tanpa kolom client. Kode yang lolos tetap perlu dicek di sistem DEV.</p></div></div>
-<div id="work" hidden><div class="tugas"><p class="meta" id="wmeta"></p><h1 id="wtitle"></h1><div id="wstory"></div></div><div class="kerja">
+<div id="work" hidden><div class="tugas"><a class="balik" href="#playground"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Soal dan playground</a><p class="meta" id="wmeta"></p><h1 id="wtitle"></h1><div id="wstory"></div></div><div class="kerja">
 <div class="acts" id="samples"></div>
 <label class="lbl" for="src">Kode ABAP. Tekan Esc lalu Tab untuk keluar dari editor.</label>
 <div class="ed" id="ed"><div class="gut" id="gut" aria-hidden="true"></div><pre aria-hidden="true" id="hl"></pre><textarea id="src"spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
@@ -477,10 +524,16 @@ src.addEventListener('keydown',e=>{if(e.key==='Escape'){esc1=true;return}
 src.addEventListener('input',()=>{draw();DR.put(cur.id,src.value)});
 function setCode(s){src.value=s;draw();$('#ed').scrollTop=0}
 
+// Output program: baris yang diawali \x1e berisi data tabel dari cl_demo=>tampil dan out->write
+const angka=v=>/^-?[\d.,]+$/.test(v)&&!/^0\d/.test(v);
+const kotak=(c,rows,n)=>{const num=c.map((_,j)=>rows.length&&rows.every(r=>r[j]===''||angka(r[j])));
+  return `<div class="htb"><div class="scroll"><table><thead><tr>${c.map((x,j)=>`<th${num[j]?' class="n"':''}>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,j)=>`<td${num[j]?' class="n"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${n} baris${n>rows.length?`, ${rows.length} pertama ditampilkan`:''}</p></div>`};
+const keluaran=s=>{if(!s)return '<pre>(tidak ada output)</pre>';let h='',buf=[];const tutupPre=()=>{while(buf.length&&!buf[buf.length-1].trim())buf.pop();if(buf.length)h+='<pre>'+esc(buf.join('\n'))+'</pre>';buf=[]};
+  for(const l of s.split('\n')){if(l[0]==='\x1e'){tutupPre();try{const t=JSON.parse(l.slice(1));h+=kotak(t.c,t.r,t.n)}catch(e){buf.push(l.slice(1))}}else buf.push(l)}tutupPre();return h||'<pre>(tidak ada output)</pre>'};
 function show(){['t0','t1','t2'].forEach((t,i)=>$('#'+t).setAttribute('aria-selected',i===tab));const p=$('#pane');
   if(tab===0)p.innerHTML=paneHTML||'<p class="small">Klik Jalankan atau tekan Ctrl+Enter.</p>';
   else if(!last.tables)p.innerHTML='<p class="small">Data contoh muncul setelah mesin ABAP selesai dimuat.</p>';
-  else if(tab===1)p.innerHTML='<p class="small">Isi database setelah program terakhir selesai. Tabel flight model hanya muncul kalau programmu mengubahnya. Setiap kali dijalankan, data kembali ke kondisi awal.</p>'+Object.entries(last.tables).map(([n,t])=>`<h3>${esc(n.toUpperCase())}</h3>`+(t.rows.length?`<div class="scroll tb"><table><thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(String(v??'').trimEnd())}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="small">Kosong.</p>')).join('');
+  else if(tab===1)p.innerHTML='<p class="small">Isi database setelah program terakhir selesai. Tabel flight model hanya muncul kalau programmu mengubahnya. Setiap kali dijalankan, data kembali ke kondisi awal.</p>'+Object.entries(last.tables).map(([n,t])=>`<h3>${esc(n.toUpperCase())}</h3>`+(t.rows.length?kotak(t.cols.map(c=>c.toUpperCase()),t.rows.map(r=>r.map(v=>String(v??'').trimEnd())),t.rows.length):'<p class="small">Kosong.</p>')).join('');
   else p.innerHTML=Object.entries(last.files).map(([n,t])=>`<h2><code>${esc(n)}</code></h2><pre>${esc(t)||'(file kosong)'}</pre>`).join('')}
 ['t0','t1','t2'].forEach((t,i)=>$('#'+t).onclick=()=>{tab=i;show()});
 $('#pane').addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(b)goLine(+b.dataset.line)});
@@ -499,7 +552,7 @@ async function go(test){const me=++seq,code=src.value,c=cur,n=code.split('\n').l
   if(o.err){const nm=o.err.name.replace(/^PROG-ZPROG-/,''),L=o.err.line>0&&o.err.line<=n?o.err.line:0,tx=o.err.text==='An exception was raised.'?'':o.err.text;draw(L?[L]:[]);
     h+=`<div class="dump"><p><strong>Dump: ${esc(nm)}</strong>${L?` di <button type="button" class="x" style="padding:2px 10px;min-height:32px" data-line="${L}">baris ${L}</button>`:''}</p>${tx?`<p>${esc(tx)}</p>`:''}${TIP[nm]?`<p>${esc(TIP[nm])}</p>`:''}</div>`}else draw();
   const demo=lines.filter(l=>!l.startsWith('##')).join('\n').trimEnd();
-  if(demo||!test)h+=`${test?'<p class="small">Output programmu</p>':''}<pre>${esc(demo)||'(tidak ada output)'}</pre>`;
+  if(demo||!test)h+=`${test?'<p class="small">Output programmu</p>':''}${keluaran(demo)}`;
   paneHTML=h;show()}
 $('#run').onclick=()=>go(false);$('#cek').onclick=()=>go(true);
 let hn=0;
@@ -509,12 +562,15 @@ $('#sol').onclick=()=>{const h=$('#help');if(h.dataset.s){h.innerHTML='';h.datas
   $('#pakai').onclick=()=>{setCode(cur.sol);DR.put(cur.id,cur.sol)}};
 $('#ulang').onclick=()=>{const s=cur.code;src.focus();src.select();ins(s);setCode(s);DR.put(cur.id,s)};
 $('#samples').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const s=CS.samples[+b.dataset.i].c;setCode(s);DR.put('bebas',s);paneHTML='';tab=0;show()}});
+const TBL=['scarr','spfli','sflight','sbook','scustom','zloan_hdr','zloan_itm'];
+$('#wstory').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const n=b.dataset.t,v='lt_'+n,s=src.value.trimEnd();
+  setCode((s?s+'\n\n':'')+`SELECT * FROM ${n}\n  INTO TABLE @DATA(${v})\n  UP TO 20 ROWS.\ncl_demo=>tampil( ${v} ).`);DR.put('bebas',src.value);src.focus();src.setSelectionRange(src.value.length,src.value.length);$('#ed').scrollTop=$('#ed').scrollHeight;toast(n.toUpperCase()+' ditambahkan ke akhir kode. Klik Jalankan.')});
 function openWork(c){$('#pglist').hidden=!!c;$('#work').hidden=!c;cur=c?c.id==='bebas'?{id:'bebas',code:CS.samples[0].c,hint:[],rule:[]}:c:null;seq++;if(!c)return;const free=c.id==='bebas',i=CS.cases.indexOf(c);
   $('#wmeta').textContent=free?'Tulis kode apa saja. Draf tersimpan otomatis.':`Soal ${i+1} dari ${CS.cases.length}. ${c.lv}.`;$('#wtitle').textContent=free?'Editor bebas':c.t;
-  $('#wstory').innerHTML=free?'<p>Pilih contoh untuk mulai, atau tulis sendiri. <code>cl_demo=&gt;tampil( data )</code> adalah bantuan khusus playground untuk mencetak tabel.</p>':c.story+`<p class="small">Teori terkait: <a href="#${c.ch}">${esc(title(c.ch))}</a></p>`;
+  $('#wstory').innerHTML=free?'<p>Pilih contoh untuk mulai, atau tulis sendiri. <code>cl_demo=&gt;tampil( data )</code> adalah bantuan khusus playground yang menampilkan data sebagai tabel.</p><p class="small">Klik tabel untuk menambahkan SELECT-nya ke akhir kode:</p><div class="chips">'+TBL.map(n=>`<button type="button" data-t="${n}">${n.toUpperCase()}</button>`).join('')+'</div><p class="small"><a href="#playground--data">Lihat relasi tabelnya</a></p>':c.story+`<p class="small">Teori terkait: <a href="#${c.ch}">${esc(title(c.ch))}</a></p>`;
   $('#work').classList.toggle('soal',!free);$('#samples').innerHTML=free?CS.samples.map((s,j)=>`<button type="button" class="btn alt" data-i="${j}">${esc(s.t)}</button>`).join(''):'';
   ['cek','hint','sol','ulang'].forEach(k=>$('#'+k).hidden=free);$('#run').classList.toggle('alt',!free);
-  $('#nextcase').hidden=free||i===CS.cases.length-1;if(!free&&CS.cases[i+1])$('#nextcase').href='#soal-'+CS.cases[i+1].id;
+  const nx=free?CS.cases.find(x=>!val('c:'+x.id))||CS.cases[0]:CS.cases[i+1];$('#nextcase').hidden=!nx;if(nx){$('#nextcase').href='#soal-'+nx.id;$('#nextcase').textContent=free?'Coba soal: '+nx.t:'Soal berikutnya'}
   hn=0;$('#help').innerHTML='';$('#help').dataset.s='';$('#sol').textContent='Lihat solusi';setCode(DR.val(c.id)??cur.code);$('#run').disabled=$('#cek').disabled=false;
   paneHTML='';tab=0;show();if(!last.tables)exec('REPORT zkosong.').then(o=>{if(!last.tables&&o.tables){last=o;if(tab)show()}}).catch(()=>{})}
 

@@ -777,13 +777,15 @@ Range kosong berarti "semua". Mirip `Specification` yang tidak menambah predicat
 
 Hampir semua buku dan tutorial ABAP memakai *flight model*: tabel maskapai, rute, penerbangan, dan booking. Perannya seperti PetClinic di dunia Spring. Playground di sini punya tabel dengan nama dan field yang sama, jadi contoh dari tutorial SAP bisa langsung dicoba.
 
-| Tabel | Isi | Kunci | Padanan JPA |
-|---|---|---|---|
-| `SCARR` | Maskapai dan mata uangnya | `CARRID` | `@Entity Carrier` |
-| `SPFLI` | Rute tetap, misalnya GA 0402 Jakarta ke Denpasar | `CARRID`, `CONNID` | `@ManyToOne Carrier` |
-| `SFLIGHT` | Satu penerbangan pada satu tanggal, kapasitas, kursi terisi | `CARRID`, `CONNID`, `FLDATE` | composite key `@IdClass` |
-| `SBOOK` | Satu booking satu penumpang | `CARRID`, `CONNID`, `FLDATE`, `BOOKID` | `@ManyToOne Flight` |
-| `SCUSTOM` | Pelanggan dan diskonnya | `ID` | `@Entity Customer` |
+| Tabel | Isi | Padanan JPA |
+|---|---|---|
+| `SCARR` | Maskapai dan mata uangnya | `@Entity Carrier` |
+| `SPFLI` | Rute tetap, misalnya GA 0402 Jakarta ke Denpasar | `@ManyToOne Carrier` |
+| `SFLIGHT` | Satu penerbangan pada satu tanggal, kapasitas, kursi terisi | composite key `@IdClass` |
+| `SBOOK` | Satu booking satu penumpang | `@ManyToOne Flight` |
+| `SCUSTOM` | Pelanggan dan diskonnya | `@Entity Customer` |
+
+{{ER_FLIGHT}}
 
 Kursi terisi di `SFLIGHT` (`SEATSOCC` ekonomi, `SEATSOCC_B` bisnis, `SEATSOCC_F` first) selalu sama dengan jumlah booking yang tidak batal di `SBOOK`. Kamu bisa mencocokkannya sendiri dengan `COUNT(*)`.
 

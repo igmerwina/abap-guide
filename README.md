@@ -10,6 +10,7 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 - **Padanan Java** di hampir semua bab, misalnya RAP dibanding Spring Boot.
 - **Playground ABAP** dengan tabel contoh, folder AL11 tiruan, dan BAPI posting tiruan.
 - **24 soal kasus nyata** yang dicek otomatis, termasuk soal refactor.
+- **Hasil sebagai tabel**: `cl_demo=>tampil` dan `out->write` menampilkan data sebagai tabel berwarna, lengkap dengan diagram relasi tabel di halaman playground.
 - **Tabel flight model** (SCARR, SPFLI, SFLIGHT, SBOOK, SCUSTOM) di playground, dengan nama dan field seperti tutorial SAP. Datanya buatan sendiri dan konsisten: kursi terisi di SFLIGHT sama dengan jumlah booking di SBOOK.
 - **52 latihan dan 65 kuis**, dengan progres yang tersimpan di browser.
 - **Simulator** jurnal GL dan parser CSV.

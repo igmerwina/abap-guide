@@ -35,6 +35,20 @@ import json,os
 CS=json.load(open('playground/cases.json'))
 for c in CS['cases']:
     c['story']=md(c['story']);c['hint']=[re.sub('^<p>|</p>$','',md(h)) for h in c['hint']]
+# Diagram relasi tabel. Kunci ditulis dengan * di depan. Jumlah baris diambil dari data playground.
+def er(ents,rels,cap):
+    o='<figure class="er"><div class="er-in">'
+    for i,(n,d,fs) in enumerate(ents):
+        if i:
+            a,b,k=rels[i-1];o+=f'<div class="rel" aria-hidden="true"><span class="kar"><b>{a}</b><i></i><b>{b}</b></span><small>{k}</small></div>'
+        jml=CS['db'].get(n.lower());jml=f'{jml:,}'.replace(',','.')+' baris' if jml else 'awalnya kosong'
+        o+=f'<div class="ent" style="--i:{i}"><b>{n}</b><small>{d}, {jml}</small><ul>'+''.join(f'<li class="k">{f[1:]}</li>' if f[0]=='*' else f'<li>{f}</li>' for f in fs)+'</ul></div>'
+    return o+f'</div><figcaption>{cap}</figcaption></figure>'
+FLIGHT_ER=lambda:er([('SCARR','Maskapai',['*CARRID','CARRNAME','CURRCODE']),('SPFLI','Rute',['*CARRID','*CONNID','CITYFROM','CITYTO','DEPTIME']),('SFLIGHT','Penerbangan',['*CARRID','*CONNID','*FLDATE','PRICE','SEATSOCC']),('SBOOK','Booking',['*CARRID','*CONNID','*FLDATE','*BOOKID','CUSTOMID','LOCCURAM','CANCELLED']),('SCUSTOM','Pelanggan',['*ID','NAME','CITY','DISCOUNT'])],
+  [('1','n','CARRID'),('1','n','CARRID, CONNID'),('1','n','+ FLDATE'),('n','1','CUSTOMID = ID')],
+  'Satu maskapai punya banyak rute, satu rute terbang di banyak tanggal, satu penerbangan punya banyak booking, dan tiap booking milik satu pelanggan. Field tebal adalah kunci. Hubungkan tabel lewat kunci yang sama: <code>CARRID</code>, lalu <code>CONNID</code>, lalu <code>FLDATE</code>. SBOOK ke SCUSTOM lewat <code>CUSTOMID = ID</code>.')
+LOAN_ER=lambda:er([('ZLOAN_HDR','Pinjaman',['*LOAN_ID','CUSTOMER_NAME','STATUS','PRINCIPAL','BRANCH']),('ZLOAN_ITM','Angsuran',['*LOAN_ID','*INSTALLMENT_NO','DUE_DATE','INTEREST','PAID'])],[('1','n','LOAN_ID')],
+  'Satu pinjaman punya banyak angsuran, dihubungkan lewat <code>LOAN_ID</code>. Tabel <code>ZMOCK_JOURNAL</code> dan <code>ZFI_POST_LOG</code> awalnya kosong dan terisi saat kamu memanggil BAPI posting tiruan.')
 chs=[];PAIRS=[]
 for f in sorted(glob.glob('content/*.md')):
     for part in re.split(r'^@@ ',open(f).read(),flags=re.M)[1:]:
@@ -65,7 +79,7 @@ def chapter(i,c):
             op=re.findall(r'^([-+]) (.*)$',t,flags=re.M);why=re.search(r'^> (.*)$',t,flags=re.M)[1]
             assert sum(o[0]=='+' for o in op)==1,(cid,arg)
             quiz.append(f'<div class="quiz" data-k="{key}"><p>{inl(arg)}</p>'+NL.join(f'<button type="button"{" data-ok" if o[0]=="+" else ""}>{inl(o[1])}</button>' for o in op)+f'<p class="why" hidden><b></b><span>{inl(why)}</span></p></div>')
-    h=''.join(main).replace('<p>{{SIM_GL}}</p>',SIM_GL).replace('<p>{{SIM_CSV}}</p>',SIM_CSV)
+    h=''.join(main).replace('<p>{{SIM_GL}}</p>',SIM_GL).replace('<p>{{SIM_CSV}}</p>',SIM_CSV).replace('<p>{{ER_FLIGHT}}</p>',FLIGHT_ER())
     kd={'Konsep':'Konsep','Klasik':'ABAP klasik','Modern':'ABAP modern','Keduanya':'Klasik dan modern'}[kind]
     prev=f'<a class="btn alt" href="#{chs[i-1][0]}">Bab sebelumnya</a>' if i else ''
     nxt=f'<a class="btn alt" href="#{chs[i+1][0]}">Bab berikutnya</a>' if i+1<len(chs) else ''
@@ -92,10 +106,10 @@ for c in chs:
 link=lambda c,x='':f'<a href="#{c[0]}" data-ch="{c[0]}"><span class="tick"></span><span>{html.escape(c[2])}<span class="vh"></span></span>{x}</a>'
 nav=''.join(f'<details data-m><summary><span>{m}</span><small></small></summary>'+''.join(link(c) for c in chs if c[1]==m)+'</details>\n' for m in mods)
 ml=''.join(f'<details class="mod" data-m><summary><b>{m}</b><span>{KET[m]}</span><div class="bar" aria-hidden="true"><i></i></div><small></small></summary><div class="isi">'+''.join(link(c,f'<small>{c[3]} mnt</small>') for c in chs if c[1]==m)+'</div></details>\n' for m in mods)
-cl=''.join(f'<h2>{lv}</h2><ul class="cases">'+''.join(f'<li><a href="#soal-{c["id"]}" data-case="{c["id"]}"><span class="tick"></span><span>{html.escape(c["t"])}</span></a></li>' for c in CS['cases'] if c['lv']==lv)+'</ul>' for lv in('Mudah','Sedang','Sulit'))
+cl=''.join(f'<h3>{lv} <small>{sum(c["lv"]==lv for c in CS["cases"])} soal</small></h3><ul class="cases">'+''.join(f'<li><a href="#soal-{c["id"]}" data-case="{c["id"]}"><span class="tick"></span><span>{html.escape(c["t"])}</span></a></li>' for c in CS['cases'] if c['lv']==lv)+'</ul>' for lv in('Mudah','Sedang','Sulit'))
 MB=str(round((os.path.getsize('public/abap-compiler.js')+os.path.getsize('public/abap-runtime.js'))/1048576,1)).replace('.',',')
 t=open('template.html').read()
-for k,v in dict(FONTS=FONTS,N=str(len(chs)),NC=str(len(CS['cases'])),CASELIST=cl,CASES=json.dumps(CS,ensure_ascii=False).replace('<','\\u003c'),MB=MB,NAV=nav,MODS=ml,BODY=NL.join(chapter(i,c) for i,c in enumerate(chs))).items():t=t.replace('{{'+k+'}}',v)
+for k,v in dict(ER_FLIGHT=FLIGHT_ER(),ER_LOAN=LOAN_ER(),FONTS=FONTS,N=str(len(chs)),NC=str(len(CS['cases'])),CASELIST=cl,CASES=json.dumps(CS,ensure_ascii=False).replace('<','\\u003c'),MB=MB,NAV=nav,MODS=ml,BODY=NL.join(chapter(i,c) for i,c in enumerate(chs))).items():t=t.replace('{{'+k+'}}',v)
 json.dump(PAIRS,open('playground/pairs.json','w'))
 import os;os.makedirs('public',exist_ok=True);open('public/index.html','w').write(t)
 ids={c[0] for c in chs}|{'mulai','playground','bebas'}|{'soal-'+c['id'] for c in CS['cases']}|{'isi'}|set(re.findall(r'<h2 id="([^"]+)"',t))

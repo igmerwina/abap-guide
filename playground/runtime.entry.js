@@ -15,7 +15,8 @@ export async function runABAP(user,cls){
   set('uname','DEVELOPER');set('mandt','100');set('datum',`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`);set('uzeit',p(d.getHours())+p(d.getMinutes())+p(d.getSeconds()));set('repid',cls||'ZPROG');
   const tf=abap.templateFormatting;abap.templateFormatting=(v,o)=>{if(o&&o.currency!==undefined){const c=String(o.currency.get?o.currency.get():o.currency).trim(),z=/^(IDR|JPY|KRW|VND)$/.test(c),{currency,...q}=o;const x=Number(un(v).get());return tf(new abap.types.Packed({length:16,decimals:z?0:2}).set(new abap.types.String().set(z?String(Math.round(x*100)):x.toFixed(2))),q)}return tf(v,o)};
   await installLib(abap);
-  const C=abap.Classes.ZCL_PG_OUT,txt=v=>fmt(v,abap);
+  // Tabel dan structure dikirim sebagai satu baris data (diawali \x1e), lalu digambar jadi tabel oleh halaman
+  const C=abap.Classes.ZCL_PG_OUT,txt=v=>{const t=grid(v,abap);return t?'\x1e'+JSON.stringify(t):fmt(v,abap)};
   C.prototype.if_oo_adt_classrun_out$write=async function(i){const n=i&&i.name?i.name.get():'';abap.statements.write(new abap.types.String().set((n?n+'\n':'')+txt(i.data)),{newLine:true});return this.me};
   abap.Classes.CL_DEMO.tampil=async i=>{abap.statements.write(new abap.types.String().set(txt(i.data)),{newLine:true})};
   // Tabel flight model besar, jadi hanya ditampilkan kalau programmu mengubahnya
@@ -28,6 +29,12 @@ export async function runABAP(user,cls){
   const files={};for(const k in fsx)files[k]=dec.decode(fsx[k]).slice(0,20000);
   return {out,err,tables,files};
 }
+function grid(v,abap){v=un(v);if(v==null)return null;
+  if(typeof v.array==='function'){const a=v.array();if(!a.length)return null;const f=un(a[0]),g=f&&f.get();
+    if(g&&typeof g==='object'&&!(g instanceof Date)){const ks=Object.keys(g);return{c:ks.map(k=>k.toUpperCase()),r:a.slice(0,500).map(r=>ks.map(k=>fmt(un(r).get()[k],abap))),n:a.length}}
+    return{c:['NILAI'],r:a.slice(0,500).map(x=>[fmt(x,abap)]),n:a.length}}
+  const g=v.get&&v.get();if(g&&typeof g==='object'&&!(g instanceof Date)){const ks=Object.keys(g);return{c:ks.map(k=>k.toUpperCase()),r:[ks.map(k=>fmt(g[k],abap))],n:1}}
+  return null}
 const un=v=>v&&v.getPointer&&!v.array?un(v.getPointer()):v;
 function fmt(v,abap){v=un(v);if(v==null)return'';
   if(typeof v.array==='function'){const a=v.array();if(!a.length)return'(tabel kosong)';const f=un(a[0]);
