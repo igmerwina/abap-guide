@@ -37,6 +37,69 @@ kostl CHAR 10
 dmbtr DEC 15 2
 waers CHAR 5
 sgtxt CHAR 50`);
+// Flight model: nama tabel dan field mengikuti tutorial SAP, tanpa kolom MANDT. Isinya data buatan sendiri (seed.mjs).
+tabl('scarr','TRANSP',`*carrid CHAR 3
+carrname CHAR 20
+currcode CUKY 5
+url CHAR 255`);
+tabl('spfli','TRANSP',`*carrid CHAR 3
+*connid NUMC 4
+countryfr CHAR 3
+cityfrom CHAR 20
+airpfrom CHAR 3
+countryto CHAR 3
+cityto CHAR 20
+airpto CHAR 3
+fltime INT4 10
+deptime TIMS 6
+arrtime TIMS 6
+distance QUAN 9 4
+distid UNIT 3
+fltype CHAR 1
+period INT1 3`);
+tabl('sflight','TRANSP',`*carrid CHAR 3
+*connid NUMC 4
+*fldate DATS 8
+price CURR 15 2
+currency CUKY 5
+planetype CHAR 10
+seatsmax INT4 10
+seatsocc INT4 10
+paymentsum CURR 17 2
+seatsmax_b INT4 10
+seatsocc_b INT4 10
+seatsmax_f INT4 10
+seatsocc_f INT4 10`);
+tabl('sbook','TRANSP',`*carrid CHAR 3
+*connid NUMC 4
+*fldate DATS 8
+*bookid NUMC 8
+customid NUMC 8
+custtype CHAR 1
+smoker CHAR 1
+luggweight QUAN 8 4
+wunit UNIT 3
+class CHAR 1
+forcuram CURR 15 2
+forcurkey CUKY 5
+loccuram CURR 15 2
+loccurkey CUKY 5
+order_date DATS 8
+cancelled CHAR 1
+reserved CHAR 1
+passname CHAR 25`);
+tabl('scustom','TRANSP',`*id NUMC 8
+name CHAR 25
+form CHAR 15
+street CHAR 30
+postcode CHAR 10
+city CHAR 25
+country CHAR 3
+telephone CHAR 30
+custtype CHAR 1
+discount NUMC 3
+langu CHAR 1
+email CHAR 40`);
 tabl('bapiache09','INTTAB',`obj_type CHAR 5
 obj_key CHAR 20
 obj_sys CHAR 10

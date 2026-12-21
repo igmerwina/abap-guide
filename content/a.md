@@ -773,6 +773,38 @@ Range kosong berarti "semua". Mirip `Specification` yang tidak menambah predicat
 | Second level cache | Table buffering di DDIC |
 ::end
 
+## Latihan dengan flight model
+
+Hampir semua buku dan tutorial ABAP memakai *flight model*: tabel maskapai, rute, penerbangan, dan booking. Perannya seperti PetClinic di dunia Spring. Playground di sini punya tabel dengan nama dan field yang sama, jadi contoh dari tutorial SAP bisa langsung dicoba.
+
+| Tabel | Isi | Kunci | Padanan JPA |
+|---|---|---|---|
+| `SCARR` | Maskapai dan mata uangnya | `CARRID` | `@Entity Carrier` |
+| `SPFLI` | Rute tetap, misalnya GA 0402 Jakarta ke Denpasar | `CARRID`, `CONNID` | `@ManyToOne Carrier` |
+| `SFLIGHT` | Satu penerbangan pada satu tanggal, kapasitas, kursi terisi | `CARRID`, `CONNID`, `FLDATE` | composite key `@IdClass` |
+| `SBOOK` | Satu booking satu penumpang | `CARRID`, `CONNID`, `FLDATE`, `BOOKID` | `@ManyToOne Flight` |
+| `SCUSTOM` | Pelanggan dan diskonnya | `ID` | `@Entity Customer` |
+
+Kursi terisi di `SFLIGHT` (`SEATSOCC` ekonomi, `SEATSOCC_B` bisnis, `SEATSOCC_F` first) selalu sama dengan jumlah booking yang tidak batal di `SBOOK`. Kamu bisa mencocokkannya sendiri dengan `COUNT(*)`.
+
+```abap
+" Penerbangan Garuda yang belum berangkat, beserta nama maskapainya
+SELECT FROM sflight AS f
+  INNER JOIN scarr AS c ON c~carrid = f~carrid
+  FIELDS c~carrname, f~connid, f~fldate,
+         f~seatsocc + f~seatsocc_b + f~seatsocc_f AS terisi
+  WHERE f~carrid = 'GA'
+    AND f~fldate >= @sy-datum
+  ORDER BY f~fldate
+  INTO TABLE @DATA(lt_flight).
+```
+
+::warn
+**Mata uang tanpa desimal.** Seperti di SAP asli, harga IDR dan JPY di kolom `CURR` tersimpan dibagi 100. Harga GA 0402 sebesar Rp1.450.000 tersimpan `14500.00`. Selalu tampilkan dengan `|{ price CURRENCY = currency }|`, dan jangan menjumlahkan nilai dari mata uang berbeda.
+::end
+
+Perbedaan dengan sistem asli: tabel di sini tidak punya kolom `MANDT`, kapasitas pesawat diperkecil supaya datanya ringan, dan semua jadwal serta pelanggan adalah data contoh. Coba contoh *Flight model* di [editor bebas](#bebas), lalu kerjakan soal kode di bawah.
+
 ::lat Perbaiki query
 ```abap
 LOOP AT lt_loan INTO DATA(ls).

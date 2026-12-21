@@ -1,3 +1,10 @@
+import {flight} from './seed.mjs';
+// Harapan soal flight model dihitung dari data contoh yang sama dengan isi database playground
+const FL=flight,BESAR=c=>/^(IDR|JPY)$/.test(c);
+const tampilUang=(v,c)=>BESAR(c)?String(Math.round(v*100)):v.toFixed(2);
+const rute=k=>FL.conn.filter(c=>c[3]===k).sort((a,b)=>a[9]<b[9]?-1:1).map(c=>c[0]+c[1]+';').join('');
+const penuh=(d,min)=>FL.fl.filter(f=>f[2]>=d).map(f=>[f[0],f[1],f[2],Math.round((f[7]+f[10]+f[12])*100/(f[6]+f[9]+f[11]))]).filter(f=>f[3]>=min).sort((a,b)=>b[3]-a[3]||(a[2]<b[2]?-1:a[2]>b[2]?1:0)||(a[0]+a[1]<b[0]+b[1]?-1:1)).map(f=>f[0]+f[1]+'/'+f[2]+'='+f[3]+';').join('');
+const omzet=()=>[...FL.carr].sort((a,b)=>a[0]<b[0]?-1:1).map(c=>{const bs=FL.book.filter(b=>b[0]===c[0]&&!b[15]);const t=Math.round(bs.reduce((x,b)=>x+b[12],0)*100)/100;return c[0]+':'+tampilUang(t,c[2])+':'+bs.length+';'}).join('');
 // Setiap soal: run = isi test tersembunyi. eq( n = nama act = hasil exp = harapan ).
 const S=(n,a,e)=>`eq( n = \`${n}\` act = ${a} exp = ${e} ).`;
 export const cases=[
@@ -194,6 +201,50 @@ fix:[['    " TODO: tulis SELECT di sini',`    SELECT FROM zloan_hdr AS h
 decl:'DATA t TYPE lcl_solusi=>tt_rekap. DATA r TYPE lcl_solusi=>ty_rekap. DATA s TYPE string.',
 run:['t = lcl_solusi=>rekap( ). LOOP AT t INTO r. s = |{ s }{ r-branch }={ r-bunga };|. ENDLOOP.',S('data contoh','s','`BDG1=960000.00;JKT1=240000.00;SBY1=450000.00;`'),"UPDATE zloan_itm SET paid = 'X' WHERE loan_id = '0000000006'. t = lcl_solusi=>rekap( ). CLEAR s. LOOP AT t INTO r. s = |{ s }{ r-branch }={ r-bunga };|. ENDLOOP.",S('cabang yang lunas hilang','s','`BDG1=960000.00;JKT1=240000.00;`')]},
 
+{id:'rute',lv:'Mudah',ch:'sql',t:'Pencarian rute kosong padahal datanya ada',
+story:`Aplikasi travel kantor memanggil method ini saat user mengetik kota asal. User mengetik \`Jakarta\`, hasilnya kosong. Padahal di \`SPFLI\` ada tiga rute dari Jakarta, tersimpan dengan huruf besar: \`JAKARTA\`.
+
+**Tugas:** perbaiki \`dari\`. Huruf besar, huruf kecil, dan spasi di pinggir input tidak boleh berpengaruh. Urutkan hasilnya menurut jam berangkat (\`DEPTIME\`).`,
+hint:['Ubah input dulu: `to_upper( condense( iv_kota ) )`.','Tambahkan `ORDER BY deptime` sebelum `INTO`.'],
+code:`CLASS lcl_solusi DEFINITION.
+  PUBLIC SECTION.
+    TYPES: BEGIN OF ty_rute,
+             carrid  TYPE spfli-carrid,
+             connid  TYPE spfli-connid,
+             cityto  TYPE spfli-cityto,
+             deptime TYPE spfli-deptime,
+           END OF ty_rute.
+    TYPES tt_rute TYPE STANDARD TABLE OF ty_rute WITH EMPTY KEY.
+    CLASS-METHODS dari
+      IMPORTING iv_kota        TYPE string
+      RETURNING VALUE(rt_rute) TYPE tt_rute.
+ENDCLASS.
+
+CLASS lcl_solusi IMPLEMENTATION.
+  METHOD dari.
+    SELECT carrid, connid, cityto, deptime
+      FROM spfli
+      WHERE cityfrom = @iv_kota
+      INTO CORRESPONDING FIELDS OF TABLE @rt_rute.
+  ENDMETHOD.
+ENDCLASS.
+
+START-OF-SELECTION.
+  cl_demo=>tampil( lcl_solusi=>dari( \`Jakarta\` ) ).`,
+fix:[[`    SELECT carrid, connid, cityto, deptime
+      FROM spfli
+      WHERE cityfrom = @iv_kota
+      INTO`,`    DATA(lv_kota) = to_upper( condense( iv_kota ) ).
+    SELECT carrid, connid, cityto, deptime
+      FROM spfli
+      WHERE cityfrom = @lv_kota
+      ORDER BY deptime
+      INTO`]],
+decl:'DATA t TYPE lcl_solusi=>tt_rute. DATA r TYPE lcl_solusi=>ty_rute. DATA s TYPE string.',
+run:['t = lcl_solusi=>dari( `Jakarta` ). LOOP AT t INTO r. s = |{ s }{ r-carrid }{ r-connid };|. ENDLOOP.',S('Jakarta, urut jam berangkat','s','`'+rute('JAKARTA')+'`'),
+ 'CLEAR s. t = lcl_solusi=>dari( ` new york ` ). LOOP AT t INTO r. s = |{ s }{ r-carrid }{ r-connid };|. ENDLOOP.',S('huruf kecil dan spasi','s','`'+rute('NEW YORK')+'`'),
+ 't = lcl_solusi=>dari( `Surabaya` ).',S('kota tanpa rute','|{ lines( t ) }|','`0`')]},
+
 {id:'driver',lv:'Sedang',ch:'sql',t:'Job malam tiba-tiba membaca seluruh tabel',
 story:`Job yang biasanya 2 menit berjalan 3 jam pada hari libur. Pada hari itu tidak ada pinjaman baru, jadi tabel driver untuk \`FOR ALL ENTRIES\` kosong.
 
@@ -223,6 +274,111 @@ START-OF-SELECTION.
 fix:[['  METHOD ambil_item.\n','  METHOD ambil_item.\n    IF it_loan IS INITIAL.\n      RETURN.\n    ENDIF.\n']],
 decl:'DATA l TYPE lcl_solusi=>tt_loan. DATA i TYPE lcl_solusi=>tt_item.',
 run:['i = lcl_solusi=>ambil_item( l ).',S('driver kosong','|{ lines( i ) }|','`0`'),"l = VALUE #( ( loan_id = '0000000001' ) ( loan_id = '0000000003' ) ). i = lcl_solusi=>ambil_item( l ).",S('dua pinjaman','|{ lines( i ) }|','`9`')]},
+
+{id:'okupansi',lv:'Sedang',ch:'sql',t:'Penerbangan yang hampir penuh',
+story:`Tim revenue memakai laporan ini untuk menaikkan harga penerbangan yang hampir penuh. Laporannya terasa janggal: penerbangan dengan kelas bisnis yang penuh tidak pernah muncul.
+
+Ternyata keterisian hanya dihitung dari kelas ekonomi. \`SFLIGHT\` punya tiga pasang kolom: \`SEATSMAX\`/\`SEATSOCC\` (ekonomi), \`_B\` (bisnis), dan \`_F\` (first).
+
+**Tugas:** perbaiki \`hampir_penuh\`. Hitung persen dari **semua kelas**: total kursi terisi × 100 / total kursi, dibulatkan ke bilangan bulat. Ambil penerbangan mulai \`iv_tanggal\`. Urutkan dari persen terbesar, lalu tanggal paling awal.`,
+hint:['Jumlahkan tiga kolom terisi dan tiga kolom kapasitas. Bisa di SELECT (`seatsocc + seatsocc_b + seatsocc_f AS isi`) atau di LOOP.','Variabel bertipe `i` membulatkan hasil bagi secara komersial, sama seperti yang diminta. Terakhir: `SORT rt_hasil BY persen DESCENDING fldate ASCENDING`.'],
+code:`CLASS lcl_solusi DEFINITION.
+  PUBLIC SECTION.
+    TYPES: BEGIN OF ty_hasil,
+             carrid TYPE sflight-carrid,
+             connid TYPE sflight-connid,
+             fldate TYPE sflight-fldate,
+             persen TYPE i,
+           END OF ty_hasil.
+    TYPES tt_hasil TYPE STANDARD TABLE OF ty_hasil WITH EMPTY KEY.
+    CLASS-METHODS hampir_penuh
+      IMPORTING iv_tanggal      TYPE d
+                iv_persen       TYPE i
+      RETURNING VALUE(rt_hasil) TYPE tt_hasil.
+ENDCLASS.
+
+CLASS lcl_solusi IMPLEMENTATION.
+  METHOD hampir_penuh.
+    SELECT carrid, connid, fldate, seatsmax, seatsocc
+      FROM sflight
+      WHERE fldate >= @iv_tanggal
+      INTO TABLE @DATA(lt_flight).
+
+    LOOP AT lt_flight INTO DATA(ls_flight).
+      DATA(lv_persen) = ls_flight-seatsocc * 100 / ls_flight-seatsmax.
+      IF lv_persen >= iv_persen.
+        APPEND VALUE #( carrid = ls_flight-carrid
+                        connid = ls_flight-connid
+                        fldate = ls_flight-fldate
+                        persen = lv_persen ) TO rt_hasil.
+      ENDIF.
+    ENDLOOP.
+  ENDMETHOD.
+ENDCLASS.
+
+START-OF-SELECTION.
+  cl_demo=>tampil( lcl_solusi=>hampir_penuh( iv_tanggal = '20261221' iv_persen = 80 ) ).`,
+fix:[[`    SELECT carrid, connid, fldate, seatsmax, seatsocc
+      FROM sflight`,`    SELECT carrid, connid, fldate,
+           seatsmax + seatsmax_b + seatsmax_f AS seatsmax,
+           seatsocc + seatsocc_b + seatsocc_f AS seatsocc
+      FROM sflight`],[`    ENDLOOP.
+  ENDMETHOD.`,`    ENDLOOP.
+    SORT rt_hasil BY persen DESCENDING fldate ASCENDING.
+  ENDMETHOD.`]],
+decl:'DATA t TYPE lcl_solusi=>tt_hasil. DATA r TYPE lcl_solusi=>ty_hasil. DATA s TYPE string.',
+run:["t = lcl_solusi=>hampir_penuh( iv_tanggal = '20261221' iv_persen = 80 ). LOOP AT t INTO r. s = |{ s }{ r-carrid }{ r-connid }/{ r-fldate }={ r-persen };|. ENDLOOP.",S('belum berangkat, minimal 80%','s','`'+penuh('20261221',80)+'`'),
+ "CLEAR s. t = lcl_solusi=>hampir_penuh( iv_tanggal = '20261001' iv_persen = 90 ). LOOP AT t INTO r. s = |{ s }{ r-carrid }{ r-connid }/{ r-fldate }={ r-persen };|. ENDLOOP.",S('semua kelas dihitung, minimal 90%','s','`'+penuh('20261001',90)+'`'),
+ "t = lcl_solusi=>hampir_penuh( iv_tanggal = '20280101' iv_persen = 0 ).",S('tanggal tanpa penerbangan','|{ lines( t ) }|','`0`')]},
+
+{id:'omzet',lv:'Sulit',ch:'sql',t:'Omzet per maskapai tanpa mencampur mata uang',
+story:`Laporan omzet booking dipakai rapat direksi. Ada tiga keluhan:
+
+1. Booking yang dibatalkan (\`CANCELLED = 'X'\`) ikut terhitung.
+2. Maskapai yang belum punya booking, misalnya Qantas, tidak muncul sama sekali. Direksi mengira datanya hilang.
+3. Nama maskapai dan mata uang tidak ada, jadi angka Rupiah dan Euro terlihat sejajar.
+
+**Tugas:** isi \`rekap\` dengan **satu** SELECT dari \`SCARR\` dan \`SBOOK\`. Satu baris per maskapai, urut kode maskapai, berisi nama, mata uang (\`CURRCODE\`), total \`LOCCURAM\`, dan jumlah booking yang tidak batal. Maskapai tanpa booking tampil dengan total 0.`,
+hint:['Mulai dari `SCARR` lalu `LEFT OUTER JOIN sbook`. Kalau mulai dari SBOOK, maskapai tanpa booking pasti hilang.','Syarat booking tidak batal ditaruh di ON, bukan WHERE: `ON b~carrid = c~carrid AND b~cancelled = @space`. Di WHERE, baris Qantas yang kolom SBOOK-nya kosong ikut terbuang.','`SUM( b~loccuram ) AS total, COUNT( b~bookid ) AS jumlah` lalu `GROUP BY c~carrid, c~carrname, c~currcode`.'],
+rule:[['LOOP AT','Jangan pakai LOOP. Biarkan database yang menjumlahkan.']],
+code:`CLASS lcl_solusi DEFINITION.
+  PUBLIC SECTION.
+    TYPES: BEGIN OF ty_omzet,
+             carrid   TYPE scarr-carrid,
+             carrname TYPE scarr-carrname,
+             waers    TYPE scarr-currcode,
+             total    TYPE sbook-loccuram,
+             jumlah   TYPE i,
+           END OF ty_omzet.
+    TYPES tt_omzet TYPE STANDARD TABLE OF ty_omzet WITH EMPTY KEY.
+    CLASS-METHODS rekap RETURNING VALUE(rt_omzet) TYPE tt_omzet.
+ENDCLASS.
+
+CLASS lcl_solusi IMPLEMENTATION.
+  METHOD rekap.
+    SELECT FROM sbook
+      FIELDS carrid, SUM( loccuram ) AS total, COUNT(*) AS jumlah
+      GROUP BY carrid
+      INTO CORRESPONDING FIELDS OF TABLE @rt_omzet.
+  ENDMETHOD.
+ENDCLASS.
+
+START-OF-SELECTION.
+  cl_demo=>tampil( lcl_solusi=>rekap( ) ).`,
+fix:[[`    SELECT FROM sbook
+      FIELDS carrid, SUM( loccuram ) AS total, COUNT(*) AS jumlah
+      GROUP BY carrid
+      INTO`,`    SELECT FROM scarr AS c
+      LEFT OUTER JOIN sbook AS b
+        ON b~carrid = c~carrid AND b~cancelled = @space
+      FIELDS c~carrid, c~carrname, c~currcode AS waers,
+             SUM( b~loccuram ) AS total, COUNT( b~bookid ) AS jumlah
+      GROUP BY c~carrid, c~carrname, c~currcode
+      ORDER BY c~carrid
+      INTO`]],
+decl:'DATA t TYPE lcl_solusi=>tt_omzet. DATA r TYPE lcl_solusi=>ty_omzet. DATA s TYPE string.',
+run:['t = lcl_solusi=>rekap( ). LOOP AT t INTO r. s = |{ s }{ r-carrid }:{ r-total CURRENCY = r-waers }:{ r-jumlah };|. ENDLOOP.',S('total per maskapai, batal tidak dihitung, Qantas nol','s','`'+omzet()+'`'),
+ "READ TABLE t INTO r WITH KEY carrid = 'GA'.",S('nama dan mata uang ikut','|{ r-carrname }/{ r-waers }|','`Garuda Indonesia/IDR`')]},
 
 {id:'nplus',lv:'Sedang',ch:'perf',t:'SELECT di dalam LOOP',
 story:`ST05 menunjukkan ribuan SELECT identik dari satu laporan. Ini N+1 yang sama seperti di JPA.
@@ -1239,6 +1395,34 @@ WRITE / |Halo { sy-uname }, hari ini { sy-datum DATE = ISO }|.
 DO 3 TIMES.
   WRITE / |Baris ke-{ sy-index }|.
 ENDDO.`},
+{t:'Flight model: maskapai, rute, booking',c:`REPORT zflight.
+
+" Tabel latihan: SCARR (maskapai), SPFLI (rute), SFLIGHT (penerbangan),
+" SBOOK (booking), SCUSTOM (pelanggan). Datanya contoh, bukan jadwal asli.
+
+SELECT carrid, connid, cityfrom, cityto, deptime
+  FROM spfli
+  WHERE carrid = 'GA'
+  ORDER BY connid
+  INTO TABLE @DATA(lt_rute).
+cl_demo=>tampil( lt_rute ).
+
+" Harga IDR dan JPY tersimpan dibagi 100, seperti di SAP asli.
+SELECT SINGLE price, currency FROM sflight
+  WHERE carrid = 'GA' AND connid = '0402'
+  INTO @DATA(ls_harga).
+WRITE / |Tersimpan: { ls_harga-price }|.
+WRITE / |Ditampilkan: { ls_harga-price CURRENCY = ls_harga-currency } { ls_harga-currency }|.
+
+SELECT FROM sbook AS b
+  INNER JOIN scustom AS c ON c~id = b~customid
+  FIELDS c~name, COUNT(*) AS booking
+  WHERE b~cancelled = @space
+  GROUP BY c~name
+  ORDER BY booking DESCENDING
+  INTO TABLE @DATA(lt_top)
+  UP TO 5 ROWS.
+cl_demo=>tampil( lt_top ).`},
 {t:'Class console (gaya ADT)',c:`CLASS zcl_hello DEFINITION PUBLIC FINAL CREATE PUBLIC.
   PUBLIC SECTION.
     INTERFACES if_oo_adt_classrun.

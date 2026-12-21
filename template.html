@@ -17,7 +17,7 @@
 html{scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}body.lock{overflow:hidden}
 h1,h2,h3{font-weight:700;line-height:1.2;text-wrap:balance;overflow-wrap:break-word}h1:focus,h2:focus{outline:none}
 h1{font-size:clamp(30px,3.6vw,42px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}h2{font-size:25px;margin:52px 0 12px}h3{font-size:19px;margin:0 0 8px}
-a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}button,summary,select,label,input[type=checkbox]{cursor:pointer}:disabled{cursor:not-allowed}button:active,summary:active,.btn:active,nav a:active,.toc a:active,.mod a:active,.cases a:active{box-shadow:inset 0 0 0 2px currentColor}mark{background:var(--mark);color:var(--markink);border-radius:2px}
+a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}td:first-child>code:only-child{white-space:nowrap}button,summary,select,label,input[type=checkbox]{cursor:pointer}:disabled{cursor:not-allowed}button:active,summary:active,.btn:active,nav a:active,.toc a:active,.mod a:active,.cases a:active{box-shadow:inset 0 0 0 2px currentColor}mark{background:var(--mark);color:var(--markink);border-radius:2px}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}[hidden]{display:none!important}
 .btn{min-height:46px;padding:8px 18px;border:1px solid var(--fill);background:var(--fill);color:#fff;border-radius:6px;font-weight:600;line-height:1.3;text-decoration:none;display:inline-flex;align-items:center}
 .btn:hover{background:#084a4f}.btn.alt{background:none;color:var(--teal);border-color:var(--ctl)}.btn.alt:hover{background:var(--soft)}
@@ -188,7 +188,7 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 <div id="pglist"><h1>Playground dan soal kasus nyata</h1>
 <p>Kode ABAP di sini benar-benar di-compile dan dijalankan di browser. Ada {{NC}} soal dari masalah yang umum di proyek SAP, masing-masing dicek otomatis.</p>
 <div class="acts"><a class="btn" href="#bebas">Buka editor bebas</a></div>{{CASELIST}}
-<div class="box"><b>Yang perlu diketahui</b><p>Mesinnya compiler open source (abaplint dan open-abap), bukan sistem SAP asli. Sintaks bahasa, internal table, OOP, ABAP SQL, dan OPEN DATASET didukung. CDS, RAP, AMDP, Dynpro, dan ALV tidak ada.</p><p>BAPI posting hanya tiruan dengan aturan sederhana. Tabel contoh memakai tipe desimal biasa tanpa kolom client, jadi pergeseran desimal Rupiah tidak terjadi di sini. Kode yang lolos tetap perlu dicek di sistem DEV.</p></div></div>
+<div class="box"><b>Yang perlu diketahui</b><p>Mesinnya compiler open source (abaplint dan open-abap), bukan sistem SAP asli. Sintaks bahasa, internal table, OOP, ABAP SQL, dan OPEN DATASET didukung. CDS, RAP, AMDP, Dynpro, dan ALV tidak ada.</p><p>BAPI posting hanya tiruan dengan aturan sederhana. Tabel pinjaman (ZLOAN_*) memakai tipe desimal biasa. Tabel flight model (SCARR, SPFLI, SFLIGHT, SBOOK, SCUSTOM) mengikuti SAP: harga IDR dan JPY tersimpan dibagi 100. Semua tabel di sini tanpa kolom client. Kode yang lolos tetap perlu dicek di sistem DEV.</p></div></div>
 <div id="work" hidden><div class="tugas"><p class="meta" id="wmeta"></p><h1 id="wtitle"></h1><div id="wstory"></div></div><div class="kerja">
 <div class="acts" id="samples"></div>
 <label class="lbl" for="src">Kode ABAP. Tekan Esc lalu Tab untuk keluar dari editor.</label>
@@ -480,7 +480,7 @@ function setCode(s){src.value=s;draw();$('#ed').scrollTop=0}
 function show(){['t0','t1','t2'].forEach((t,i)=>$('#'+t).setAttribute('aria-selected',i===tab));const p=$('#pane');
   if(tab===0)p.innerHTML=paneHTML||'<p class="small">Klik Jalankan atau tekan Ctrl+Enter.</p>';
   else if(!last.tables)p.innerHTML='<p class="small">Data contoh muncul setelah mesin ABAP selesai dimuat.</p>';
-  else if(tab===1)p.innerHTML='<p class="small">Isi database setelah program terakhir selesai. Setiap kali dijalankan, data kembali ke kondisi awal.</p>'+Object.entries(last.tables).map(([n,t])=>`<h3>${esc(n.toUpperCase())}</h3>`+(t.rows.length?`<div class="scroll tb"><table><thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(String(v??'').trimEnd())}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="small">Kosong.</p>')).join('');
+  else if(tab===1)p.innerHTML='<p class="small">Isi database setelah program terakhir selesai. Tabel flight model hanya muncul kalau programmu mengubahnya. Setiap kali dijalankan, data kembali ke kondisi awal.</p>'+Object.entries(last.tables).map(([n,t])=>`<h3>${esc(n.toUpperCase())}</h3>`+(t.rows.length?`<div class="scroll tb"><table><thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(v=>`<td>${esc(String(v??'').trimEnd())}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="small">Kosong.</p>')).join('');
   else p.innerHTML=Object.entries(last.files).map(([n,t])=>`<h2><code>${esc(n)}</code></h2><pre>${esc(t)||'(file kosong)'}</pre>`).join('')}
 ['t0','t1','t2'].forEach((t,i)=>$('#'+t).onclick=()=>{tab=i;show()});
 $('#pane').addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(b)goLine(+b.dataset.line)});

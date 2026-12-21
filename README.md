@@ -9,7 +9,8 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 - **51 bab**: fondasi ABAP, clean code, HANA dan CDS, RAP, OData, GL posting, AL11, IDoc, PI/PO, Integration Suite, sampai operasional.
 - **Padanan Java** di hampir semua bab, misalnya RAP dibanding Spring Boot.
 - **Playground ABAP** dengan tabel contoh, folder AL11 tiruan, dan BAPI posting tiruan.
-- **21 soal kasus nyata** yang dicek otomatis, termasuk soal refactor.
+- **24 soal kasus nyata** yang dicek otomatis, termasuk soal refactor.
+- **Tabel flight model** (SCARR, SPFLI, SFLIGHT, SBOOK, SCUSTOM) di playground, dengan nama dan field seperti tutorial SAP. Datanya buatan sendiri dan konsisten: kursi terisi di SFLIGHT sama dengan jumlah booking di SBOOK.
 - **52 latihan dan 65 kuis**, dengan progres yang tersimpan di browser.
 - **Simulator** jurnal GL dan parser CSV.
 - **Kolom perintah** (`Ctrl K`): ketik T-code atau topik, lalu lompat ke bagian yang cocok.
@@ -48,7 +49,8 @@ Situs ini statis. `vercel.json` sudah mengarahkan Vercel ke folder `public/` tan
 |---|---|
 | `content/*.md` | Materi bab, latihan, dan kuis |
 | `playground/cases.mjs` | Soal, solusi, dan test tersembunyi |
-| `playground/lib.mjs` | Tabel contoh dan BAPI tiruan |
+| `playground/lib.mjs` | Definisi tabel contoh dan BAPI tiruan |
+| `playground/seed.mjs` | Isi tabel contoh, termasuk generator data flight model |
 | `template.html` | Tampilan dan logika halaman |
 | `DESIGN.md` | Arah desain dan alasan tiap keputusan tampilan |
 | `fonts/` | Font Atkinson Hyperlegible dan lisensinya |

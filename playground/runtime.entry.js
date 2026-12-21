@@ -18,11 +18,13 @@ export async function runABAP(user,cls){
   const C=abap.Classes.ZCL_PG_OUT,txt=v=>fmt(v,abap);
   C.prototype.if_oo_adt_classrun_out$write=async function(i){const n=i&&i.name?i.name.get():'';abap.statements.write(new abap.types.String().set((n?n+'\n':'')+txt(i.data)),{newLine:true});return this.me};
   abap.Classes.CL_DEMO.tampil=async i=>{abap.statements.write(new abap.types.String().set(txt(i.data)),{newLine:true})};
+  // Tabel flight model besar, jadi hanya ditampilkan kalau programmu mengubahnya
+  const FLT=['scarr','spfli','sflight','sbook','scustom'],isi=t=>{try{return JSON.stringify(db.sqlite.exec(`SELECT * FROM "${t}"`))}catch(e){return''}},awal={};for(const t of FLT)awal[t]=isi(t);
   let err=null;
   try{await user(abap);if(cls){const o=new abap.Classes[cls]();await o.constructor_({});const w=new C();await w.constructor_({});await o.if_oo_adt_classrun$main({out:w.me})}}
   catch(e){err=await dump(e,abap)}
   const tables={};
-  for(const t of ['zloan_hdr','zloan_itm','zmock_journal','zfi_post_log']){try{const r=db.sqlite.exec(`SELECT * FROM "${t}"`);tables[t]=r[0]?{cols:r[0].columns,rows:r[0].values.slice(0,200)}:{cols:[],rows:[]}}catch(e){}}
+  for(const t of ['zloan_hdr','zloan_itm','zmock_journal','zfi_post_log',...FLT.filter(t=>isi(t)!==awal[t])]){try{const r=db.sqlite.exec(`SELECT * FROM "${t}"`);tables[t]=r[0]?{cols:r[0].columns,rows:r[0].values.slice(0,200)}:{cols:[],rows:[]}}catch(e){}}
   const files={};for(const k in fsx)files[k]=dec.decode(fsx[k]).slice(0,20000);
   return {out,err,tables,files};
 }
