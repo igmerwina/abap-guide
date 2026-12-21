@@ -13,6 +13,7 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 - **Diagram di bab**: alur LUW, posting idempoten, status IDoc, perjalanan pesan PI/PO, lapisan RAP dan CDS, urutan save RAP, transport, dan lainnya. Didefinisikan di `diagrams.py`.
 - **Hasil sebagai tabel**: `cl_demo=>tampil` dan `out->write` menampilkan data sebagai tabel berwarna, lengkap dengan diagram relasi tabel di halaman playground.
 - **Tabel flight model** (SCARR, SPFLI, SFLIGHT, SBOOK, SCUSTOM) di playground, dengan nama dan field seperti tutorial SAP. Datanya buatan sendiri dan konsisten: kursi terisi di SFLIGHT sama dengan jumlah booking di SBOOK.
+- **Bacaan lanjutan di tiap bab**: 132 tautan publik ke dokumentasi resmi SAP, ABAP cheat sheets dan Clean ABAP dari GitHub SAP, tutorial developers.sap.com, dan kursus gratis SAP Learning. Didefinisikan di `refs.py`.
 - **52 latihan dan 65 kuis**, dengan progres yang tersimpan di browser.
 - **Simulator** jurnal GL dan parser CSV.
 - **Kolom perintah** (`Ctrl K`): ketik T-code atau topik, lalu lompat ke bagian yang cocok.
@@ -63,6 +64,7 @@ Situs ini statis. `vercel.json` sudah mengarahkan Vercel ke folder `public/` tan
 | `DESIGN.md` | Arah desain dan alasan tiap keputusan tampilan |
 | `fonts/` | Font Atkinson Hyperlegible dan lisensinya |
 | `diagrams.py` | Isi diagram alur dan lapisan di bab |
+| `refs.py` | Daftar bacaan lanjutan per bab |
 | `build.py` | Menggabungkan semuanya jadi `public/index.html` |
 | `tests/` | Uji soal dan halaman di Chromium |
 | `public/` | Hasil build yang di-deploy |
