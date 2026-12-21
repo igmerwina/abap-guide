@@ -148,6 +148,10 @@ Ubah isi file, lalu lihat jurnal mana yang lolos. Coba rusak satu tanggal atau s
 | `ZCL_JOURNAL_IMPORT` | Orkestrasi |
 | `ZFI_JOURNAL_IMPORT` | Report tipis dengan parameter path dan mode test |
 
+Urutan kerjanya:
+
+{{D:file2}}
+
 ```abap
 METHOD parse.
   LOOP AT it_lines INTO DATA(lv_line) FROM 2.        " lewati header
@@ -246,6 +250,12 @@ IDoc ≈ pesan Kafka yang tersimpan di tabel, dengan status per pesan dan UI unt
 | 53 | Inbound: **berhasil** |
 | 51 | Inbound: **gagal di aplikasi** |
 | 56 | Inbound: error (sering partner profile) |
+
+Jalur yang biasa dilalui:
+
+{{D:idoc_in}}
+
+{{D:idoc_out}}
 
 ## T-code
 
@@ -465,12 +475,7 @@ EOIO memakai antrean. Satu pesan gagal akan **menahan semua pesan di belakangnya
 
 ## Alur pesan
 
-1. Sender adapter menerima, memberi message ID, menyimpan pesan.
-2. Receiver determination: ke siapa?
-3. Interface determination: interface dan mapping apa?
-4. Mapping.
-5. Receiver adapter mengirim.
-6. Status disimpan.
+{{D:pipo}}
 
 ## Masa depan PI/PO
 

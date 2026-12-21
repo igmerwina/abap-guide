@@ -90,13 +90,7 @@ Beri level: (1) class yang memanggil I_JournalEntryTP, (2) report yang memanggil
 
 ## Lapisan objek
 
-1. Tabel database `zloan`
-2. CDS root view `ZR_Loan`
-3. Behavior definition (BDEF) `ZR_Loan`
-4. Behavior implementation class `ZBP_R_LOAN`
-5. Projection view `ZC_Loan` dan projection behavior
-6. Service definition `ZUI_LOAN`
-7. Service binding `ZUI_LOAN_O4` (OData V4)
+{{D:rap}}
 
 ## Root view
 
@@ -264,8 +258,9 @@ Tiga parameter yang muncul di mana-mana:
 
 ## Dua fase
 
-1. **Interaction phase**: create, update, action, determination on modify. Perubahan masih di *transactional buffer* (mirip persistence context).
-2. **Save sequence**: validation on save → `finalize` → `check_before_save` → *point of no return* → `adjust_numbers` → `save`. Setelah titik itu tidak boleh gagal.
+Fase pertama adalah **interaction phase**: semua perubahan masih di *transactional buffer*, mirip persistence context di JPA. Fase kedua adalah **save sequence**, yang berjalan saat user menekan Save atau kode memanggil `COMMIT ENTITIES`.
+
+{{D:rap_save}}
 
 ::warn
 Di dalam RAP **dilarang** memakai `COMMIT WORK`, `ROLLBACK WORK`, atau BAPI yang commit sendiri. Framework yang memegang transaksi. Melanggar berarti dump `BEHAVIOR_ILLEGAL_STATEMENT`.
@@ -291,6 +286,8 @@ lock master total etag LastChangedAt
 ```
 
 Draft menyimpan input user yang belum selesai di tabel terpisah. User bisa menutup browser dan lanjut besok. Validasi baru wajib lolos saat Activate.
+
+{{D:draft}}
 
 ## Parent-child
 

@@ -180,6 +180,30 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 .kar{display:flex;align-items:center;width:100%;font:700 14px var(--mono);color:var(--teal)}.kar i{flex:1;height:3px;background:var(--teal);margin:0 3px;transform-origin:0 50%;animation:garis .4s var(--ease) .3s backwards}
 .er figcaption{margin-top:12px;font-size:15.5px;color:var(--mut);max-width:70ch}
 @container(max-width:620px){.er-in{flex-direction:column}.ent{flex:none}.rel{flex-basis:auto;flex-direction:row;padding:6px 0 6px 18px;justify-content:flex-start;gap:12px}.kar{flex-direction:column;width:auto;height:66px}.kar i{width:3px;height:auto;margin:2px 0;transform-origin:50% 0}.rel small{display:block;font:13.5px var(--mono);color:var(--mut)}.ent ul{columns:2}}
+/* Diagram alur (lk) dan lapisan (lps) di dalam bab */
+.dg{container-type:inline-size;margin:18px 0 28px}.dg figcaption{margin-top:12px;font-size:15.5px;color:var(--mut);max-width:70ch}
+.lk{list-style:none;counter-reset:lk;margin:0!important;padding:0!important}
+.lk>li{counter-increment:lk;position:relative;display:grid;grid-template-columns:auto;padding:0 0 18px 50px;margin:0;min-height:40px;animation:muncul .3s var(--ease) backwards;animation-delay:calc(var(--i)*.06s)}
+.lk>li::before{content:counter(lk);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:3px solid var(--teal);color:var(--teal);font:700 15px/1 var(--mono);box-sizing:border-box}
+.lk>li:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:32px;bottom:2px;width:3px;background:var(--line)}
+.lk>li.kunci::before{background:#ffd84d;border-color:#ffd84d;color:#0b2b2d}.lk>li.ok::before{background:var(--fill);border-color:var(--fill);color:#fff}
+.lk b{font-size:17px;line-height:1.35;padding-top:3px}.lk>li>span{color:var(--ink);line-height:1.55}.lk>li>span:not(.chp){margin-top:2px}
+.chp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chp code{background:var(--soft);border-radius:5px;padding:2px 8px;font-size:14px}
+.cbg{list-style:none;margin:8px 0 0!important;padding:0!important}.cbg li{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--teal);background:var(--soft);border-radius:0 6px 6px 0;font-size:15.5px;line-height:1.5}
+.cbg li.gagal{border-color:var(--bad);background:var(--badbg)}.cbg li.gagal b{color:var(--bad)}.cbg b{font-size:inherit;padding:0}
+@container(min-width:540px){
+ .lk.h{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:30px}
+ .lk.h>li{padding:16px 16px 18px;background:var(--soft);border-radius:8px;align-content:start;row-gap:4px}
+ .lk.h>li::before{position:static;margin-bottom:8px}
+ .lk.h>li:not(:last-child)::after{left:auto;right:-21px;top:50%;bottom:auto;width:11px;height:11px;background:none;border:solid var(--teal);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+ .lk.h>li.ok{background:var(--fill);color:#fff}.lk.h>li.ok>span{color:#e6f2f2}.lk.h>li.ok::before{background:#ffd84d;border-color:#ffd84d;color:#0b2b2d}
+ .lk.h>li.ok .chp code{background:#ffffff26;color:#fff}.lk.h .cbg li{background:var(--bg)}.lk.h .chp code{background:var(--bg)}.lk.h .cbg li.gagal{background:var(--badbg)}
+}
+.lps{border-radius:8px;overflow:hidden;border:1px solid var(--line)}.lps-k{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:16px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--mut);background:var(--bg)}
+.lps ol{list-style:none;margin:0!important;padding:0!important}
+.lps li{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:16px;align-items:baseline;margin:0;padding:12px 16px;border-top:1px solid var(--bg);background:color-mix(in srgb,var(--teal) calc(5% + var(--i) * 4%),var(--bg));animation:muncul .3s var(--ease) backwards;animation-delay:calc(var(--i)*.06s)}
+.lps b{font-size:16px}.lps em{font-style:normal;font-size:15px}.lps span{line-height:1.5}
+@container(max-width:540px){.lps-k{display:none}.lps li{grid-template-columns:1fr;gap:2px}.lps em{font-size:14.5px}.lps em::before{content:"Di Java: ";color:var(--mut)}}
 /* Editor: tombol kembali dan chip tabel */
 .balik{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-6px 0 6px -4px;padding:0 10px 0 4px;border-radius:6px;font-weight:600;text-decoration:none}.balik:hover{background:var(--soft)}.balik svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}.chips button{font:600 14px var(--mono);min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--ctl);background:var(--bg);color:var(--teal)}.chips button:hover{background:var(--soft)}

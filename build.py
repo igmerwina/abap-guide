@@ -41,14 +41,17 @@ def er(ents,rels,cap):
     for i,(n,d,fs) in enumerate(ents):
         if i:
             a,b,k=rels[i-1];o+=f'<div class="rel" aria-hidden="true"><span class="kar"><b>{a}</b><i></i><b>{b}</b></span><small>{k}</small></div>'
-        jml=CS['db'].get(n.lower());jml=f'{jml:,}'.replace(',','.')+' baris' if jml else 'awalnya kosong'
-        o+=f'<div class="ent" style="--i:{i}"><b>{n}</b><small>{d}, {jml}</small><ul>'+''.join(f'<li class="k">{f[1:]}</li>' if f[0]=='*' else f'<li>{f}</li>' for f in fs)+'</ul></div>'
+        jml=CS['db'].get(n.lower());ket=f'{d}, '+(f'{jml:,}'.replace(',','.')+' baris' if jml else 'awalnya kosong') if n.lower() in CS['db'] else d
+        o+=f'<div class="ent" style="--i:{i}"><b>{n}</b><small>{ket}</small><ul>'+''.join(f'<li class="k">{f[1:]}</li>' if f[0]=='*' else f'<li>{f}</li>' for f in fs)+'</ul></div>'
     return o+f'</div><figcaption>{cap}</figcaption></figure>'
 FLIGHT_ER=lambda:er([('SCARR','Maskapai',['*CARRID','CARRNAME','CURRCODE']),('SPFLI','Rute',['*CARRID','*CONNID','CITYFROM','CITYTO','DEPTIME']),('SFLIGHT','Penerbangan',['*CARRID','*CONNID','*FLDATE','PRICE','SEATSOCC']),('SBOOK','Booking',['*CARRID','*CONNID','*FLDATE','*BOOKID','CUSTOMID','LOCCURAM','CANCELLED']),('SCUSTOM','Pelanggan',['*ID','NAME','CITY','DISCOUNT'])],
   [('1','n','CARRID'),('1','n','CARRID, CONNID'),('1','n','+ FLDATE'),('n','1','CUSTOMID = ID')],
   'Satu maskapai punya banyak rute, satu rute terbang di banyak tanggal, satu penerbangan punya banyak booking, dan tiap booking milik satu pelanggan. Field tebal adalah kunci. Hubungkan tabel lewat kunci yang sama: <code>CARRID</code>, lalu <code>CONNID</code>, lalu <code>FLDATE</code>. SBOOK ke SCUSTOM lewat <code>CUSTOMID = ID</code>.')
 LOAN_ER=lambda:er([('ZLOAN_HDR','Pinjaman',['*LOAN_ID','CUSTOMER_NAME','STATUS','PRINCIPAL','BRANCH']),('ZLOAN_ITM','Angsuran',['*LOAN_ID','*INSTALLMENT_NO','DUE_DATE','INTEREST','PAID'])],[('1','n','LOAN_ID')],
   'Satu pinjaman punya banyak angsuran, dihubungkan lewat <code>LOAN_ID</code>. Tabel <code>ZMOCK_JOURNAL</code> dan <code>ZFI_POST_LOG</code> awalnya kosong dan terisi saat kamu memanggil BAPI posting tiruan.')
+from diagrams import D
+D['dokumen']=er([('BKPF','Header dokumen',['*BUKRS','*BELNR','*GJAHR','BLDAT','BUDAT','BLART','XBLNR']),('ACDOCA','Baris jurnal (Universal Journal)',['*RLDNR','*RBUKRS','*GJAHR','*BELNR','*DOCLN','RACCT','KOSTL','HSL'])],[('1','n','BUKRS, BELNR, GJAHR')],
+  'Satu dokumen punya satu header dan minimal dua baris. Dokumen dikenali dari company code, nomor, dan tahun fiskal bersama-sama. Di ACDOCA namanya <code>RBUKRS</code>, <code>BELNR</code>, <code>GJAHR</code>, dan tiap ledger (<code>RLDNR</code>) punya barisnya sendiri. Jumlah <code>HSL</code> semua baris satu dokumen selalu nol.')
 chs=[];PAIRS=[]
 for f in sorted(glob.glob('content/*.md')):
     for part in re.split(r'^@@ ',open(f).read(),flags=re.M)[1:]:
@@ -79,7 +82,7 @@ def chapter(i,c):
             op=re.findall(r'^([-+]) (.*)$',t,flags=re.M);why=re.search(r'^> (.*)$',t,flags=re.M)[1]
             assert sum(o[0]=='+' for o in op)==1,(cid,arg)
             quiz.append(f'<div class="quiz" data-k="{key}"><p>{inl(arg)}</p>'+NL.join(f'<button type="button"{" data-ok" if o[0]=="+" else ""}>{inl(o[1])}</button>' for o in op)+f'<p class="why" hidden><b></b><span>{inl(why)}</span></p></div>')
-    h=''.join(main).replace('<p>{{SIM_GL}}</p>',SIM_GL).replace('<p>{{SIM_CSV}}</p>',SIM_CSV).replace('<p>{{ER_FLIGHT}}</p>',FLIGHT_ER())
+    h=''.join(main).replace('<p>{{SIM_GL}}</p>',SIM_GL).replace('<p>{{SIM_CSV}}</p>',SIM_CSV).replace('<p>{{ER_FLIGHT}}</p>',FLIGHT_ER());h=re.sub(r'<p>\{\{D:(\w+)\}\}</p>',lambda m:D[m[1]],h)
     kd={'Konsep':'Konsep','Klasik':'ABAP klasik','Modern':'ABAP modern','Keduanya':'Klasik dan modern'}[kind]
     prev=f'<a class="btn alt" href="#{chs[i-1][0]}">Bab sebelumnya</a>' if i else ''
     nxt=f'<a class="btn alt" href="#{chs[i+1][0]}">Bab berikutnya</a>' if i+1<len(chs) else ''

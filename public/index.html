@@ -196,6 +196,30 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 .kar{display:flex;align-items:center;width:100%;font:700 14px var(--mono);color:var(--teal)}.kar i{flex:1;height:3px;background:var(--teal);margin:0 3px;transform-origin:0 50%;animation:garis .4s var(--ease) .3s backwards}
 .er figcaption{margin-top:12px;font-size:15.5px;color:var(--mut);max-width:70ch}
 @container(max-width:620px){.er-in{flex-direction:column}.ent{flex:none}.rel{flex-basis:auto;flex-direction:row;padding:6px 0 6px 18px;justify-content:flex-start;gap:12px}.kar{flex-direction:column;width:auto;height:66px}.kar i{width:3px;height:auto;margin:2px 0;transform-origin:50% 0}.rel small{display:block;font:13.5px var(--mono);color:var(--mut)}.ent ul{columns:2}}
+/* Diagram alur (lk) dan lapisan (lps) di dalam bab */
+.dg{container-type:inline-size;margin:18px 0 28px}.dg figcaption{margin-top:12px;font-size:15.5px;color:var(--mut);max-width:70ch}
+.lk{list-style:none;counter-reset:lk;margin:0!important;padding:0!important}
+.lk>li{counter-increment:lk;position:relative;display:grid;grid-template-columns:auto;padding:0 0 18px 50px;margin:0;min-height:40px;animation:muncul .3s var(--ease) backwards;animation-delay:calc(var(--i)*.06s)}
+.lk>li::before{content:counter(lk);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:3px solid var(--teal);color:var(--teal);font:700 15px/1 var(--mono);box-sizing:border-box}
+.lk>li:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:32px;bottom:2px;width:3px;background:var(--line)}
+.lk>li.kunci::before{background:#ffd84d;border-color:#ffd84d;color:#0b2b2d}.lk>li.ok::before{background:var(--fill);border-color:var(--fill);color:#fff}
+.lk b{font-size:17px;line-height:1.35;padding-top:3px}.lk>li>span{color:var(--ink);line-height:1.55}.lk>li>span:not(.chp){margin-top:2px}
+.chp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chp code{background:var(--soft);border-radius:5px;padding:2px 8px;font-size:14px}
+.cbg{list-style:none;margin:8px 0 0!important;padding:0!important}.cbg li{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--teal);background:var(--soft);border-radius:0 6px 6px 0;font-size:15.5px;line-height:1.5}
+.cbg li.gagal{border-color:var(--bad);background:var(--badbg)}.cbg li.gagal b{color:var(--bad)}.cbg b{font-size:inherit;padding:0}
+@container(min-width:540px){
+ .lk.h{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:30px}
+ .lk.h>li{padding:16px 16px 18px;background:var(--soft);border-radius:8px;align-content:start;row-gap:4px}
+ .lk.h>li::before{position:static;margin-bottom:8px}
+ .lk.h>li:not(:last-child)::after{left:auto;right:-21px;top:50%;bottom:auto;width:11px;height:11px;background:none;border:solid var(--teal);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+ .lk.h>li.ok{background:var(--fill);color:#fff}.lk.h>li.ok>span{color:#e6f2f2}.lk.h>li.ok::before{background:#ffd84d;border-color:#ffd84d;color:#0b2b2d}
+ .lk.h>li.ok .chp code{background:#ffffff26;color:#fff}.lk.h .cbg li{background:var(--bg)}.lk.h .chp code{background:var(--bg)}.lk.h .cbg li.gagal{background:var(--badbg)}
+}
+.lps{border-radius:8px;overflow:hidden;border:1px solid var(--line)}.lps-k{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:16px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--mut);background:var(--bg)}
+.lps ol{list-style:none;margin:0!important;padding:0!important}
+.lps li{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:16px;align-items:baseline;margin:0;padding:12px 16px;border-top:1px solid var(--bg);background:color-mix(in srgb,var(--teal) calc(5% + var(--i) * 4%),var(--bg));animation:muncul .3s var(--ease) backwards;animation-delay:calc(var(--i)*.06s)}
+.lps b{font-size:16px}.lps em{font-style:normal;font-size:15px}.lps span{line-height:1.5}
+@container(max-width:540px){.lps-k{display:none}.lps li{grid-template-columns:1fr;gap:2px}.lps em{font-size:14.5px}.lps em::before{content:"Di Java: ";color:var(--mut)}}
 /* Editor: tombol kembali dan chip tabel */
 .balik{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-6px 0 6px -4px;padding:0 10px 0 4px;border-radius:6px;font-weight:600;text-decoration:none}.balik:hover{background:var(--soft)}.balik svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}.chips button{font:600 14px var(--mono);min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--ctl);background:var(--bg);color:var(--teal)}.chips button:hover{background:var(--soft)}
@@ -280,6 +304,7 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 </ul>
 <h2 id="peta--landscape-dan-client">Landscape dan client<a class="anc" href="#peta--landscape-dan-client" aria-label="Link ke bagian Landscape dan client">#</a></h2>
 <p>Umumnya ada tiga sistem: <strong>DEV → QAS → PRD</strong>. Di dalam satu sistem ada <strong>client</strong> (angka 3 digit, misalnya 100, 200). Client itu seperti tenant: hampir semua tabel bisnis punya kolom <code>MANDT</code> sebagai bagian primary key, dan ABAP SQL otomatis memfilternya.</p>
+<figure class="dg"><ol class="lk h" aria-label="Landscape sistem SAP"><li class="" style="--i:0"><b>DEV</b><span>Tempat developer menulis kode dan mengubah konfigurasi.</span><span class="chp"><code>client 100</code><code>client 110</code></span></li><li class="" style="--i:1"><b>QAS</b><span>Uji integrasi dan UAT oleh user, dengan data mirip produksi.</span><span class="chp"><code>client 300</code></span></li><li class="kunci" style="--i:2"><b>PRD</b><span>Dipakai bisnis setiap hari. Tidak ada pengembangan langsung di sini.</span><span class="chp"><code>client 100</code></span></li></ol><figcaption>Perubahan bergerak ke kanan lewat transport request. Nomor client hanya contoh, tiap perusahaan berbeda. Data bisnis terpisah per client, tapi kode ABAP sama untuk semua client di satu sistem.</figcaption></figure>
 <h2 id="peta--tiga-bentuk-s-4hana">Tiga bentuk S/4HANA<a class="anc" href="#peta--tiga-bentuk-s-4hana" aria-label="Link ke bagian Tiga bentuk S/4HANA">#</a></h2>
 <div class="scroll tb"><table>
 <thead>
@@ -467,11 +492,8 @@ out-&gt;write( |Tanggal: { cl_abap_context_info=&gt;get_system_date( ) DATE = IS
 <p>Package adalah folder sekaligus batas modul. <code>$TMP</code> adalah package lokal: objek di dalamnya tidak bisa dipindah ke QAS/PRD. Cocok untuk latihan.</p>
 <h2 id="transport--transport-request-pengganti-ci-cd">Transport request: pengganti CI/CD<a class="anc" href="#transport--transport-request-pengganti-ci-cd" aria-label="Link ke bagian Transport request: pengganti CI/CD">#</a></h2>
 <p>Setiap perubahan objek di package non-lokal dicatat ke <strong>transport request (TR)</strong>, misalnya <code>DEVK900123</code>. TR berisi daftar objek, bukan diff.</p>
-<ol>
-<li>Ubah objek → pilih atau buat TR.</li>
-<li>Selesai → <strong>release task</strong>, lalu <strong>release request</strong> (T-code <code>SE10</code> atau view Transport Organizer di ADT).</li>
-<li>Tim Basis mengimpor TR ke QAS (<code>STMS</code>), lalu ke PRD.</li>
-</ol><div class="box"><b>Kalau di Java</b><div class="scroll tb"><table>
+<figure class="dg"><ol class="lk v" aria-label="Perjalanan transport request"><li class="" style="--i:0"><b>Ubah objek di DEV</b><span>Objek dicatat ke task milikmu di dalam transport request, misalnya <code>DEVK900123</code>.</span></li><li class="" style="--i:1"><b>Release task</b><span>Menandai bagianmu selesai. Setara commit.</span></li><li class="kunci" style="--i:2"><b>Release request</b><span>Versi objek saat itu dibekukan dan diekspor. Setara merge dan build.</span><span class="chp"><code>SE10</code></span></li><li class="" style="--i:3"><b>Import ke QAS</b><span>Tim Basis mengimpor, lalu user menguji.</span><span class="chp"><code>STMS</code></span><ul class="cbg"><li class="gagal"><b>Gagal diuji?</b> Perbaiki di DEV dengan transport request baru. Yang lama tidak bisa diubah lagi.</li></ul></li><li class="ok" style="--i:4"><b>Import ke PRD</b><span>Sesuai jadwal rilis, dengan urutan yang sama seperti di QAS.</span><span class="chp"><code>STMS</code></span></li></ol><figcaption>Tidak ada rollback otomatis. Kembali ke versi lama berarti membuat transport request baru yang berisi versi lama.</figcaption></figure>
+<p>Release dilakukan di <code>SE10</code> atau view Transport Organizer di ADT.</p><div class="box"><b>Kalau di Java</b><div class="scroll tb"><table>
 <thead>
 <tr>
 <th>Git / CI</th>
@@ -670,11 +692,7 @@ ENDDO.
 <details class="toc"><summary>Di bab ini</summary><ul><li><a href="#ddic--tiga-lapis-tipe">Tiga lapis tipe</a></li><li><a href="#ddic--membuat-tabel-di-adt">Membuat tabel di ADT</a></li><li><a href="#ddic--structure-dan-table-type">Structure dan table type</a></li><li><a href="#ddic--melihat-isi-tabel">Melihat isi tabel</a></li><li><a href="#ddic--latihan">Latihan</a></li><li><a href="#ddic--kuis">Kuis</a></li></ul></details>
 <div class="body"><p><strong>Data Dictionary (DDIC)</strong> adalah katalog tipe data global. Semua program memakai tipe dari sini, jadi label, panjang field, dan validasinya konsisten.</p>
 <h2 id="ddic--tiga-lapis-tipe">Tiga lapis tipe<a class="anc" href="#ddic--tiga-lapis-tipe" aria-label="Link ke bagian Tiga lapis tipe">#</a></h2>
-<ol>
-<li><strong>Domain</strong>: tipe teknis dan nilai yang boleh. Contoh <code>ZD_STATUS</code>: CHAR 1, nilai A, P, C.</li>
-<li><strong>Data element</strong>: domain + arti bisnis + label. Contoh <code>ZE_LOAN_STATUS</code> dengan label "Status Pinjaman".</li>
-<li><strong>Field</strong> di tabel atau structure memakai data element.</li>
-</ol><div class="box"><b>Kalau di Java</b><p>Domain ≈ <code>enum</code> + <code>@Size</code>. Data element ≈ value object yang membawa label i18n. Structure ≈ DTO. Tabel ≈ <code>@Entity</code>. Bedanya, di ABAP <strong>tabel DDIC langsung menjadi tipe data</strong>, jadi tidak perlu ORM mapping.</p></div><h2 id="ddic--membuat-tabel-di-adt">Membuat tabel di ADT<a class="anc" href="#ddic--membuat-tabel-di-adt" aria-label="Link ke bagian Membuat tabel di ADT">#</a></h2>
+<figure class="dg"><div class="lps"><div class="lps-k" aria-hidden="true"><span>Lapisan</span><span>Isi</span><span>Padanan Java</span></div><ol><li style="--i:0"><b>Field</b><span><code>STATUS</code> di tabel <code>ZLOAN_HDR</code>, atau di structure</span><em><code>@Column</code></em></li><li style="--i:1"><b>Data element</b><span><code>ZE_LOAN_STATUS</code>: arti bisnis dan label "Status Pinjaman"</span><em>value object dengan label i18n</em></li><li style="--i:2"><b>Domain</b><span><code>ZD_STATUS</code>: CHAR 1, nilai yang boleh A, P, C</span><em><code>enum</code> dan <code>@Size</code></em></li></ol></div><figcaption>Field memakai data element, data element memakai domain. Satu domain bisa dipakai banyak data element. Ubah domain, semua field yang memakainya ikut berubah.</figcaption></figure><div class="box"><b>Kalau di Java</b><p>Domain ≈ <code>enum</code> + <code>@Size</code>. Data element ≈ value object yang membawa label i18n. Structure ≈ DTO. Tabel ≈ <code>@Entity</code>. Bedanya, di ABAP <strong>tabel DDIC langsung menjadi tipe data</strong>, jadi tidak perlu ORM mapping.</p></div><h2 id="ddic--membuat-tabel-di-adt">Membuat tabel di ADT<a class="anc" href="#ddic--membuat-tabel-di-adt" aria-label="Link ke bagian Membuat tabel di ADT">#</a></h2>
 <div class="cb"><div class="cbh"><span>CDS</span></div><pre><code class="language-abap">@EndUserText.label : 'Header pinjaman'
 @AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
 @AbapCatalog.tableCategory : #TRANSPARENT
@@ -1368,6 +1386,8 @@ ELSE.
   CALL FUNCTION 'BAPI_TRANSACTION_COMMIT' EXPORTING wait = abap_true.
 ENDIF.
 </code></pre></div>
+<p>Urutan lengkap satu LUW yang aman:</p>
+<figure class="dg"><ol class="lk v" aria-label="Satu LUW dari BAPI sampai commit"><li class="" style="--i:0"><b>Panggil BAPI posting</b><span>Dokumen disiapkan. Penulisan ke database didaftarkan ke update task, belum terjadi.</span></li><li class="" style="--i:1"><b>Cek tabel RETURN</b><span>Cari pesan bertipe E atau A.</span><ul class="cbg"><li class="gagal"><b>Ada error:</b> panggil <code>BAPI_TRANSACTION_ROLLBACK</code>. Semua yang didaftarkan dibuang.</li></ul></li><li class="" style="--i:2"><b>Insert tabel Z</b><span>Misalnya log posting. Masih di LUW yang sama.</span></li><li class="kunci" style="--i:3"><b>BAPI_TRANSACTION_COMMIT</b><span><code>COMMIT WORK</code>. Update task menulis semuanya sekaligus. <code>wait = abap_true</code> menunggu sampai selesai.</span></li><li class="ok" style="--i:4"><b>Panggil sistem luar</b><span>Setelah commit. Kalau gagal, data di SAP tetap konsisten dan panggilan bisa diulang.</span></li></ol><figcaption>Lupa langkah 4: BAPI tetap mengembalikan nomor dokumen, tapi dokumennya tidak pernah tersimpan. Memanggil RFC atau HTTP di antara langkah 1 dan 4 bisa memicu implicit commit.</figcaption></figure>
 <h2 id="modular--update-task">Update task<a class="anc" href="#modular--update-task" aria-label="Link ke bagian Update task">#</a></h2>
 <p>Banyak transaksi standar menulis ke DB secara asinkron lewat <strong>update work process</strong> (<code>CALL FUNCTION ... IN UPDATE TASK</code>). Fungsi baru berjalan saat <code>COMMIT WORK</code>. Karena itu:</p>
 <ul>
@@ -2404,32 +2424,7 @@ group by loan_id, currency
 </code></pre></div>
 <h2 id="cds--lapisan-vdm">Lapisan VDM<a class="anc" href="#cds--lapisan-vdm" aria-label="Link ke bagian Lapisan VDM">#</a></h2>
 <p>SAP menyusun CDS bertingkat. Ikuti polanya:</p>
-<div class="scroll tb"><table>
-<thead>
-<tr>
-<th>Awalan</th>
-<th>Lapisan</th>
-<th>Padanan</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ZI_</code></td>
-<td>Interface / basic view</td>
-<td>Domain model</td>
-</tr>
-<tr>
-<td><code>ZR_</code></td>
-<td>Root view untuk RAP</td>
-<td>Aggregate root</td>
-</tr>
-<tr>
-<td><code>ZC_</code></td>
-<td>Consumption / projection</td>
-<td>DTO response</td>
-</tr>
-</tbody>
-</table></div>
+<figure class="dg"><div class="lps"><div class="lps-k" aria-hidden="true"><span>Lapisan</span><span>Isi</span><span>Padanan Java</span></div><ol><li style="--i:0"><b>Consumption</b><span><code>ZC_</code>: projection untuk satu aplikasi atau API</span><em>DTO response</em></li><li style="--i:1"><b>Root view</b><span><code>ZR_</code>: induk business object RAP</span><em>aggregate root</em></li><li style="--i:2"><b>Interface</b><span><code>ZI_</code>, atau view standar <code>I_JournalEntry</code>: model dasar yang dipakai ulang</span><em>domain model</em></li><li style="--i:3"><b>Tabel</b><span>tabel Z atau tabel standar SAP</span><em>tabel di database</em></li></ol></div><figcaption>Lapisan atas hanya membaca dari lapisan di bawahnya. Cari view <code>I_</code> dari SAP sebelum SELECT ke tabel aslinya.</figcaption></figure>
 <p>View standar SAP juga begitu: <code>I_JournalEntry</code>, <code>I_GLAccount</code>, <code>I_Supplier</code>, <code>I_CompanyCode</code>. <strong>Cari dulu view I_ dari SAP sebelum SELECT ke tabel aslinya.</strong></p><div class="box warn"><b>Hati-hati</b><p>Tutorial lama memakai <code>define view</code> dengan <code>@AbapCatalog.sqlViewName</code>. Itu generasi lama. Untuk objek baru, pakai <code>define view entity</code>.</p></div><h2 id="cds--latihan">Latihan<a class="anc" href="#cds--latihan" aria-label="Link ke bagian Latihan">#</a></h2><div class="lat"><h3>View tunggakan</h3><p>Buat CDS yang menampilkan angsuran belum dibayar dan sudah lewat jatuh tempo, lengkap dengan jumlah hari telat.</p><details><summary>Lihat jawaban</summary><div class="cb"><div class="cbh"><span>CDS</span></div><pre><code class="language-abap">@AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Angsuran menunggak'
 define view entity ZI_LoanOverdue
@@ -2819,15 +2814,7 @@ ENDINTERFACE.
 </tr>
 </tbody>
 </table></div></div><h2 id="rap1--lapisan-objek">Lapisan objek<a class="anc" href="#rap1--lapisan-objek" aria-label="Link ke bagian Lapisan objek">#</a></h2>
-<ol>
-<li>Tabel database <code>zloan</code></li>
-<li>CDS root view <code>ZR_Loan</code></li>
-<li>Behavior definition (BDEF) <code>ZR_Loan</code></li>
-<li>Behavior implementation class <code>ZBP_R_LOAN</code></li>
-<li>Projection view <code>ZC_Loan</code> dan projection behavior</li>
-<li>Service definition <code>ZUI_LOAN</code></li>
-<li>Service binding <code>ZUI_LOAN_O4</code> (OData V4)</li>
-</ol>
+<figure class="dg"><div class="lps"><div class="lps-k" aria-hidden="true"><span>Lapisan</span><span>Isi</span><span>Padanan Java</span></div><ol><li style="--i:0"><b>Service binding</b><span><code>ZUI_LOAN_O4</code>: protokol dan URL, misalnya OData V4</span><em>versi dan path API</em></li><li style="--i:1"><b>Service definition</b><span><code>ZUI_LOAN</code>: entity mana yang dibuka</span><em><code>@RestController</code></em></li><li style="--i:2"><b>Projection</b><span><code>ZC_Loan</code> dan projection behavior: bentuk data untuk satu pemakai</span><em>DTO response</em></li><li style="--i:3"><b>Behavior implementation</b><span><code>ZBP_R_LOAN</code>: kode validasi, determination, action</span><em>implementasi <code>@Service</code></em></li><li style="--i:4"><b>Behavior definition</b><span>BDEF <code>ZR_Loan</code>: operasi yang boleh dan aturannya</span><em>kontrak <code>@Service</code></em></li><li style="--i:5"><b>CDS root view</b><span><code>ZR_Loan</code>: model data bisnis</span><em><code>@Entity</code></em></li><li style="--i:6"><b>Tabel database</b><span><code>zloan</code></span><em>tabel di database</em></li></ol></div><figcaption>Request dari Fiori atau Spring Boot masuk dari atas, data tersimpan di lapisan paling bawah.</figcaption></figure>
 <h2 id="rap1--root-view">Root view<a class="anc" href="#rap1--root-view" aria-label="Link ke bagian Root view">#</a></h2>
 <div class="cb"><div class="cbh"><span>CDS</span></div><pre><code class="language-abap">@AccessControl.authorizationCheck: #CHECK
 @EndUserText.label: 'Pinjaman'
@@ -3010,10 +2997,8 @@ ENDCLASS.
 <li><code>reported</code>: pesan untuk user.</li>
 </ul>
 <h2 id="rap2--dua-fase">Dua fase<a class="anc" href="#rap2--dua-fase" aria-label="Link ke bagian Dua fase">#</a></h2>
-<ol>
-<li><strong>Interaction phase</strong>: create, update, action, determination on modify. Perubahan masih di <em>transactional buffer</em> (mirip persistence context).</li>
-<li><strong>Save sequence</strong>: validation on save → <code>finalize</code> → <code>check_before_save</code> → <em>point of no return</em> → <code>adjust_numbers</code> → <code>save</code>. Setelah titik itu tidak boleh gagal.</li>
-</ol><div class="box warn"><b>Hati-hati</b><p>Di dalam RAP <strong>dilarang</strong> memakai <code>COMMIT WORK</code>, <code>ROLLBACK WORK</code>, atau BAPI yang commit sendiri. Framework yang memegang transaksi. Melanggar berarti dump <code>BEHAVIOR_ILLEGAL_STATEMENT</code>.</p></div><h2 id="rap2--draft">Draft<a class="anc" href="#rap2--draft" aria-label="Link ke bagian Draft">#</a></h2>
+<p>Fase pertama adalah <strong>interaction phase</strong>: semua perubahan masih di <em>transactional buffer</em>, mirip persistence context di JPA. Fase kedua adalah <strong>save sequence</strong>, yang berjalan saat user menekan Save atau kode memanggil <code>COMMIT ENTITIES</code>.</p>
+<figure class="dg"><ol class="lk v" aria-label="Urutan save di RAP"><li class="" style="--i:0"><b>Interaction phase</b><span>Create, update, action, dan determination on modify. Perubahan masih di transactional buffer.</span></li><li class="" style="--i:1"><b>finalize</b><span>Determination on save menghitung nilai terakhir.</span></li><li class="" style="--i:2"><b>check_before_save</b><span>Validation on save berjalan di sini, setelah semua determination selesai.</span><ul class="cbg"><li class="gagal"><b>Ada validation gagal:</b> seluruh simpanan ditolak, user melihat pesannya, data tetap di buffer untuk diperbaiki.</li></ul></li><li class="kunci" style="--i:3"><b>Point of no return</b><span>Setelah titik ini tidak boleh ada yang gagal.</span></li><li class="" style="--i:4"><b>adjust_numbers</b><span>Nomor final dibagikan, untuk late numbering.</span></li><li class="ok" style="--i:5"><b>save</b><span>Data ditulis. Framework yang melakukan commit.</span></li></ol><figcaption>Karena itu tidak boleh ada <code>COMMIT WORK</code> di kode behavior. Framework yang memegang transaksi.</figcaption></figure><div class="box warn"><b>Hati-hati</b><p>Di dalam RAP <strong>dilarang</strong> memakai <code>COMMIT WORK</code>, <code>ROLLBACK WORK</code>, atau BAPI yang commit sendiri. Framework yang memegang transaksi. Melanggar berarti dump <code>BEHAVIOR_ILLEGAL_STATEMENT</code>.</p></div><h2 id="rap2--draft">Draft<a class="anc" href="#rap2--draft" aria-label="Link ke bagian Draft">#</a></h2>
 <div class="cb"><div class="cbh"><span>Behavior definition</span></div><pre><code class="language-abap">managed implementation in class zbp_r_loan unique;
 strict ( 2 );
 with draft;
@@ -3030,6 +3015,7 @@ lock master total etag LastChangedAt
   draft determine action Prepare { validation checkPrincipal; }
 </code></pre></div>
 <p>Draft menyimpan input user yang belum selesai di tabel terpisah. User bisa menutup browser dan lanjut besok. Validasi baru wajib lolos saat Activate.</p>
+<figure class="dg"><ol class="lk h" aria-label="Siklus draft"><li class="" style="--i:0"><b>Edit</b><span>Data aktif disalin ke tabel draft.</span><span class="chp"><code>zloan_d</code></span></li><li class="" style="--i:1"><b>User mengubah</b><span>Setiap perubahan tersimpan ke draft. Bisa ditinggal dan dilanjutkan besok.</span><span class="chp"><code>Resume</code></span></li><li class="" style="--i:2"><b>Prepare</b><span>Validation yang didaftarkan di <code>draft determine action Prepare</code> berjalan.</span></li><li class="ok" style="--i:3"><b>Activate</b><span>Draft ditulis ke tabel aktif, lalu draft dihapus.</span><ul class="cbg"><li class="gagal"><b>Discard:</b> draft dibuang, data aktif tidak berubah.</li></ul></li></ol><figcaption>Siklus draft.</figcaption></figure>
 <h2 id="rap2--parent-child">Parent-child<a class="anc" href="#rap2--parent-child" aria-label="Link ke bagian Parent-child">#</a></h2>
 <p><code>composition [0..*] of ZR_LoanItem as _Item</code> di root dan <code>association to parent ZR_Loan</code> di child. Hapus parent otomatis menghapus child, seperti <code>cascade = ALL, orphanRemoval = true</code>.</p><h2 id="rap2--latihan">Latihan<a class="anc" href="#rap2--latihan" aria-label="Link ke bagian Latihan">#</a></h2><div class="lat"><h3>Cegah approve dua kali</h3><p>Tombol Approve harus mati kalau status sudah <code>A</code>. Method apa yang diisi?</p><details><summary>Lihat jawaban</summary><p>Feature control instance:</p>
 <div class="cb"><div class="cbh"><span>ABAP</span></div><pre><code class="language-abap">METHOD get_instance_features.
@@ -3592,6 +3578,7 @@ ENDMETHOD.
 <li><strong>Item</strong> (<code>ACDOCA</code>, juga <code>BSEG</code>): akun, nilai, cost center, teks.</li>
 </ul>
 <p>Key dokumen: <strong>company code + nomor dokumen + fiscal year</strong>. Nomor saja tidak unik. Ini penting saat kamu menyimpan referensi di sistem Java.</p>
+<figure class="er"><div class="er-in"><div class="ent" style="--i:0"><b>BKPF</b><small>Header dokumen</small><ul><li class="k">BUKRS</li><li class="k">BELNR</li><li class="k">GJAHR</li><li>BLDAT</li><li>BUDAT</li><li>BLART</li><li>XBLNR</li></ul></div><div class="rel" aria-hidden="true"><span class="kar"><b>1</b><i></i><b>n</b></span><small>BUKRS, BELNR, GJAHR</small></div><div class="ent" style="--i:1"><b>ACDOCA</b><small>Baris jurnal (Universal Journal)</small><ul><li class="k">RLDNR</li><li class="k">RBUKRS</li><li class="k">GJAHR</li><li class="k">BELNR</li><li class="k">DOCLN</li><li>RACCT</li><li>KOSTL</li><li>HSL</li></ul></div></div><figcaption>Satu dokumen punya satu header dan minimal dua baris. Dokumen dikenali dari company code, nomor, dan tahun fiskal bersama-sama. Di ACDOCA namanya <code>RBUKRS</code>, <code>BELNR</code>, <code>GJAHR</code>, dan tiap ledger (<code>RLDNR</code>) punya barisnya sendiri. Jumlah <code>HSL</code> semua baris satu dokumen selalu nol.</figcaption></figure>
 <p>Tiga tanggal yang sering tertukar:</p>
 <div class="scroll tb"><table>
 <thead>
@@ -3628,6 +3615,7 @@ ENDMETHOD.
   INTO TABLE @DATA(lt_saldo).
 </code></pre></div><div class="box warn"><b>Hati-hati</b><p>Selalu filter <code>Ledger</code>. Tanpa itu, kalau perusahaan punya lebih dari satu ledger, nilainya terhitung berkali-kali. Debit tersimpan positif, kredit negatif.</p></div><h2 id="fi--akun-rekonsiliasi-dan-sub-ledger">Akun rekonsiliasi dan sub-ledger<a class="anc" href="#fi--akun-rekonsiliasi-dan-sub-ledger" aria-label="Link ke bagian Akun rekonsiliasi dan sub-ledger">#</a></h2>
 <p>Hutang dan piutang dicatat per vendor/customer di <strong>sub-ledger</strong>, otomatis masuk ke <strong>reconciliation account</strong> di GL. Kamu <strong>tidak bisa</strong> posting langsung ke akun rekonsiliasi lewat baris GL. Pakai baris vendor atau customer.</p>
+<figure class="dg"><ol class="lk h" aria-label="Alur akun rekonsiliasi"><li class="" style="--i:0"><b>Baris vendor</b><span>Invoice diposting dengan baris <code>ACCOUNTPAYABLE</code> untuk vendor 100045.</span></li><li class="" style="--i:1"><b>Sub-ledger vendor</b><span>Saldo tercatat per vendor. Di sinilah kamu melihat hutang ke vendor 100045.</span></li><li class="kunci" style="--i:2"><b>Akun rekonsiliasi</b><span>GL 211000 Hutang vendor terisi otomatis dengan total semua vendor.</span><ul class="cbg"><li class="gagal"><b>Ditolak:</b> posting langsung ke 211000 lewat baris GL.</li></ul></li></ol><figcaption>Sub-ledger dan GL selalu cocok karena GL diisi otomatis dari baris vendor atau customer.</figcaption></figure>
 <h2 id="fi--periode">Periode<a class="anc" href="#fi--periode" aria-label="Link ke bagian Periode">#</a></h2>
 <p>Periode dibuka dan ditutup di <code>OB52</code>. Posting ke periode tertutup ditolak dengan F5 201. Interface harus siap dengan kondisi ini di awal bulan.</p>
 <h2 id="fi--t-code-harian">T-code harian<a class="anc" href="#fi--t-code-harian" aria-label="Link ke bagian T-code harian">#</a></h2>
@@ -3964,13 +3952,7 @@ ENDIF.
 }
 </code></pre></div>
 <p>Alurnya:</p>
-<ol>
-<li>Kunci <code>external_id</code> dengan lock object.</li>
-<li>Baca log. Kalau status S, <strong>kembalikan nomor dokumen lama</strong>, jangan posting lagi.</li>
-<li>Posting.</li>
-<li>Tulis log S beserta nomor dokumen.</li>
-<li>COMMIT sekali untuk posting dan log.</li>
-</ol>
+<figure class="dg"><ol class="lk v" aria-label="Alur posting idempoten"><li class="" style="--i:0"><b>Request dari Spring Boot</b><span>Membawa <code>external_id</code> unik, misalnya ID transaksi di sistem Java.</span></li><li class="" style="--i:1"><b>Kunci external_id</b><span>Lock object, supaya dua request yang sama tidak diproses bersamaan.</span></li><li class="" style="--i:2"><b>Baca ZFI_POST_LOG</b><span>Apakah ID ini sudah pernah diposting?</span><ul class="cbg"><li class="ok"><b>Sudah, status S:</b> kembalikan nomor dokumen lama. Berhenti di sini, tidak posting lagi.</li></ul></li><li class="" style="--i:3"><b>Posting jurnal</b><span>Lewat BAPI atau <code>I_JournalEntryTP</code>.</span></li><li class="" style="--i:4"><b>Tulis log S</b><span>Beserta company code, nomor dokumen, dan tahun.</span></li><li class="kunci" style="--i:5"><b>COMMIT sekali</b><span>Posting dan log berhasil atau gagal bersama.</span></li></ol><figcaption>Retry karena timeout jadi aman: request kedua berhenti di langkah 3 dan mendapat nomor dokumen yang sama.</figcaption></figure>
 <p>Karena posting dan log berada di satu LUW, keduanya berhasil atau gagal bersama.</p><div class="box"><b>Kalau di Java</b><p>Sama dengan tabel <code>idempotency_key</code> di payment service. <code>REF_DOC_NO</code> / reference di header baik untuk pencarian manusia, tapi jangan jadi satu-satunya pengaman.</p></div><h2 id="glrobust--satu-error-jangan-menggagalkan-semua">Satu error jangan menggagalkan semua<a class="anc" href="#glrobust--satu-error-jangan-menggagalkan-semua" aria-label="Link ke bagian Satu error jangan menggagalkan semua">#</a></h2>
 <div class="cb"><div class="cbh"><span>ABAP</span></div><pre><code class="language-abap">LOOP AT lt_journal INTO DATA(ls_journal).
   TRY.
@@ -4220,6 +4202,8 @@ TX003;20261219;113100;;-750000;Piutang</textarea><ul id="csvout" aria-live="poli
 </tr>
 </tbody>
 </table></div>
+<p>Urutan kerjanya:</p>
+<figure class="dg"><ol class="lk v" aria-label="Alur import file jurnal"><li class="" style="--i:0"><b>File di folder AL11</b><span>Pengirim menaruh file di <code>/interface/in</code>.</span></li><li class="" style="--i:1"><b>ZCL_FILE_READER</b><span>Membaca file menjadi daftar baris.</span></li><li class="" style="--i:2"><b>ZCL_JOURNAL_PARSER</b><span>Mengubah teks menjadi struktur jurnal.</span><ul class="cbg"><li class="gagal"><b>Baris rusak:</b> masuk daftar error beserta nomor barisnya. Baris lain tetap diproses.</li></ul></li><li class="" style="--i:3"><b>ZCL_POST_LOG</b><span>Cek idempotency per jurnal.</span><ul class="cbg"><li class="ok"><b>Sudah diposting:</b> dilewati.</li></ul></li><li class="kunci" style="--i:4"><b>ZCL_JOURNAL_POSTER</b><span>Posting lewat BAPI atau business object RAP.</span></li><li class="ok" style="--i:5"><b>Hasil</b><span>Log diperbarui, file dipindah ke <code>/archive</code> atau <code>/error</code>.</span></li></ol><figcaption>Semua langkah diatur oleh <code>ZCL_JOURNAL_IMPORT</code>. Report <code>ZFI_JOURNAL_IMPORT</code> hanya memanggilnya.</figcaption></figure>
 <div class="cb"><div class="cbh"><span>ABAP</span></div><pre><code class="language-abap">METHOD parse.
   LOOP AT it_lines INTO DATA(lv_line) FROM 2.        &quot; lewati header
     DATA(lv_row) = sy-tabix.
@@ -4349,6 +4333,9 @@ ENDLOOP.
 </tr>
 </tbody>
 </table></div>
+<p>Jalur yang biasa dilalui:</p>
+<figure class="dg"><ol class="lk h" aria-label="Status IDoc inbound"><li class="" style="--i:0"><b>64 Siap diproses</b><span>IDoc masuk dan menunggu.</span><ul class="cbg"><li class="gagal"><b>56:</b> partner profile belum benar. Cek <code>WE20</code>.</li></ul></li><li class="" style="--i:1"><b>Function module inbound</b><span>Membaca segmen dan memanggil logika aplikasi, misalnya posting.</span><ul class="cbg"><li class="gagal"><b>51 Gagal di aplikasi:</b> baca pesan di <code>WE02</code>, perbaiki data, proses ulang dengan <code>BD87</code>.</li></ul></li><li class="ok" style="--i:2"><b>53 Berhasil</b><span>Dokumen aplikasi sudah dibuat.</span></li></ol><figcaption>Status inbound. Angka di depan adalah kode status yang tampil di WE02.</figcaption></figure>
+<figure class="dg"><ol class="lk h" aria-label="Status IDoc outbound"><li class="" style="--i:0"><b>Dokumen dibuat</b><span>Lewat message control atau program yang membuat IDoc.</span></li><li class="" style="--i:1"><b>03 Dikirim ke port</b><span>IDoc diserahkan ke port tujuan.</span><ul class="cbg"><li class="gagal"><b>02 Gagal kirim:</b> cek port di <code>WE21</code> dan RFC destination di <code>SM59</code>.</li></ul></li><li class="ok" style="--i:2"><b>12 Dispatch OK</b><span>Diterima di sisi pengiriman.</span></li></ol><figcaption>Status outbound.</figcaption></figure>
 <h2 id="idoc--t-code">T-code<a class="anc" href="#idoc--t-code" aria-label="Link ke bagian T-code">#</a></h2>
 <div class="scroll tb"><table>
 <thead>
@@ -4664,14 +4651,7 @@ try {
 </table></div>
 <p>EOIO memakai antrean. Satu pesan gagal akan <strong>menahan semua pesan di belakangnya</strong>, mirip satu partisi Kafka dengan poison message.</p>
 <h2 id="pipo1--alur-pesan">Alur pesan<a class="anc" href="#pipo1--alur-pesan" aria-label="Link ke bagian Alur pesan">#</a></h2>
-<ol>
-<li>Sender adapter menerima, memberi message ID, menyimpan pesan.</li>
-<li>Receiver determination: ke siapa?</li>
-<li>Interface determination: interface dan mapping apa?</li>
-<li>Mapping.</li>
-<li>Receiver adapter mengirim.</li>
-<li>Status disimpan.</li>
-</ol>
+<figure class="dg"><ol class="lk v" aria-label="Perjalanan satu pesan di PI/PO"><li class="" style="--i:0"><b>Spring Boot mengirim</b><span>Lewat REST, SOAP, JMS, atau file.</span></li><li class="" style="--i:1"><b>Sender adapter</b><span>Menerima pesan, memberi message ID, menyimpannya.</span><ul class="cbg"><li class="gagal"><b>Pesan tidak muncul?</b> cek status channel di Communication Channel Monitor.</li></ul></li><li class="" style="--i:2"><b>Receiver determination</b><span>Menentukan pesan dikirim ke sistem mana.</span></li><li class="" style="--i:3"><b>Interface determination</b><span>Menentukan interface dan mapping yang dipakai.</span></li><li class="" style="--i:4"><b>Mapping</b><span>Mengubah format pengirim ke format penerima.</span><ul class="cbg"><li class="gagal"><b>Error mapping:</b> lihat payload dan log di Message Monitor.</li></ul></li><li class="kunci" style="--i:5"><b>Receiver adapter</b><span>Mengirim ke SAP lewat proxy, IDoc, RFC, atau file.</span><ul class="cbg"><li class="gagal"><b>Tujuan tidak bisa dihubungi:</b> pesan menunggu dan dicoba ulang sesuai Quality of Service.</li></ul></li><li class="ok" style="--i:6"><b>Status disimpan</b><span>Bisa dilacak dari message ID.</span></li></ol><figcaption>Saat menelusuri masalah, mulai dari message ID lalu cari di langkah mana pesannya berhenti.</figcaption></figure>
 <h2 id="pipo1--masa-depan-pi-po">Masa depan PI/PO<a class="anc" href="#pipo1--masa-depan-pi-po" aria-label="Link ke bagian Masa depan PI/PO">#</a></h2>
 <p>Mainstream maintenance PI/PO 7.5 berakhir <strong>31 Desember 2027</strong>. Extended maintenance tersedia sampai akhir 2030, tapi itu opsi berbayar. Penerusnya <strong>SAP Integration Suite</strong>. Jadi: belajar PI/PO untuk merawat dan memigrasi, bukan untuk membangun hal baru besar-besaran. Sumber: <a href="https://learning.sap.com/courses/sap-process-orchestration-to-sap-integration-suite-migration/understanding-the-rationale-for-a-migration">SAP Learning</a>.</p><h2 id="pipo1--latihan">Latihan<a class="anc" href="#pipo1--latihan" aria-label="Link ke bagian Latihan">#</a></h2><div class="lat"><h3>Pilih QoS</h3><p>Tentukan QoS: (1) Spring Boot minta saldo akun, (2) kirim 10.000 jurnal malam hari, (3) sinkron perubahan status nasabah yang urutannya penting.</p><details><summary>Lihat jawaban</summary><p>(1) BE, sinkron. (2) EO: tiap jurnal berdiri sendiri, kegagalan satu tidak menahan yang lain. (3) EOIO dengan queue per nasabah atau kelompok, supaya satu masalah tidak menahan semuanya.</p></details><label><input type="checkbox" id="l-pipo1-0" data-k="l:pipo1:0">Sudah saya kerjakan</label></div><h2 id="pipo1--kuis">Kuis<a class="anc" href="#pipo1--kuis" aria-label="Link ke bagian Kuis">#</a></h2><div class="quiz" data-k="q:pipo1:0"><p>Interface EOIO macet total sejak satu pesan error. Kenapa?</p><button type="button">Adapter mati</button>
 <button type="button" data-ok>Pesan berikutnya menunggu giliran karena harus berurutan</button>
@@ -5185,15 +5165,7 @@ COMMIT WORK.
 <header><p class="meta">Bab 48, Operasional. Klasik dan modern. Sekitar 12 menit.</p><h1>Panduan support harian dan daftar T-code</h1></header>
 <details class="toc"><summary>Di bab ini</summary><ul><li><a href="#tcode--alur-saat-ada-laporan-error">Alur saat ada laporan error</a></li><li><a href="#tcode--jalur-interface">Jalur interface</a></li><li><a href="#tcode--t-code-developer">T-code developer</a></li><li><a href="#tcode--t-code-operasional">T-code operasional</a></li><li><a href="#tcode--latihan">Latihan</a></li><li><a href="#tcode--kuis">Kuis</a></li></ul></details>
 <div class="body"><h2 id="tcode--alur-saat-ada-laporan-error">Alur saat ada laporan error<a class="anc" href="#tcode--alur-saat-ada-laporan-error" aria-label="Link ke bagian Alur saat ada laporan error">#</a></h2>
-<ol>
-<li><strong>Siapa, kapan, transaksi apa, pesan apa</strong> (minta ID dan nomor pesan).</li>
-<li>Pesan jelas → <code>SE91</code>, cari artinya. Sering masalah data atau konfigurasi.</li>
-<li>Dump → <code>ST22</code>.</li>
-<li>Tidak ada jejak → <code>SLG1</code>, <code>SM21</code>, <code>SM13</code>.</li>
-<li>Interface → monitor sesuai jalurnya (tabel di bawah).</li>
-<li>Bisa diulang di QAS? → debug.</li>
-<li>Cek apa yang berubah: transport terakhir di <code>STMS</code>, sertifikat, periode.</li>
-</ol>
+<figure class="dg"><ol class="lk v" aria-label="Alur saat ada laporan error"><li class="" style="--i:0"><b>Kumpulkan fakta</b><span>Siapa, kapan, transaksi apa, pesan apa. Minta ID dan nomor pesan.</span></li><li class="" style="--i:1"><b>Pesan jelas</b><span>Cari artinya. Sering masalah data atau konfigurasi.</span><span class="chp"><code>SE91</code></span></li><li class="" style="--i:2"><b>Ada dump</b><span>Baca baris dan variabelnya.</span><span class="chp"><code>ST22</code></span></li><li class="" style="--i:3"><b>Tidak ada jejak</b><span>Cari di log aplikasi, log sistem, dan update yang gagal.</span><span class="chp"><code>SLG1</code><code>SM21</code><code>SM13</code></span></li><li class="" style="--i:4"><b>Interface</b><span>Buka monitor sesuai jalurnya.</span><span class="chp"><code>WE02</code><code>SM58</code><code>SXMB_MONI</code></span></li><li class="kunci" style="--i:5"><b>Bisa diulang di QAS?</b><span>Kalau bisa, debug di sana.</span></li><li class="ok" style="--i:6"><b>Apa yang berubah?</b><span>Transport terakhir, sertifikat, periode akuntansi.</span><span class="chp"><code>STMS</code></span></li></ol><figcaption>Langkah 2 sampai 5 dipilih sesuai gejala. Langkah 7 sering menemukan penyebabnya paling cepat.</figcaption></figure>
 <h2 id="tcode--jalur-interface">Jalur interface<a class="anc" href="#tcode--jalur-interface" aria-label="Link ke bagian Jalur interface">#</a></h2>
 <div class="scroll tb"><table>
 <thead>
@@ -5391,6 +5363,8 @@ COMMIT WORK.
 <li>Laporan rekonsiliasi harian.</li>
 </ol>
 <h2 id="capstone--tahap-kerja">Tahap kerja<a class="anc" href="#capstone--tahap-kerja" aria-label="Link ke bagian Tahap kerja">#</a></h2>
+<p>Gambaran besarnya dulu:</p>
+<figure class="dg"><ol class="lk h" aria-label="Arsitektur proyek akhir"><li class="" style="--i:0"><b>Sumber</b><span>Spring Boot lewat Web API, atau file AL11 lewat job.</span><span class="chp"><code>OData</code><code>AL11</code><code>Job</code></span></li><li class="" style="--i:1"><b>Business object jurnal</b><span>CDS root dan child, validasi balance, action <code>repost</code>.</span><span class="chp"><code>CDS</code><code>RAP</code></span></li><li class="kunci" style="--i:2"><b>Poster</b><span><code>ZIF_JOURNAL_POSTER</code> memanggil BAPI atau <code>I_JournalEntryTP</code>.</span><span class="chp"><code>GL posting</code></span></li><li class="ok" style="--i:3"><b>Dokumen FI</b><span>Tersimpan di ACDOCA. Log, alert, dan rekonsiliasi harian menjaga semuanya tetap cocok.</span><span class="chp"><code>Lock dan log</code></span></li></ol><figcaption>Fiori Elements dipakai untuk melihat dan memperbaiki jurnal yang gagal.</figcaption></figure>
 <div class="scroll tb"><table>
 <thead>
 <tr>

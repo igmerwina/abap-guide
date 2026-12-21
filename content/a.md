@@ -37,6 +37,8 @@ Di Spring Boot, source code ada di Git, di-build jadi JAR, lalu di-deploy. Di AB
 
 Umumnya ada tiga sistem: **DEV → QAS → PRD**. Di dalam satu sistem ada **client** (angka 3 digit, misalnya 100, 200). Client itu seperti tenant: hampir semua tabel bisnis punya kolom `MANDT` sebagai bagian primary key, dan ABAP SQL otomatis memfilternya.
 
+{{D:landscape}}
+
 ## Tiga bentuk S/4HANA
 
 | Bentuk | Kebebasan coding |
@@ -183,9 +185,9 @@ Package adalah folder sekaligus batas modul. `$TMP` adalah package lokal: objek 
 
 Setiap perubahan objek di package non-lokal dicatat ke **transport request (TR)**, misalnya `DEVK900123`. TR berisi daftar objek, bukan diff.
 
-1. Ubah objek → pilih atau buat TR.
-2. Selesai → **release task**, lalu **release request** (T-code `SE10` atau view Transport Organizer di ADT).
-3. Tim Basis mengimpor TR ke QAS (`STMS`), lalu ke PRD.
+{{D:transport}}
+
+Release dilakukan di `SE10` atau view Transport Organizer di ADT.
 
 ::java
 | Git / CI | Transport |
@@ -349,9 +351,7 @@ Hasil per bulan: 933333.33. Tipe `p` membulatkan otomatis saat assignment, jadi 
 
 ## Tiga lapis tipe
 
-1. **Domain**: tipe teknis dan nilai yang boleh. Contoh `ZD_STATUS`: CHAR 1, nilai A, P, C.
-2. **Data element**: domain + arti bisnis + label. Contoh `ZE_LOAN_STATUS` dengan label "Status Pinjaman".
-3. **Field** di tabel atau structure memakai data element.
+{{D:ddic}}
 
 ::java
 Domain ≈ `enum` + `@Size`. Data element ≈ value object yang membawa label i18n. Structure ≈ DTO. Tabel ≈ `@Entity`. Bedanya, di ABAP **tabel DDIC langsung menjadi tipe data**, jadi tidak perlu ORM mapping.
@@ -1079,6 +1079,10 @@ ELSE.
   CALL FUNCTION 'BAPI_TRANSACTION_COMMIT' EXPORTING wait = abap_true.
 ENDIF.
 ```
+
+Urutan lengkap satu LUW yang aman:
+
+{{D:luw}}
 
 ## Update task
 

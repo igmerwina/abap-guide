@@ -162,13 +162,7 @@ Enqueue `loan_id` → **baca ulang** status dari DB setelah lock didapat → val
 @@ tcode | Operasional | Panduan support harian dan daftar T-code | 12 | Keduanya
 ## Alur saat ada laporan error
 
-1. **Siapa, kapan, transaksi apa, pesan apa** (minta ID dan nomor pesan).
-2. Pesan jelas → `SE91`, cari artinya. Sering masalah data atau konfigurasi.
-3. Dump → `ST22`.
-4. Tidak ada jejak → `SLG1`, `SM21`, `SM13`.
-5. Interface → monitor sesuai jalurnya (tabel di bawah).
-6. Bisa diulang di QAS? → debug.
-7. Cek apa yang berubah: transport terakhir di `STMS`, sertifikat, periode.
+{{D:support}}
 
 ## Jalur interface
 
@@ -286,6 +280,10 @@ Satukan semuanya. Bangun mini-sistem yang menerima jurnal dari aplikasi pinjaman
 5. Laporan rekonsiliasi harian.
 
 ## Tahap kerja
+
+Gambaran besarnya dulu:
+
+{{D:capstone}}
 
 | Tahap | Hasil | Bab terkait |
 |---|---|---|

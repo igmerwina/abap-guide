@@ -42,6 +42,8 @@ Contoh: perusahaan mencairkan pinjaman Rp10.000.000 ke nasabah lewat bank, denga
 
 Key dokumen: **company code + nomor dokumen + fiscal year**. Nomor saja tidak unik. Ini penting saat kamu menyimpan referensi di sistem Java.
 
+{{D:dokumen}}
+
 Tiga tanggal yang sering tertukar:
 
 | Field | Arti |
@@ -73,6 +75,8 @@ Selalu filter `Ledger`. Tanpa itu, kalau perusahaan punya lebih dari satu ledger
 ## Akun rekonsiliasi dan sub-ledger
 
 Hutang dan piutang dicatat per vendor/customer di **sub-ledger**, otomatis masuk ke **reconciliation account** di GL. Kamu **tidak bisa** posting langsung ke akun rekonsiliasi lewat baris GL. Pakai baris vendor atau customer.
+
+{{D:rekon}}
 
 ## Periode
 
@@ -379,11 +383,7 @@ define table zfi_post_log {
 
 Alurnya:
 
-1. Kunci `external_id` dengan lock object.
-2. Baca log. Kalau status S, **kembalikan nomor dokumen lama**, jangan posting lagi.
-3. Posting.
-4. Tulis log S beserta nomor dokumen.
-5. COMMIT sekali untuk posting dan log.
+{{D:idempotency}}
 
 Karena posting dan log berada di satu LUW, keduanya berhasil atau gagal bersama.
 

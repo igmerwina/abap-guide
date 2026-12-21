@@ -151,11 +151,7 @@ group by loan_id, currency
 
 SAP menyusun CDS bertingkat. Ikuti polanya:
 
-| Awalan | Lapisan | Padanan |
-|---|---|---|
-| `ZI_` | Interface / basic view | Domain model |
-| `ZR_` | Root view untuk RAP | Aggregate root |
-| `ZC_` | Consumption / projection | DTO response |
+{{D:vdm}}
 
 View standar SAP juga begitu: `I_JournalEntry`, `I_GLAccount`, `I_Supplier`, `I_CompanyCode`. **Cari dulu view I_ dari SAP sebelum SELECT ke tabel aslinya.**
 
