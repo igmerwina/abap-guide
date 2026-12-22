@@ -176,3 +176,58 @@ D['support'] = alur([
     S('Bisa diulang di QAS?', 'Kalau bisa, debug di sana.', nada='kunci'),
     S('Apa yang berubah?', 'Transport terakhir, sertifikat, periode akuntansi.', nada='ok', chip=['STMS']),
 ], 'Langkah 2 sampai 5 dipilih sesuai gejala. Langkah 7 sering menemukan penyebabnya paling cepat.', 'v', 'Alur saat ada laporan error')
+
+D['ricefw'] = alur([
+    S('Fit-gap', 'Bandingkan kebutuhan dengan fitur standar SAP.'),
+    S('Functional Spec', 'Apa yang diminta dan aturan bisnisnya.'),
+    S('Technical Spec', 'Objek apa yang dibuat dan bagaimana caranya.'),
+    S('Build dan unit test', 'Di sistem DEV.', nada='kunci'),
+    S('SIT dan UAT', 'Di QAS, bersama sistem lain dan user.',
+      cabang=[('Gagal diuji:', 'perbaiki di DEV, transport ulang.', 'gagal')]),
+    S('Go-live', 'Transport ke PRD, lalu hypercare.', nada='ok'),
+], 'Semua jenis objek RICEFW melewati alur yang sama.', 'v', 'Siklus satu objek RICEFW')
+
+D['report'] = alur([
+    S('Layar pilihan', 'User mengisi filter.'),
+    S('Ambil data', 'SELECT atau CDS, sekalian cek otorisasi.', nada='kunci'),
+    S('Tampilkan', 'ALV atau Fiori.', nada='ok'),
+], 'Kerangka hampir semua report.', 'h', 'Alur report')
+
+D['interface'] = alur([
+    S('Terima', 'Simpan pesan mentah dan ID pengirim.'),
+    S('Cek duplikat', 'Berdasarkan ID unik.', cabang=[('Sudah sukses:', 'kembalikan hasil lama.', 'ok')]),
+    S('Validasi dan mapping', 'Kode luar diubah ke kode SAP.', cabang=[('Tidak valid:', 'catat semua error, jangan proses.', 'gagal')]),
+    S('Proses', 'Lewat BAPI atau business object.', nada='kunci'),
+    S('Catat dan balas', 'Nomor dokumen atau pesan error.', nada='ok'),
+], 'Pola interface inbound yang bisa diulang dengan aman.', 'v', 'Alur interface inbound')
+
+D['conversion'] = alur([
+    S('Extract', 'Ambil data dari sistem lama.'),
+    S('Cleanse', 'Buang duplikat, lengkapi yang kosong.'),
+    S('Map', 'Ubah kode dan format ke bentuk SAP.'),
+    S('Load', 'Mode test dulu, baru muat.', nada='kunci', cabang=[('Ditolak:', 'perbaiki sumber atau mapping, muat ulang.', 'gagal')]),
+    S('Rekonsiliasi', 'Cocokkan jumlah record dan nilai.', nada='ok'),
+], 'Diulang beberapa kali sebagai mock load sebelum cutover.', 'v', 'Tahapan migrasi data')
+
+D['enhancement'] = alur([
+    S('Konfigurasi', 'Field status, validation, substitution.'),
+    S('Key user extensibility', 'Field dan logika lewat Fiori.'),
+    S('Released BAdI', 'Titik resmi dan stabil.', nada='kunci'),
+    S('BAdI klasik atau exit', 'Kalau belum ada yang released.'),
+    S('Implicit enhancement', 'Hindari, butuh alasan kuat.'),
+    S('Modification', 'Pilihan paling akhir.'),
+], 'Berhenti di langkah pertama yang bisa memenuhi kebutuhan.', 'v', 'Urutan memilih teknik enhancement')
+
+D['form'] = alur([
+    S('Program pengambil data', 'SELECT dan hitungan.'),
+    S('Template form', 'Tata letak, logo, tabel.', nada='kunci'),
+    S('Output', 'Printer, PDF, atau email.', nada='ok'),
+], 'Data dan tampilan dipisah.', 'h', 'Bagian sebuah form')
+
+D['workflow'] = alur([
+    S('Event', 'Pengajuan dibuat.'),
+    S('Cari agent', 'Berdasarkan cabang dan nominal.', cabang=[('Tidak ketemu:', 'work item tidak sampai ke siapa pun.', 'gagal')]),
+    S('Work item di inbox', 'Approver membuka dan memutuskan.', nada='kunci',
+      cabang=[('Ditolak:', 'kembali ke pemohon dengan alasan.', 'gagal'), ('Lewat deadline:', 'eskalasi ke atasan.', 'gagal')]),
+    S('Tindak lanjut', 'Ubah status, posting, kirim notifikasi.', nada='ok'),
+], 'Alur approval sederhana.', 'v', 'Alur approval workflow')

@@ -1,4 +1,4 @@
-# Bacaan lanjutan per bab. Semua tautan publik dan dicek bisa dibuka (21 Desember 2026).
+# Bacaan lanjutan per bab. Semua tautan publik dan dicek bisa dibuka (21 dan 22 Desember 2026).
 # Format: id bab -> daftar (judul sumber, url, alasan membaca dalam satu kalimat).
 
 KD = 'https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/'
@@ -140,3 +140,34 @@ REFS = {
  'capstone': [FLIGHT, JOURNAL_API, ca('', 'Clean ABAP', 'Periksa kode proyekmu dengan panduan ini.')],
  'kamus': [CORE, CHEAT, kd('abap-keyword-documentation', 'Keyword Documentation', 'Rujukan resmi semua statement ABAP.')],
 }
+
+# Modul RICEFW
+_HELP = 'https://help.sap.com/'
+_SC = 'https://community.sap.com/t5/'
+REFS.update({
+ 'ricefw': [
+  ('LeanIX: What is RICEFW in SAP?', 'https://www.leanix.net/en/wiki/ea/sap-ricefw', 'Penjelasan tiap huruf dan variasi singkatan WRICEF.'),
+  ('SAP Community: RICEFW Concept', _SC + 'enterprise-architecture-blog-posts/ricefw-concept/ba-p/13663088', 'Posisi RICEFW di fase realisasi proyek.')],
+ 'rice-r': [
+  cs('20_Selection_Screens_Lists.md', 'Selection Screens and Classic Lists', 'PARAMETERS, SELECT-OPTIONS, dan event report.'),
+  ('SAP Help: SAP List Viewer with Integrated Data Access', _HELP + 'saphelp_snc700_ehp04/helpdata/en/ef/eb734c8e6f41939c39fa15ce51eb4e/content.htm', 'Dokumentasi resmi ALV with IDA.'),
+  ('SAP Tutorial: CDS view di ALV with IDA', 'https://developers.sap.com/tutorials/abap-dev-adt-use-cds-view.html', 'Latihan menampilkan CDS view dengan IDA.')],
+ 'rice-i': [
+  kd('abap-internet-communication', 'Internet Communication', 'HTTP client dan server di ABAP.'),
+  ('SAP Help: Status Monitor for ALE Messages (BD87)', _HELP + 'saphelp_em92/helpdata/en/4a/b7c1736dbe6d8be10000000a42189c/content.htm', 'Memantau dan memproses ulang IDoc.'),
+  JOURNAL_API],
+ 'rice-c': [
+  ('SAP KBA 2988692: versi S/4HANA Migration Cockpit', 'https://userapps.support.sap.com/sap/support/knowledge/en/2988692', 'Status LTMC dan aplikasi Migrate Your Data.'),
+  ('SAP Community: LTMC Decommissioned or Replaced?', 'https://blogs.sap.com/2021/08/15/ltmc-migration-cockpit-decommissioned-or-replaced/', 'Cerita peralihan dari LTMC ke aplikasi Fiori.')],
+ 'rice-e': [
+  cs('35_BAdIs.md', 'BAdIs', 'Mendefinisikan dan mengimplementasi BAdI.'),
+  kd('abap-enhancements', 'Enhancements', 'Rujukan resmi semua teknik enhancement.')],
+ 'rice-f': [
+  ('SAP Learning: Using Forms in SAP S/4HANA', 'https://learning.sap.com/learning-journey/getting-started-with-sap-forms-service-by-adobe/using-forms-in-sap-s-4hana_d6303f15-f634-4b91-8ed4-2c0324293c15', 'Perbandingan teknologi form dan edisi S/4HANA.'),
+  ('SAP Help: Smart Forms, memanggil function module', _HELP + 'doc/erp2005_ehp_07/6.07/en-US/4e/569e191c3e4f4ae10000000a42189e/content.htm', 'Kenapa nama function module harus dicari dulu.'),
+  ('SAP Help: memanggil Adobe Form dari program', _HELP + 'doc/saphelp_nw74/7.4.16/en-us/86/42247cbc414b2b802b3f39e7996051/content.htm', 'Urutan FP_JOB_OPEN sampai form dipanggil.')],
+ 'rice-w': [
+  ('SAP Learning: Explaining Workflow at SAP', 'https://learning.sap.com/courses/sap-workflow-overview-basics-strategy-and-extensibility/explaining-workflow-at-sap-and-in-sap-s-4hana', 'Gambaran semua pilihan workflow di SAP.'),
+  ('SAP Learning: Explaining Flexible Workflow', 'https://learning.sap.com/courses/sap-workflow-overview-basics-strategy-and-extensibility/explaining-flexible-workflow', 'Cara kerja flexible workflow dan Manage Workflows.'),
+  ('SAP Community: Flexible Workflow vs SAP Business Workflow', _SC + 'technology-blog-posts-by-sap/sap-s-4hana-flexible-workflow-overview-and-comparison-with-sap-business/ba-p/13390529', 'Perbandingan klasik dan flexible.')],
+})
