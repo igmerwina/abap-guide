@@ -8,6 +8,7 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 
 - **58 bab dalam 9 modul**, urut dari prioritas: Fondasi, HANA dan data, ABAP modern, Finance dan GL, Integrasi, RICEFW, Clean code, Operasional, Penutup.
 - **Modul RICEFW**: pengantar lalu satu bab rinci untuk Report, Interface, Conversion, Enhancement, Form, dan Workflow.
+- **Lihat di layar**: tiap bab punya ilustrasi layar (SAP GUI, ADT, Fiori, atau alat lain) dengan nomor penanda yang menghubungkan syntax ke bagian layarnya. Didefinisikan di `screens.py`.
 - **Padanan Java** di hampir semua bab, misalnya RAP dibanding Spring Boot.
 - **Playground ABAP** dengan tabel contoh, folder AL11 tiruan, dan BAPI posting tiruan.
 - **24 soal kasus nyata** yang dicek otomatis, termasuk soal refactor.
@@ -65,6 +66,7 @@ Situs ini statis. `vercel.json` sudah mengarahkan Vercel ke folder `public/` tan
 | `DESIGN.md` | Arah desain dan alasan tiap keputusan tampilan |
 | `fonts/` | Font Atkinson Hyperlegible dan lisensinya |
 | `diagrams.py` | Isi diagram alur dan lapisan di bab |
+| `screens.py` | Isi mockup layar per bab |
 | `refs.py` | Daftar bacaan lanjutan per bab |
 | `build.py` | Menggabungkan semuanya jadi `public/index.html` |
 | `tests/` | Uji soal dan halaman di Chromium |

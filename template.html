@@ -8,7 +8,18 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Belajar ABAP dengan cara pikir Java">
 <meta property="og:description" content="{{N}} bab, {{NC}} soal kasus nyata, dan playground ABAP di browser. Bahasa Indonesia.">
 <meta property="og:image" content="https://abap-guide.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
-<style>{{FONTS}}</style>
+<style>{{FONTS}}/* Mockup layar per bab */
+.ly{margin:18px 0 28px;font-family:var(--sans)}.lyw{border:2px solid var(--ctl);border-radius:10px;overflow:hidden;background:var(--bg)}.lyh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:9px 14px;background:var(--fill);color:#fff;font-size:15px}.lyj{font:600 13px var(--mono);border:1px solid rgba(255,255,255,.6);border-radius:4px;padding:1px 7px}.lyt{font-weight:700}.ly p{max-width:none}.ly .lyb{margin:0;padding:7px 14px;background:var(--side);border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}.lyi{padding:14px;display:grid;gap:12px;font-size:14.5px;line-height:1.5}.lyi>*,.sp>div>*{margin:0;min-width:0}
+.sf{display:grid;gap:6px}.sf div{display:grid;grid-template-columns:minmax(100px,190px) minmax(0,1fr);gap:10px;align-items:center}.sf dt{color:var(--mut)}.ly .sf dd{margin:0;padding:6px 10px;border:1px solid var(--ctl);border-radius:4px;background:var(--field);font-family:var(--mono);overflow-wrap:anywhere}
+.sscr{overflow-x:auto}.ly .st{width:100%;border-collapse:collapse;font:14px/1.45 var(--mono);margin:0}.ly .st th,.ly .st td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;white-space:nowrap}.ly .st th{background:var(--side);font-weight:600}
+.ly .sc{list-style:none;counter-reset:b;margin:0;padding:8px 0;background:var(--code);border-radius:6px;overflow-x:auto}.ly .sc li{counter-increment:b;display:flex;margin:0;width:max-content;min-width:100%}.sc li::before{content:counter(b);flex:none;width:34px;text-align:right;padding-right:12px;color:var(--mut);font:13px/1.9 var(--mono)}.sc code{white-space:pre;font:13.5px/1.9 var(--mono);overflow-wrap:normal;padding-right:14px;background:none}
+.ly .sb,.ly .sk{display:flex;flex-wrap:wrap;gap:8px}.sb>span{border:1px solid var(--ctl);border-radius:5px;padding:5px 12px;background:var(--soft);font-weight:600}.ly .sk{gap:2px;border-bottom:1px solid var(--line)}.sk>span{padding:6px 12px;color:var(--mut)}.sk>span.on{color:var(--ink);font-weight:700;border-bottom:3px solid var(--teal)}
+.ly .sr{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:14px}.ly .sr li{margin:0;padding:3px 0 3px calc(var(--l)*18px);overflow-wrap:anywhere}.sr li::before{content:"";display:inline-block;width:7px;height:7px;border:1.5px solid var(--teal);border-radius:2px;margin-right:8px}
+.ly .ss{padding:7px 12px;border-left:4px solid var(--teal);background:var(--soft)}.ly .ss.bad{border-color:var(--bad);background:var(--badbg)}.ly .sh{font-weight:700;margin-bottom:-4px}
+.sp{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}.sp>div{display:grid;gap:10px;min-width:0}
+.pt{border-radius:4px;outline:2px dashed var(--teal);outline-offset:1px;transition:background-color .2s,outline-color .2s}.pt b,.lyp b{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--fill);color:#fff;font:700 12px/1 var(--sans)}.pt b{margin-left:6px;vertical-align:middle}.pt.on{background:var(--mark);color:var(--markink);outline:2px solid var(--markink)}
+.ly figcaption{margin:10px 0 8px;font-size:15px;color:var(--mut)}.ly .lyp{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ly .lyp li{margin:0}.lyp button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:46px;padding:8px 12px;text-align:left;font:inherit;font-size:15.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;cursor:pointer}.lyp button code{font-weight:600;color:var(--teal)}.lyp button span{flex:1 1 220px}.lyp button[aria-pressed=true]{border-color:var(--markink);background:var(--soft)}.lyp button:hover{border-color:var(--teal)}
+</style>
 <style>
 /* Kuning --mark dan --field meniru field aktif SAP GUI: dipakai hanya untuk posisi sekarang, fokus, dan hasil cari */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101719);--side:light-dark(#f3f6f5,#0c1214);--ink:light-dark(#17201f,#e6ecea);--mut:light-dark(#53605e,#a2b0ae);--line:light-dark(#dde3e1,#2b383a);--ctl:light-dark(#7a8784,#71817f);--teal:light-dark(#0b5d63,#74c9ca);--fill:#0b5d63;--soft:light-dark(#edf4f3,#172528);--code:light-dark(#f4f6f5,#172022);--bad:light-dark(#a3271c,#ff9c8d);--badbg:light-dark(#fdf1ee,#2b1a17);--mark:light-dark(#ffe999,#4d420f);--markink:light-dark(#17201f,#ffe999);--field:light-dark(#fffbe0,#2b2710);--mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -646,4 +657,8 @@ drawGL();resCSV();addEventListener('hashchange',route);paint();route();
   const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!user)return;
   const id=await user.id();if(!id)return;P0.attach(db.doc('data/users/'+id+'/progress'));DR.attach(db.doc('data/users/'+id+'/drafts'));
 }catch(e){}})();
-}</script></body></html>
+}// Mockup layar: menyorot bagian layar sesuai nomor yang dipilih
+document.addEventListener('click',e=>{const t=e.target.closest('.lyp button,.ly .pt');if(!t)return;const f=t.closest('.ly'),n=t.dataset.n,on=!f.querySelector(`.lyp button[data-n="${n}"][aria-pressed=true]`);
+  f.querySelectorAll('.lyp button').forEach(b=>b.setAttribute('aria-pressed',on&&b.dataset.n===n));f.querySelectorAll('.pt').forEach(p=>p.classList.toggle('on',on&&p.dataset.n===n));
+  if(on&&t.tagName==='BUTTON')f.querySelector('.pt.on').scrollIntoView({block:'nearest',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+</script></body></html>

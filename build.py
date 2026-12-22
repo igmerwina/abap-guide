@@ -51,6 +51,7 @@ LOAN_ER=lambda:er([('ZLOAN_HDR','Pinjaman',['*LOAN_ID','CUSTOMER_NAME','STATUS',
   'Satu pinjaman punya banyak angsuran, dihubungkan lewat <code>LOAN_ID</code>. Tabel <code>ZMOCK_JOURNAL</code> dan <code>ZFI_POST_LOG</code> awalnya kosong dan terisi saat kamu memanggil BAPI posting tiruan.')
 from diagrams import D
 from refs import REFS
+from screens import W,render
 from urllib.parse import urlparse
 D['dokumen']=er([('BKPF','Header dokumen',['*BUKRS','*BELNR','*GJAHR','BLDAT','BUDAT','BLART','XBLNR']),('ACDOCA','Baris jurnal (Universal Journal)',['*RLDNR','*RBUKRS','*GJAHR','*BELNR','*DOCLN','RACCT','KOSTL','HSL'])],[('1','n','BUKRS, BELNR, GJAHR')],
   'Satu dokumen punya satu header dan minimal dua baris. Dokumen dikenali dari company code, nomor, dan tahun fiskal bersama-sama. Di ACDOCA namanya <code>RBUKRS</code>, <code>BELNR</code>, <code>GJAHR</code>, dan tiap ledger (<code>RLDNR</code>) punya barisnya sendiri. Jumlah <code>HSL</code> semua baris satu dokumen selalu nol.')
@@ -87,6 +88,7 @@ def chapter(i,c):
             assert sum(o[0]=='+' for o in op)==1,(cid,arg)
             quiz.append(f'<div class="quiz" data-k="{key}"><p>{inl(arg)}</p>'+NL.join(f'<button type="button"{" data-ok" if o[0]=="+" else ""}>{inl(o[1])}</button>' for o in op)+f'<p class="why" hidden><b></b><span>{inl(why)}</span></p></div>')
     h=''.join(main).replace('<p>{{SIM_GL}}</p>',SIM_GL).replace('<p>{{SIM_CSV}}</p>',SIM_CSV).replace('<p>{{ER_FLIGHT}}</p>',FLIGHT_ER());h=re.sub(r'<p>\{\{D:(\w+)\}\}</p>',lambda m:D[m[1]],h)
+    scr=render(W[cid]);h=h.replace('<h2>',scr+'<h2>',1) if '<h2>' in h else h+scr
     kd={'Konsep':'Konsep','Klasik':'ABAP klasik','Modern':'ABAP modern','Keduanya':'Klasik dan modern'}[kind]
     prev=f'<a class="btn alt" href="#{chs[i-1][0]}">Bab sebelumnya</a>' if i else ''
     nxt=f'<a class="btn alt" href="#{chs[i+1][0]}">Bab berikutnya</a>' if i+1<len(chs) else ''
