@@ -33,6 +33,27 @@ def md(t):
     return h
 import json,os
 CS=json.load(open('playground/cases.json'))
+# Solusi beranotasi: komentar singkat di atas baris penting, dan nomor baris yang berbeda dari kode awal
+import difflib
+PJ=json.load(open('playground/penjelasan.json'))
+for c in CS['cases']:
+    baris=c['sol'].split('\n');awal=[x.strip() for x in c['code'].split('\n')]
+    baru=set()
+    for op,_,_,a,z in difflib.SequenceMatcher(None,awal,[x.strip() for x in baris],autojunk=False).get_opcodes():
+        if op!='equal':baru|=set(range(a,z))
+    catat={}
+    for kunci,teks in PJ[c['id']]:
+        i=next((i for i,x in enumerate(baris) if x.strip().startswith(kunci) and i in baru and i not in catat),None)
+        if i is None:i=next((i for i,x in enumerate(baris) if x.strip().startswith(kunci) and i not in catat),None)
+        assert i is not None,f"penjelasan {c['id']}: baris '{kunci}' tidak ada"
+        catat[i]=teks
+    hasil=[];tandai=[]
+    for i,x in enumerate(baris):
+        if i in catat:
+            tandai.append(len(hasil));hasil.append(x[:len(x)-len(x.lstrip())]+'" '+catat[i])
+        if i in baru and x.strip():tandai.append(len(hasil))
+        hasil.append(x)
+    c['solk']='\n'.join(hasil);c['tandai']=tandai
 for c in CS['cases']:
     c['story']=md(c['story']);c['hint']=[re.sub('^<p>|</p>$','',md(h)) for h in c['hint']]
 # Diagram relasi tabel. Kunci ditulis dengan * di depan. Jumlah baris diambil dari data playground.

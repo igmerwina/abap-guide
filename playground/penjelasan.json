@@ -1,0 +1,410 @@
+{
+ "alpha": [
+  [
+   "rv_akun = condense",
+   "Buang spasi di depan dan belakang input"
+  ],
+  [
+   "IF rv_akun IS INITIAL",
+   "Input kosong dibiarkan kosong, jangan jadi 0000000000"
+  ],
+  [
+   "rv_akun = |{ rv_akun ALPHA",
+   "Tambah nol di depan sampai 10 digit (format internal SAP)"
+  ]
+ ],
+ "rupiah": [
+  [
+   "CLEAR: ev_nilai",
+   "Kosongkan output dulu"
+  ],
+  [
+   "REPLACE ALL OCCURRENCES OF `.`",
+   "Buang titik ribuan dulu, baru ubah koma jadi titik desimal"
+  ],
+  [
+   "IF lv_teks IS INITIAL",
+   "Teks kosong bukan angka"
+  ],
+  [
+   "TRY.",
+   "Konversi teks ke angka bisa gagal, jadi ditangkap"
+  ]
+ ],
+ "cicilan": [
+  [
+   "lv_normal = iv_pokok DIV",
+   "DIV membagi bulat, sisanya ditampung di cicilan terakhir"
+  ],
+  [
+   "IF sy-index = iv_tenor",
+   "Cicilan terakhir = pokok dikurangi semua cicilan sebelumnya"
+  ]
+ ],
+ "salinan": [
+  [
+   "LOOP AT ct_loan ASSIGNING",
+   "ASSIGNING menunjuk baris asli. INTO hanya membuat salinan"
+  ],
+  [
+   "<ls_loan>-bunga =",
+   "Perubahan ini langsung tersimpan di tabel"
+  ]
+ ],
+ "cabang": [
+  [
+   "SELECT FROM zloan_hdr",
+   "Agregasi dikerjakan database, bukan di LOOP"
+  ],
+  [
+   "WHERE h~status",
+   "Hanya pinjaman aktif dan angsuran yang belum dibayar"
+  ],
+  [
+   "GROUP BY h~branch",
+   "Satu baris per cabang, diurutkan"
+  ]
+ ],
+ "rute": [
+  [
+   "DATA(lv_kota)",
+   "Data tersimpan huruf besar, jadi input disamakan dulu"
+  ],
+  [
+   "ORDER BY deptime",
+   "Tanpa ORDER BY urutan hasil tidak dijamin"
+  ]
+ ],
+ "driver": [
+  [
+   "IF it_loan IS INITIAL",
+   "FOR ALL ENTRIES dengan tabel kosong mengambil SEMUA baris"
+  ]
+ ],
+ "okupansi": [
+  [
+   "SELECT carrid, connid, fldate",
+   "Jumlahkan kursi ketiga kelas: ekonomi, bisnis, first"
+  ],
+  [
+   "SORT rt_hasil",
+   "Paling penuh di atas, lalu tanggal terlama"
+  ]
+ ],
+ "omzet": [
+  [
+   "LEFT OUTER JOIN sbook",
+   "LEFT JOIN: maskapai tanpa booking tetap muncul"
+  ],
+  [
+   "ON b~carrid",
+   "Filter batal ditaruh di ON. Di WHERE, LEFT JOIN jadi INNER"
+  ],
+  [
+   "FIELDS c~carrid",
+   "Jumlah dalam mata uang lokal maskapai, tidak dicampur"
+  ]
+ ],
+ "nplus": [
+  [
+   "SELECT loan_id, SUM",
+   "Satu query untuk semua pinjaman, di luar LOOP"
+  ],
+  [
+   "READ TABLE lt_total",
+   "Di dalam LOOP cukup baca dari memori"
+  ],
+  [
+   "IF sy-subrc <> 0.",
+   "Tidak ketemu: kosongkan supaya nilai lama tidak terbawa"
+  ]
+ ],
+ "umur": [
+  [
+   "rt_umur = VALUE",
+   "Siapkan tiga kelompok umur di awal"
+  ],
+  [
+   "lv_hari = iv_acuan",
+   "Selisih dua tanggal hasilnya jumlah hari"
+  ],
+  [
+   "IF lv_hari <= 0",
+   "Belum jatuh tempo tidak dihitung"
+  ],
+  [
+   "DATA(lv_label)",
+   "COND memilih kelompok, mirip ternary bertingkat"
+  ],
+  [
+   "READ TABLE rt_umur",
+   "Tambahkan nilai ke kelompoknya"
+  ]
+ ],
+ "alokasi": [
+  [
+   "SORT ct_angsur",
+   "Angsuran paling lama dibayar lebih dulu"
+  ],
+  [
+   "IF lv_sisa >=",
+   "Bayar penuh kalau cukup, kalau tidak sebagian"
+  ],
+  [
+   "lv_sisa = lv_sisa -",
+   "Kurangi uang yang sudah terpakai"
+  ],
+  [
+   "ev_lebih =",
+   "Sisa uang dikembalikan sebagai kelebihan"
+  ]
+ ],
+ "balance": [
+  [
+   "LOOP AT it_baris INTO",
+   "GROUP BY mengelompokkan baris per jurnal"
+  ],
+  [
+   "CLEAR lv_total",
+   "Reset total untuk setiap jurnal"
+  ],
+  [
+   "IF lv_total <> 0",
+   "Debit dan kredit harus berjumlah nol"
+  ],
+  [
+   "rv_daftar =",
+   "Gabungkan ID bermasalah, dipisah koma"
+  ]
+ ],
+ "status": [
+  [
+   "CASE |{ status }",
+   "Gabung status lama dan baru jadi dua huruf"
+  ],
+  [
+   "WHEN `PA`",
+   "Hanya dua transisi ini yang boleh"
+  ],
+  [
+   "RAISE EXCEPTION",
+   "Selain itu ditolak dengan exception"
+  ]
+ ],
+ "csv": [
+  [
+   "CLEAR: et_baris",
+   "Kosongkan output"
+  ],
+  [
+   "OPEN DATASET",
+   "Buka file di server (AL11). Gagal: langsung keluar"
+  ],
+  [
+   "IF lv_nomor = 1",
+   "Lewati header dan baris kosong"
+  ],
+  [
+   "SPLIT lv_teks",
+   "Pecah satu baris CSV jadi kolom"
+  ],
+  [
+   "ls_baris-akun   = |",
+   "Akun diberi nol di depan"
+  ],
+  [
+   "CATCH cx_sy",
+   "Baris rusak dicatat nomornya, file tetap diproses"
+  ],
+  [
+   "CLOSE DATASET",
+   "Selalu tutup file"
+  ]
+ ],
+ "tulis": [
+  [
+   "OPEN DATASET",
+   "FOR OUTPUT menimpa file lama"
+  ],
+  [
+   "TRANSFER |D",
+   "Baris D = detail. \\| menulis karakter | apa adanya"
+  ],
+  [
+   "TRANSFER |T",
+   "Baris T = kontrol: jumlah baris dan total untuk dicek bank"
+  ]
+ ],
+ "return": [
+  [
+   "LOOP AT it_return",
+   "Ambil hanya pesan error (E) dan abort (A)"
+  ],
+  [
+   "IF ls-id = 'RW'",
+   "RW 609 cuma pesan pembungkus \"Error di dokumen\""
+  ],
+  [
+   "APPEND |{",
+   "Sertakan ID dan nomor pesan supaya bisa dicari"
+  ],
+  [
+   "rv_teks =",
+   "Gabungkan jadi satu teks"
+  ]
+ ],
+ "posting": [
+  [
+   "DATA(lt_gl)",
+   "Baris akun. itemno_acc menghubungkannya ke nilai"
+  ],
+  [
+   "DATA(lt_cur)",
+   "Debit positif, kredit negatif, totalnya harus nol"
+  ],
+  [
+   "IF line_exists",
+   "Ada error: batalkan semua"
+  ],
+  [
+   "CALL FUNCTION 'BAPI_TRANSACTION_COMMIT'",
+   "BAPI tidak commit sendiri, harus dipanggil"
+  ],
+  [
+   "rv_belnr =",
+   "10 karakter pertama key adalah nomor dokumen"
+  ]
+ ],
+ "dobel": [
+  [
+   "SELECT SINGLE",
+   "Cek dulu apakah ID ini sudah pernah sukses"
+  ],
+  [
+   "IF sy-subrc = 0.",
+   "Sudah ada: kembalikan nomor lama, jangan posting lagi"
+  ],
+  [
+   "CLEAR ls_log",
+   "Siapkan catatan log untuk request ini"
+  ],
+  [
+   "IF rv_belnr IS INITIAL",
+   "Gagal: rollback dan tandai E"
+  ],
+  [
+   "MODIFY zfi_post_log",
+   "Log disimpan bersama COMMIT di bawahnya"
+  ]
+ ],
+ "rekon": [
+  [
+   "TYPES: BEGIN OF ty_log",
+   "Ambil hanya kolom yang dibutuhkan"
+  ],
+  [
+   "SELECT external_id",
+   "Baca kedua sisi sekali saja, di luar LOOP"
+  ],
+  [
+   "LOOP AT lt_log",
+   "Ada di log tapi jurnalnya tidak ada: HILANG"
+  ],
+  [
+   "LOOP AT lt_dok",
+   "Ada jurnal tanpa log: LIAR"
+  ]
+ ],
+ "import": [
+  [
+   "PRIVATE SECTION",
+   "Pecah jadi dua method bantu: baca dan posting"
+  ],
+  [
+   "DATA(lt_baris) = baca",
+   "1. Baca seluruh file"
+  ],
+  [
+   "LOOP AT lt_baris INTO",
+   "2. Kelompokkan per ID jurnal"
+  ],
+  [
+   "IF posting(",
+   "3. Satu jurnal satu posting. Gagal tidak menghentikan lainnya"
+  ],
+  [
+   "READ DATASET iv_path INTO lv_teks.       \"",
+   "Baca header lalu abaikan"
+  ],
+  [
+   "CATCH cx_sy",
+   "Baris rusak ditandai, bukan dibuang"
+  ],
+  [
+   "IF line_exists( it_baris",
+   "Satu baris rusak membatalkan seluruh jurnal"
+  ],
+  [
+   "CALL FUNCTION 'BAPI_ACC",
+   "Kirim dokumen ke BAPI"
+  ],
+  [
+   "IF line_exists( lt_ret",
+   "Error: rollback. Sukses: commit"
+  ]
+ ],
+ "rata": [
+  [
+   "CONSTANTS batas",
+   "Angka 30 diberi nama"
+  ],
+  [
+   "IF status <> 'A'",
+   "Guard clause: keluar lebih awal, tidak perlu IF bertingkat"
+  ],
+  [
+   "DATA(persen)",
+   "COND menggantikan IF untuk memilih nilai"
+  ]
+ ],
+ "ajaib": [
+  [
+   "CONSTANTS status_aktif",
+   "Angka dan huruf ajaib diberi nama"
+  ],
+  [
+   "DATA(sisa_hari)",
+   "Deklarasi inline, langsung bermakna"
+  ],
+  [
+   "result = xsdbool",
+   "xsdbool mengubah kondisi jadi abap_true atau abap_false"
+  ]
+ ],
+ "raksasa": [
+  [
+   "CLASS lcx_invalid DEFINITION",
+   "Exception sendiri untuk semua kegagalan validasi"
+  ],
+  [
+   "PRIVATE SECTION",
+   "Tiap tugas jadi satu method kecil"
+  ],
+  [
+   "TRY.",
+   "Method utama tinggal cerita alurnya"
+  ],
+  [
+   "METHOD validasi",
+   "Semua pengecekan input dikumpulkan di sini"
+  ],
+  [
+   "METHOD total.",
+   "Menghitung total saja"
+  ],
+  [
+   "METHOD label_status",
+   "Menentukan label saja"
+  ]
+ ]
+}

@@ -14,7 +14,7 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 - **Padanan Java** di hampir semua bab, misalnya RAP dibanding Spring Boot.
 - **Playground ABAP** dengan tabel contoh, folder AL11 tiruan, dan BAPI posting tiruan.
 - **Editor bebas mode fokus**: layar penuh seperti compiler online, mulai dari kosong, contoh dan tabel dipilih dari menu, ada saran kata (blok, kata kunci, tabel, kolom, nama di kodemu) dengan Ctrl+Spasi. Pretty print (Shift+F1) merapikan huruf kata kunci dan indentasi. Baris panjang melipat mengikuti lebar editor. Panel hasil bisa ditarik dan dipindah ke kiri, bawah, atau kanan; ukuran dan jenis huruf kode bisa diatur.
-- **24 soal kasus nyata** yang dicek otomatis, termasuk soal refactor.
+- **24 soal kasus nyata** yang dicek otomatis, termasuk soal refactor. Solusinya tampil di samping editor, baris yang berubah disorot dan diberi komentar singkat (`playground/penjelasan.json`).
 - **Diagram di bab**: alur LUW, posting idempoten, status IDoc, perjalanan pesan PI/PO, lapisan RAP dan CDS, urutan save RAP, transport, dan lainnya. Didefinisikan di `diagrams.py`.
 - **Hasil sebagai tabel**: `cl_demo=>tampil` dan `out->write` menampilkan data sebagai tabel berwarna, lengkap dengan diagram relasi tabel di halaman playground.
 - **Tabel flight model** (SCARR, SPFLI, SFLIGHT, SBOOK, SCUSTOM) di playground, dengan nama dan field seperti tutorial SAP. Datanya buatan sendiri dan konsisten: kursi terisi di SFLIGHT sama dengan jumlah booking di SBOOK.

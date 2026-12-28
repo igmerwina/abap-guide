@@ -320,6 +320,11 @@ body.bebas .tabs{margin:0;padding:0 8px;border:0}body.bebas #pane{grid-area:out;
 @media(max-width:900px){#letak{display:none}.berkas,#status span:not(:first-child){display:none}#ide{gap:6px;padding:6px 8px}#ide .keluar span,#rapi span,#bersih span{display:none}#ide .isi{display:none}#ide>button,#ide summary,#ide .keluar{padding:0 10px}#m-run{margin-left:auto}.mn>div{position:fixed;left:8px;right:8px;top:112px;width:auto}}
 #saran{position:fixed;z-index:30;width:min(300px,92vw);max-height:236px;overflow:auto;padding:4px;background:var(--bg);border:1px solid var(--ctl);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.32)}#saran div{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:5px;font:14px var(--mono);cursor:pointer}#saran div small{color:var(--mut);font:12.5px var(--mono)}#saran div[aria-selected=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--teal)}
 #toast{z-index:40}
+/* Solusi di samping editor: kodemu di kiri, solusi di kanan */
+.solusi pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:0;padding-right:0}.solusi pre code{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.solusi .bl{display:block;padding:0 12px;border-left:3px solid transparent;min-height:1.5em}.solusi .bl.baru{background:color-mix(in srgb,var(--mark) 45%,transparent);border-left-color:var(--mark)}
+#help mark{background:color-mix(in srgb,var(--mark) 35%,transparent);color:inherit;padding:0 4px}
+.ch.pg:has(#work.banding){grid-template-columns:minmax(0,1700px)}#work.banding{display:block;container-type:inline-size}#work.banding .tugas{position:static;max-height:none;overflow:visible}#work.banding .kerja{scroll-margin-top:80px}
+@container (min-width:760px){#work.banding .kerja{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto) 1fr;column-gap:20px;align-content:start}#work.banding .kerja>*{grid-column:1;min-width:0}#work.banding #help{grid-column:2;grid-row:1/-1;align-self:start;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}#work.banding #help pre{font-size:13px}}
 </style>
 <article class="view ch pg" id="v-playground" hidden>
 <div id="pglist"><h1>Playground dan soal kasus nyata</h1>
@@ -702,9 +707,12 @@ async function go(test){const me=++seq,code=src.value,c=cur,n=code.split('\n').l
 $('#run').onclick=()=>go(false);$('#cek').onclick=()=>go(true);
 let hn=0;
 $('#hint').onclick=()=>{hn=Math.min(hn+1,cur.hint.length);$('#help').innerHTML='<div class="box"><b>Petunjuk</b>'+cur.hint.slice(0,hn).map(x=>'<p>'+x+'</p>').join('')+(hn<cur.hint.length?'<p class="small">Klik Petunjuk lagi untuk petunjuk berikutnya.</p>':'')+'</div>'};
-$('#sol').onclick=()=>{const h=$('#help');if(h.dataset.s){h.innerHTML='';h.dataset.s='';$('#sol').textContent='Lihat solusi';return}
-  h.dataset.s='1';$('#sol').textContent='Tutup solusi';h.innerHTML=`<p class="small">Salah satu solusi. Jawabanmu boleh berbeda selama semua test lolos.</p><div class="cb"><pre><code>${hl(cur.sol,true)}</code></pre></div><div class="acts"><button type="button" class="btn alt" id="pakai">Pakai solusi ini di editor</button></div>`;
-  $('#pakai').onclick=()=>{setCode(cur.sol);DR.put(cur.id,cur.sol)}};
+function banding(on){$('#work').classList.toggle('banding',on)}
+$('#sol').onclick=()=>{const h=$('#help');if(h.dataset.s){h.innerHTML='';h.dataset.s='';$('#sol').textContent='Lihat solusi';banding(false);return}
+  h.dataset.s='1';$('#sol').textContent='Tutup solusi';const t=new Set(cur.tandai),asli=cur.solk.split('\n'),isi=hl(cur.solk,true).split('\n').map((x,i)=>{const n=/^ */.exec(asli[i])[0].length+2;return `<span class="bl${t.has(i)?' baru':''}" style="padding-left:calc(9px + ${n}ch);text-indent:-${n}ch">${x||'<br>'}</span>`}).join('');
+  h.innerHTML=`<p class="small">Salah satu solusi. Jawabanmu boleh berbeda selama semua test lolos. <mark>Baris berwarna</mark> adalah bagian yang ditambah atau diubah dari kode awal.</p><div class="cb solusi" tabindex="0" role="group" aria-label="Kode solusi"><pre><code>${isi}</code></pre></div><div class="acts"><button type="button" class="btn alt" id="pakai">Pakai solusi ini di editor</button></div>`;
+  banding(true);const k=$('#work .kerja');if(getComputedStyle(k).display==='grid')k.scrollIntoView({block:'start',behavior:gerak()?'smooth':'auto'});
+  $('#pakai').onclick=()=>{setCode(cur.solk);DR.put(cur.id,cur.solk)}};
 $('#ulang').onclick=()=>{const s=cur.code;src.focus();src.select();ins(s);setCode(s);DR.put(cur.id,s)};
 $('#samples').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const s=CS.samples[+b.dataset.i].c;ganti(s);paneHTML='';tab=0;show();tutupMenu();toast('Contoh dimuat. Ctrl+Z untuk mengembalikan kode sebelumnya.')}});
 // Ganti seluruh isi editor tanpa memutus riwayat Ctrl+Z
@@ -725,7 +733,7 @@ function openWork(c){$('#pglist').hidden=!!c;$('#work').hidden=!c;cur=c?c.id==='
   $('#work').classList.toggle('soal',!free);$('#samples').innerHTML=free?CS.samples.map((s,j)=>`<button type="button" class="btn alt" data-i="${j}">${esc(s.t)}</button>`).join(''):'';
   ['cek','hint','sol','ulang'].forEach(k=>$('#'+k).hidden=free);modeIde(free);$('#run').classList.toggle('alt',!free);
   const nx=free?CS.cases.find(x=>!val('c:'+x.id))||CS.cases[0]:CS.cases[i+1];$('#nextcase').hidden=!nx;if(nx){$('#nextcase').href='#soal-'+nx.id;$('#nextcase').textContent=free?'Coba soal: '+nx.t:'Soal berikutnya'}
-  hn=0;$('#help').innerHTML='';$('#help').dataset.s='';$('#sol').textContent='Lihat solusi';setCode(DR.val(c.id)??cur.code);$('#run').disabled=$('#cek').disabled=false;
+  hn=0;banding(false);$('#help').innerHTML='';$('#help').dataset.s='';$('#sol').textContent='Lihat solusi';setCode(DR.val(c.id)??cur.code);$('#run').disabled=$('#cek').disabled=false;
   paneHTML='';tab=0;show();if(!last.tables)exec('REPORT zkosong.').then(o=>{if(!last.tables&&o.tables){last=o;if(tab)show()}}).catch(()=>{})}
 
 
