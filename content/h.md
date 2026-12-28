@@ -49,49 +49,49 @@ Menu **System** ada di hampir semua layar.
 
 ## Menu untuk developer
 
-| Menu | T-code | Isi |
+| T-code | Menu | Isi |
 |---|---|---|
-| Object Navigator | `SE80` | Semua objek dalam satu layar |
-| ABAP Dictionary | `SE11` | Tabel, structure, data element, domain |
-| ABAP Editor | `SE38` | Program dan report |
-| Function Builder | `SE37` | Function module dan BAPI |
-| Class Builder | `SE24` | Class dan interface |
-| Data Browser | `SE16N` | Lihat isi tabel |
-| Transport Organizer | `SE10` | Transport request |
-| Message Maintenance | `SE91` | Teks pesan |
-| Maintain Transaction | `SE93` | Buat dan cek T-code |
-| Menu Enhancement | `SE18`, `SE19` | Definisi dan implementasi BAdI |
+| `SE80` | Object Navigator | Semua objek dalam satu layar |
+| `SE11` | ABAP Dictionary | Tabel, structure, data element, domain |
+| `SE38` | ABAP Editor | Program dan report |
+| `SE37` | Function Builder | Function module dan BAPI |
+| `SE24` | Class Builder | Class dan interface |
+| `SE16N` | Data Browser | Lihat isi tabel |
+| `SE10` | Transport Organizer | Transport request |
+| `SE91` | Message Maintenance | Teks pesan |
+| `SE93` | Maintain Transaction | Buat dan cek T-code |
+| `SE18`, `SE19` | BAdI Builder | Definisi dan implementasi BAdI |
 
 Jalur menunya ada di **Tools, ABAP Workbench**.
 
 ## Menu untuk cek masalah
 
-| Kebutuhan | T-code |
+| T-code | Kebutuhan |
 |---|---|
-| Program dump | `ST22` |
-| System log | `SM21` |
-| Background job | `SM37` |
-| Application log | `SLG1` |
-| Lock | `SM12` |
-| Update gagal | `SM13` |
-| Cek otorisasi gagal | `SU53` |
-| Trace SQL | `ST05` |
-| File di server | `AL11` |
-| Koneksi RFC dan HTTP | `SM59` |
-| Monitor IDoc | `WE02`, `BD87` |
-| Spool cetak | `SP01` |
+| `ST22` | Program dump |
+| `SM21` | System log |
+| `SM37` | Background job |
+| `SLG1` | Application log |
+| `SM12` | Lock |
+| `SM13` | Update gagal |
+| `SU53` | Cek otorisasi gagal |
+| `ST05` | Trace SQL |
+| `AL11` | File di server |
+| `SM59` | Koneksi RFC dan HTTP |
+| `WE02`, `BD87` | Monitor IDoc |
+| `SP01` | Spool cetak |
 
 ## Menu Finance yang sering diminta
 
-| Kebutuhan | T-code |
+| T-code | Kebutuhan |
 |---|---|
-| Input jurnal GL | `FB50` |
-| Lihat dokumen | `FB03` |
-| Reversal dokumen | `FB08` |
-| Line item akun GL | `FBL3N` |
-| Master akun GL | `FS00` |
-| Buka tutup periode | `OB52` |
-| Semua konfigurasi | `SPRO` |
+| `FB50` | Input jurnal GL |
+| `FB03` | Lihat dokumen |
+| `FB08` | Reversal dokumen |
+| `FBL3N` | Line item akun GL |
+| `FS00` | Master akun GL |
+| `OB52` | Buka tutup periode |
+| `SPRO` | Semua konfigurasi |
 
 Di S/4HANA sebagian layar ini punya pengganti berupa aplikasi Fiori.
 

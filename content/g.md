@@ -259,14 +259,14 @@ Interface adalah **jalur tukar data otomatis** antara SAP dan sistem lain. Buat 
 
 ## Pilihan teknologi
 
-| Teknologi | Sifat | Cocok untuk | Monitor |
+| Monitor | Teknologi | Sifat | Cocok untuk |
 |---|---|---|---|
-| [File di AL11](#al11) | Async, batch | Volume besar, sistem lama | Log program, `SM37` |
-| [IDoc](#idoc) | Async | Dokumen standar antar SAP atau EDI | `WE02`, `BD87` |
-| [RFC atau BAPI](#http) | Sync (atau tRFC/bgRFC) | Dipanggil lewat JCo | `SM58`, `SBGRFCMON` |
-| ABAP proxy (SOAP) | Sync atau async | Lewat [PI/PO](#pipo3) | `SXMB_MONI` |
-| [OData](#odata) dan REST | Sync | Aplikasi web dan mobile | `/IWFND/ERROR_LOG`, `SICF` |
-| [Event](#event) | Async | Memberi tahu sistem lain bahwa sesuatu terjadi | Monitor event broker |
+| Log program, `SM37` | [File di AL11](#al11) | Async, batch | Volume besar, sistem lama |
+| `WE02`, `BD87` | [IDoc](#idoc) | Async | Dokumen standar antar SAP atau EDI |
+| `SM58`, `SBGRFCMON` | [RFC atau BAPI](#http) | Sync (atau tRFC/bgRFC) | Dipanggil lewat JCo |
+| `SXMB_MONI` | ABAP proxy (SOAP) | Sync atau async | Lewat [PI/PO](#pipo3) |
+| `/IWFND/ERROR_LOG`, `SICF` | [OData](#odata) dan REST | Sync | Aplikasi web dan mobile |
+| Monitor event broker | [Event](#event) | Async | Memberi tahu sistem lain bahwa sesuatu terjadi |
 
 {{D:interface}}
 

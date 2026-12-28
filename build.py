@@ -95,7 +95,7 @@ def chapter(i,c):
     rc=[c for c in CS['cases'] if c['ch']==cid]
     rel='<h2>Soal kode</h2><ul class="cases">'+''.join(f'<li><a href="#soal-{c["id"]}" data-case="{c["id"]}"><span class="tick"></span><span>{html.escape(c["t"])}</span><small>{c["lv"]}</small></a></li>' for c in rc)+'</ul>' if rc else ''
     EXT='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
-    refs='<h2>Bacaan lanjutan</h2><p class="refket">Sumber publik untuk mendalami bab ini. Semua terbuka di tab baru.</p><ul class="refs">'+''.join(f'<li style="--i:{j}"><a href="{html.escape(u)}" target="_blank" rel="noopener"><span class="rt">{html.escape(t)}</span>{EXT}<span class="vh"> (tab baru)</span></a><small>{urlparse(u).netloc.replace("www.","")}</small><p>{html.escape(d)}</p></li>' for j,(t,u,d) in enumerate(REFS[cid]))+'</ul>'
+    refs='<section class="ext"><h2>Bacaan lanjutan</h2><p class="refket">Situs luar, bukan bagian dari materi ini. Semua terbuka di tab baru.</p><ul class="refs">'+''.join(f'<li style="--i:{j}"><a href="{html.escape(u)}" target="_blank" rel="noopener"><span class="rt">{html.escape(t)}</span>{EXT}<span class="vh"> (tab baru)</span></a><small>{urlparse(u).netloc.replace("www.","")}</small><p>{html.escape(d)}</p></li>' for j,(t,u,d) in enumerate(REFS[cid]))+'</ul></section>'
     body=h+'<h2>Latihan</h2>'+NL.join(lat)+rel+'<h2>Kuis</h2>'+NL.join(quiz)+refs
     toc=[];seen=set()
     def hid(m):

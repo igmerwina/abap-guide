@@ -166,15 +166,15 @@ Enqueue `loan_id` → **baca ulang** status dari DB setelah lock didapat → val
 
 ## Jalur interface
 
-| Jalur | Cek |
+| Cek | Jalur |
 |---|---|
-| File | `AL11`, `SM37`, log Z |
-| IDoc | `WE02`, `BD87`, `SM58` |
-| PI/PO | `/pimon`, `SXMB_MONI`, `SMQ1`, `SMQ2` |
-| OData | `/IWFND/ERROR_LOG`, `ST22` |
-| HTTP keluar | `SM59`, `STRUST`, `SMICM` |
-| SOAP web service | `SRT_MONI`, `SOAMANAGER` |
-| bgRFC | `SBGRFCMON` |
+| `AL11`, `SM37`, log Z | File |
+| `WE02`, `BD87`, `SM58` | IDoc |
+| `/pimon`, `SXMB_MONI`, `SMQ1`, `SMQ2` | PI/PO |
+| `/IWFND/ERROR_LOG`, `ST22` | OData |
+| `SM59`, `STRUST`, `SMICM` | HTTP keluar |
+| `SRT_MONI`, `SOAMANAGER` | SOAP web service |
+| `SBGRFCMON` | bgRFC |
 
 ## T-code developer
 
