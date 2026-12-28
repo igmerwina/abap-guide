@@ -90,8 +90,8 @@ def chapter(i,c):
     h=''.join(main).replace('<p>{{SIM_GL}}</p>',SIM_GL).replace('<p>{{SIM_CSV}}</p>',SIM_CSV).replace('<p>{{ER_FLIGHT}}</p>',FLIGHT_ER());h=re.sub(r'<p>\{\{D:(\w+)\}\}</p>',lambda m:D[m[1]],h)
     scr=render(W[cid]);h=h.replace('<h2>',scr+'<h2>',1) if '<h2>' in h else h+scr
     kd={'Konsep':'Konsep','Klasik':'ABAP klasik','Modern':'ABAP modern','Keduanya':'Klasik dan modern'}[kind]
-    prev=f'<a class="btn alt" href="#{chs[i-1][0]}">Bab sebelumnya</a>' if i else ''
-    nxt=f'<a class="btn alt" href="#{chs[i+1][0]}">Bab berikutnya</a>' if i+1<len(chs) else ''
+    prev=f'<a class="btn alt prev" href="#{chs[i-1][0]}">Bab sebelumnya</a>' if i else ''
+    nxt=f'<a class="btn alt nxt" href="#{chs[i+1][0]}">Bab berikutnya</a>' if i+1<len(chs) else ''
     rc=[c for c in CS['cases'] if c['ch']==cid]
     rel='<h2>Soal kode</h2><ul class="cases">'+''.join(f'<li><a href="#soal-{c["id"]}" data-case="{c["id"]}"><span class="tick"></span><span>{html.escape(c["t"])}</span><small>{c["lv"]}</small></a></li>' for c in rc)+'</ul>' if rc else ''
     EXT='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
@@ -122,6 +122,12 @@ MB=str(round((os.path.getsize('public/abap-compiler.js')+os.path.getsize('public
 t=open('template.html').read()
 for k,v in dict(ER_FLIGHT=FLIGHT_ER(),ER_LOAN=LOAN_ER(),FONTS=FONTS,N=str(len(chs)),NC=str(len(CS['cases'])),CASELIST=cl,CASES=json.dumps(CS,ensure_ascii=False).replace('<','\\u003c'),MB=MB,NAV=nav,MODS=ml,BODY=NL.join(chapter(i,c) for i,c in enumerate(chs))).items():t=t.replace('{{'+k+'}}',v)
 json.dump(PAIRS,open('playground/pairs.json','w'))
+def luar(m):
+    a,isi=m[1],m[2]
+    if 'target=' in a or '<svg' in isi:return m[0]
+    cls=' class="luar"' if 'class=' not in a else ''
+    return f'<a{a} target="_blank" rel="noopener"{cls}>{isi}<span class="vh"> (tab baru)</span></a>'
+t=re.sub(r'<a( [^<>]*href="https?://[^"$]*"[^<>]*)>(.*?)</a>',luar,t,flags=re.S)
 import os;os.makedirs('public',exist_ok=True);open('public/index.html','w').write(t)
 ids={c[0] for c in chs}|{'mulai','playground','bebas'}|{'soal-'+c['id'] for c in CS['cases']}|{'isi'}|set(re.findall(r'<h2 id="([^"]+)"',t))
 bad=[x for x in re.findall(r'href="#([^"$]+)"',t.split('<script>{')[0]) if x not in ids]
