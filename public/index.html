@@ -7802,16 +7802,25 @@ let tampil=null;
 const tujuan=()=>{const raw=decodeURIComponent(location.hash.slice(1));let id=raw.split('--')[0];const cs=id==='bebas'?{id:'bebas'}:CS.cases.find(c=>'soal-'+c.id===id),pg=cs||id==='playground';if(pg)id='playground';else if(!ids.includes(id))id='mulai';return{raw,id,cs,pg,kunci:pg?raw:id}};
 // Pindah halaman memakai transisi singkat; pindah bagian di halaman yang sama tidak
 function route(){const k=tujuan().kunci;if(tampil!==null&&tampil!==k&&gerak()){const v=document.startViewTransition(ubah);v.ready.catch(()=>{});v.finished.catch(()=>{})}else ubah()}
+// Soal yang dibuka dari sebuah bab: tombol kembali mengarah ke bab itu, bukan ke daftar soal
+let asal='';try{asal=sessionStorage.getItem('abap-java-asal')||''}catch(e){}
+function asalSoal(id,sebelum){const punya=b=>!!(b&&b!=='playground'&&document.querySelector('#v-'+b+' [data-case="'+id+'"]'));
+  if(sebelum===null){if(!punya(asal))asal=''}else if(punya(sebelum.split('--')[0]))asal=sebelum.split('--')[0];else if(!sebelum.startsWith('soal-'))asal='';
+  try{sessionStorage.setItem('abap-java-asal',asal)}catch(e){}
+  const ke=asal?'#'+asal+'--soal-kode':'#playground',a=$('#work .balik'),b=$('#work .foot a');
+  a.href=b.href=ke;a.lastChild.textContent=asal?'Kembali ke bab '+title(asal):'Soal dan playground';b.textContent=asal?'Kembali ke bab':'Semua soal'}
 function ubah(){
   const{raw,id,cs,pg,kunci}=tujuan(),sec=raw.includes('--')&&document.getElementById(raw);
-  const ganti=tampil!==kunci,awal=tampil===null;tampil=kunci;tutup();document.body.dataset.v=id;
-  if(ganti){$$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);if(pg)openWork(cs);
+  const ganti=tampil!==kunci,awal=tampil===null,sebelum=tampil;tampil=kunci;tutup();document.body.dataset.v=id;
+  if(ganti){$$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);if(pg)openWork(cs);if(cs&&cs.id!=='bebas')asalSoal(cs.id,sebelum);
     $$('nav a').forEach(a=>a.dataset.ch===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     if(pg)$('[data-pg]').setAttribute('aria-current','page');if(id==='mulai')$('[data-home]').setAttribute('aria-current','page')}
   nav(false);
   const h=sec||(pg?cs?$('#wtitle'):$('#pglist h1'):$('#v-'+id+' h1'));
   document.title=(id==='mulai'?'':(pg&&!cs?'Soal dan playground':pg?$('#wtitle').textContent:title(id))+' - ')+'Belajar ABAP dari Java';
-  if(sec)sec.scrollIntoView();else if(ganti)scrollTo(0,0);
+  // Balik dari soal ke bab asal (juga lewat tombol Back browser) langsung ke bagian Soal kode
+  const balikSoal=!sec&&ganti&&!pg&&String(sebelum).startsWith('soal-')&&id===asal&&document.getElementById(id+'--soal-kode');
+  if(sec)sec.scrollIntoView();else if(balikSoal)balikSoal.scrollIntoView();else if(ganti)scrollTo(0,0);
   if(!awal&&(ganti||sec)){h.tabIndex=-1;h.focus({preventScroll:true})}
   if(id!=='mulai'&&!pg){if(val('last')!==id)put('last',id);const a=$('nav a[aria-current]');const m=a.closest('details');if(ganti)$$('nav details').forEach(d=>d.open=d===m);if(ganti&&innerWidth>900&&!kl.contains('kiri-off'))a.scrollIntoView({block:'nearest'})}
   else if(awal){const r=$('nav a[data-ch="'+$('#resume').hash.slice(1)+'"]');if(r)r.closest('details').open=true}
