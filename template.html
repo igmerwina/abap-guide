@@ -294,6 +294,21 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 .dump{background:var(--badbg);border-radius:8px;padding:14px 18px;margin-bottom:14px}.dump p{margin:4px 0}.small{font-size:15.5px;color:var(--mut)}
 @media(min-width:1280px){#work.soal{display:grid;grid-template-columns:330px minmax(0,1fr);column-gap:44px}.soal .tugas{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 110px);overflow-y:auto}.soal h1{font-size:30px}}
 @media(max-width:700px){.ed pre,.ed textarea,.gut{font-size:16px;line-height:24px}}
+/* Editor bebas: mode fokus seperti IDE, tanpa header, daftar bab, dan footer */
+body.bebas{overflow:hidden}body.bebas .top,body.bebas nav,body.bebas footer,body.bebas .baca{display:none!important}body.bebas .view{animation:none!important;transform:none!important}
+body.bebas #work{position:fixed;inset:0;z-index:20;background:var(--bg);display:block}body.bebas #work .tugas,body.bebas #work .foot,body.bebas #help,body.bebas .kerja>.acts{display:none}body.bebas .kerja>.lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.bebas .kerja{display:grid;height:100%;height:100dvh;grid-template-columns:minmax(0,1fr) minmax(0,40%);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"bar bar" "ed tab" "ed out" "st st"}
+#ide{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--side)}#ide .isi{flex:1}.berkas{font:14px var(--mono);color:var(--mut)}
+#ide .keluar,#ide>button,#ide summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--ctl);border-radius:6px;background:var(--bg);color:var(--ink);font:600 15px/1 inherit;text-decoration:none;cursor:pointer;list-style:none}#ide summary::-webkit-details-marker{display:none}#ide summary::after{content:"\25BE";color:var(--mut)}#ide .acts{padding:0}
+.mn{position:relative}.mn>div{position:absolute;right:0;top:calc(100% + 6px);z-index:24;width:min(340px,90vw);max-height:70vh;overflow:auto;padding:10px;background:var(--bg);border:1px solid var(--ctl);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.3)}.mn p{margin:0 0 4px;font-size:14px;color:var(--mut)}.mn a{display:inline-block;padding:10px 0;min-height:44px}
+#m-chips{display:flex;flex-wrap:wrap;gap:6px}#m-chips button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:6px;background:var(--bg);color:var(--ink);font:13.5px var(--mono);cursor:pointer}.mn a{min-width:44px;line-height:24px}
+#m-contoh .acts{display:grid;gap:6px;padding:0}#m-contoh .btn{justify-content:flex-start;text-align:left}
+body.bebas #ed{grid-area:ed;max-height:none;min-height:0;height:100%;border-width:0 1px 0 0;border-radius:0;grid-template-rows:minmax(100%,max-content)}body.bebas .ed:focus-within{outline:2px solid var(--teal);outline-offset:-2px}.ed textarea::placeholder{color:var(--mut)}
+body.bebas .tabs{grid-area:tab;margin:0;padding:0 8px}body.bebas #pane{grid-area:out;overflow:auto;padding:12px 16px;margin:0;min-height:0}
+#status{grid-area:st;display:flex;flex-wrap:wrap;gap:2px 22px;padding:4px 12px;font-size:13.5px;color:var(--mut);background:var(--side);border-top:1px solid var(--line)}
+@media(max-width:900px){body.bebas .kerja{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto minmax(0,42%) auto;grid-template-areas:"bar" "ed" "tab" "out" "st"}body.bebas #ed{border-width:0 0 1px}.berkas,#status span:not(:first-child){display:none}#ide{gap:6px;padding:6px 8px}#ide .keluar span{display:none}#ide .isi{display:none}#ide>button,#ide summary,#ide .keluar{padding:0 10px}#m-run{margin-left:auto}.mn>div{position:fixed;left:8px;right:8px;top:112px;width:auto}}
+#saran{position:fixed;z-index:30;width:min(300px,92vw);max-height:236px;overflow:auto;padding:4px;background:var(--bg);border:1px solid var(--ctl);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.32)}#saran div{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:5px;font:14px var(--mono);cursor:pointer}#saran div small{color:var(--mut);font:12.5px var(--mono)}#saran div[aria-selected=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--teal)}
+#toast{z-index:40}
 </style>
 <article class="view ch pg" id="v-playground" hidden>
 <div id="pglist"><h1>Playground dan soal kasus nyata</h1>
@@ -318,13 +333,16 @@ table{border-collapse:collapse;width:100%;margin:0;font-size:16px;line-height:1.
 <ul class="berkas"><li><code>/interface/in/jurnal.csv</code><span>Jurnal dari sistem lain, termasuk baris yang sengaja rusak</span></li><li><code>/interface/in/mutasi_bank.csv</code><span>Mutasi bank untuk latihan rekonsiliasi</span></li></ul>
 <div class="box"><b>Yang perlu diketahui</b><p>Mesinnya compiler open source (abaplint dan open-abap), bukan sistem SAP asli. Sintaks bahasa, internal table, OOP, ABAP SQL, dan OPEN DATASET didukung. CDS, RAP, AMDP, Dynpro, dan ALV tidak ada.</p><p>BAPI posting hanya tiruan dengan aturan sederhana. Tabel pinjaman (ZLOAN_*) memakai tipe desimal biasa. Tabel flight model (SCARR, SPFLI, SFLIGHT, SBOOK, SCUSTOM) mengikuti SAP: harga IDR dan JPY tersimpan dibagi 100. Semua tabel di sini tanpa kolom client. Kode yang lolos tetap perlu dicek di sistem DEV.</p></div></div>
 <div id="work" hidden><div class="tugas"><a class="balik" href="#playground"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Soal dan playground</a><p class="meta" id="wmeta"></p><h1 id="wtitle"></h1><div id="wstory"></div></div><div class="kerja">
+<div id="ide" hidden><a class="keluar" href="#playground" aria-label="Keluar ke Soal dan playground"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Keluar</span></a><span class="berkas">main.abap</span><span class="isi"></span><details class="mn"><summary>Contoh</summary><div id="m-contoh"></div></details><details class="mn"><summary>Tabel</summary><div id="m-tabel"><p>Tambah SELECT di akhir kode</p><div class="chips" id="m-chips"></div><a href="#playground--data">Lihat relasi tabel</a></div></details><button type="button" id="bersih">Kosongkan</button><button type="button" id="tema2">Tema</button><span id="m-run"></span></div>
 <div class="acts" id="samples"></div>
 <label class="lbl" for="src">Kode ABAP. Tekan Esc lalu Tab untuk keluar dari editor.</label>
-<div class="ed" id="ed"><div class="gut" id="gut" aria-hidden="true"></div><pre aria-hidden="true" id="hl"></pre><textarea id="src"spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+<div class="ed" id="ed"><div class="gut" id="gut" aria-hidden="true"></div><pre aria-hidden="true" id="hl"></pre><textarea id="src" aria-controls="saran"spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
 <div class="acts"><button class="btn" type="button" id="cek">Cek jawaban</button><button class="btn alt" type="button" id="run">Jalankan</button><button class="btn alt" type="button" id="hint">Petunjuk</button><button class="btn alt" type="button" id="sol">Lihat solusi</button><button class="btn alt" type="button" id="ulang">Kode awal</button></div>
 <div id="help"></div>
 <div class="tabs" role="tablist"><button type="button" role="tab" id="t0" aria-selected="true" aria-controls="pane">Hasil</button><button type="button" role="tab" id="t1" aria-selected="false" aria-controls="pane">Tabel</button><button type="button" role="tab" id="t2" aria-selected="false" aria-controls="pane">File AL11</button></div>
 <div class="pane" id="pane" role="tabpanel" aria-live="polite"></div>
+<div id="status" hidden><span id="posisi">Baris 1, kolom 1</span><span>Ctrl+Enter jalankan</span><span>Ctrl+Spasi saran kata</span><span>Draf tersimpan otomatis</span></div>
+<div id="saran" role="listbox" aria-label="Saran kata" hidden></div>
 <div class="foot"><a class="btn alt" href="#playground">Semua soal</a><a class="btn alt" id="nextcase" href="#playground">Soal berikutnya</a></div></div></div>
 </article>
 
@@ -405,6 +423,7 @@ function asalSoal(id,sebelum){const punya=b=>!!(b&&b!=='playground'&&document.qu
   a.href=b.href=ke;a.lastChild.textContent=asal?'Kembali ke bab '+title(asal):'Soal dan playground';b.textContent=asal?'Kembali ke bab':'Semua soal'}
 function ubah(){
   const{raw,id,cs,pg,kunci}=tujuan(),sec=raw.includes('--')&&document.getElementById(raw);
+  document.body.classList.toggle('bebas',!!cs&&cs.id==='bebas');
   const ganti=tampil!==kunci,awal=tampil===null,sebelum=tampil;tampil=kunci;tutup();document.body.dataset.v=id;
   if(ganti){$$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);if(pg)openWork(cs);if(cs&&cs.id!=='bebas')asalSoal(cs.id,sebelum);
     $$('nav a').forEach(a=>a.dataset.ch===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -672,18 +691,69 @@ $('#sol').onclick=()=>{const h=$('#help');if(h.dataset.s){h.innerHTML='';h.datas
   h.dataset.s='1';$('#sol').textContent='Tutup solusi';h.innerHTML=`<p class="small">Salah satu solusi. Jawabanmu boleh berbeda selama semua test lolos.</p><div class="cb"><pre><code>${hl(cur.sol,true)}</code></pre></div><div class="acts"><button type="button" class="btn alt" id="pakai">Pakai solusi ini di editor</button></div>`;
   $('#pakai').onclick=()=>{setCode(cur.sol);DR.put(cur.id,cur.sol)}};
 $('#ulang').onclick=()=>{const s=cur.code;src.focus();src.select();ins(s);setCode(s);DR.put(cur.id,s)};
-$('#samples').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const s=CS.samples[+b.dataset.i].c;setCode(s);DR.put('bebas',s);paneHTML='';tab=0;show()}});
+$('#samples').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const s=CS.samples[+b.dataset.i].c;ganti(s);paneHTML='';tab=0;show();tutupMenu();toast('Contoh dimuat. Ctrl+Z untuk mengembalikan kode sebelumnya.')}});
+// Ganti seluruh isi editor tanpa memutus riwayat Ctrl+Z
+function ganti(s){src.focus();src.select();if(s)ins(s);else if(!document.execCommand('delete'))src.value='';if(src.value!==s)src.value=s;draw();DR.put(cur.id,s);src.setSelectionRange(0,0);$('#ed').scrollTop=0;tutupSaran()}
 const TBL=['scarr','spfli','sflight','sbook','scustom','zloan_hdr','zloan_itm'];
-$('#wstory').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const n=b.dataset.t,v='lt_'+n,s=src.value.trimEnd();
-  setCode((s?s+'\n\n':'')+`SELECT * FROM ${n}\n  INTO TABLE @DATA(${v})\n  UP TO 20 ROWS.\ncl_demo=>tampil( ${v} ).`);DR.put('bebas',src.value);src.focus();src.setSelectionRange(src.value.length,src.value.length);$('#ed').scrollTop=$('#ed').scrollHeight;toast(n.toUpperCase()+' ditambahkan ke akhir kode. Klik Jalankan.')});
-function openWork(c){$('#pglist').hidden=!!c;$('#work').hidden=!c;cur=c?c.id==='bebas'?{id:'bebas',code:CS.samples[0].c,hint:[],rule:[]}:c:null;seq++;if(!c)return;const free=c.id==='bebas',i=CS.cases.indexOf(c);
+$('#m-chips').innerHTML=TBL.map(n=>`<button type="button" data-t="${n}">${n.toUpperCase()}</button>`).join('');
+$('#m-chips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const n=b.dataset.t,v='lt_'+n,s=src.value.trimEnd();
+  setCode((s?s+'\n\n':'')+`SELECT * FROM ${n}\n  INTO TABLE @DATA(${v})\n  UP TO 20 ROWS.\ncl_demo=>tampil( ${v} ).`);DR.put('bebas',src.value);src.focus();src.setSelectionRange(src.value.length,src.value.length);$('#ed').scrollTop=$('#ed').scrollHeight;toast(n.toUpperCase()+' ditambahkan ke akhir kode. Klik Jalankan.');tutupMenu()});
+// Mode fokus: tombol Jalankan dan daftar contoh dipindah ke toolbar IDE, lalu dikembalikan untuk soal
+function modeIde(on){$('#ide').hidden=$('#status').hidden=!on;src.placeholder=on?'Tulis kode ABAP di sini':'';
+  if(on){$('#m-run').append($('#run'));$('#m-contoh').append($('#samples'))}else{$('#cek').after($('#run'));$('#ide').after($('#samples'))}tutupMenu();tutupSaran()}
+const tutupMenu=()=>$$('.mn').forEach(d=>d.open=false);
+function openWork(c){$('#pglist').hidden=!!c;$('#work').hidden=!c;cur=c?c.id==='bebas'?{id:'bebas',code:'',hint:[],rule:[]}:c:null;seq++;if(!c)return;const free=c.id==='bebas',i=CS.cases.indexOf(c);
   $('#wmeta').textContent=free?'Tulis kode apa saja. Draf tersimpan otomatis.':`Soal ${i+1} dari ${CS.cases.length}. ${c.lv}.`;$('#wtitle').textContent=free?'Editor bebas':c.t;
-  $('#wstory').innerHTML=free?'<p>Pilih contoh untuk mulai, atau tulis sendiri. <code>cl_demo=&gt;tampil( data )</code> adalah bantuan khusus playground yang menampilkan data sebagai tabel.</p><p class="small">Klik tabel untuk menambahkan SELECT-nya ke akhir kode:</p><div class="chips">'+TBL.map(n=>`<button type="button" data-t="${n}">${n.toUpperCase()}</button>`).join('')+'</div><p class="small"><a href="#playground--data">Lihat relasi tabelnya</a></p>':c.story+`<p class="small">Teori terkait: <a href="#${c.ch}">${esc(title(c.ch))}</a></p>`;
+  $('#wstory').innerHTML=free?'':c.story+`<p class="small">Teori terkait: <a href="#${c.ch}">${esc(title(c.ch))}</a></p>`;
   $('#work').classList.toggle('soal',!free);$('#samples').innerHTML=free?CS.samples.map((s,j)=>`<button type="button" class="btn alt" data-i="${j}">${esc(s.t)}</button>`).join(''):'';
-  ['cek','hint','sol','ulang'].forEach(k=>$('#'+k).hidden=free);$('#run').classList.toggle('alt',!free);
+  ['cek','hint','sol','ulang'].forEach(k=>$('#'+k).hidden=free);modeIde(free);$('#run').classList.toggle('alt',!free);
   const nx=free?CS.cases.find(x=>!val('c:'+x.id))||CS.cases[0]:CS.cases[i+1];$('#nextcase').hidden=!nx;if(nx){$('#nextcase').href='#soal-'+nx.id;$('#nextcase').textContent=free?'Coba soal: '+nx.t:'Soal berikutnya'}
   hn=0;$('#help').innerHTML='';$('#help').dataset.s='';$('#sol').textContent='Lihat solusi';setCode(DR.val(c.id)??cur.code);$('#run').disabled=$('#cek').disabled=false;
   paneHTML='';tab=0;show();if(!last.tables)exec('REPORT zkosong.').then(o=>{if(!last.tables&&o.tables){last=o;if(tab)show()}}).catch(()=>{})}
+
+
+$('#bersih').onclick=()=>{ganti('');toast('Editor dikosongkan. Ctrl+Z untuk mengembalikan.')};
+$('#tema2').onclick=()=>$('#tema').click();
+document.addEventListener('click',e=>{const d=e.target.closest('.mn');$$('.mn').forEach(x=>{if(x!==d)x.open=false})});
+addEventListener('keydown',e=>{if(e.key==='Escape')tutupMenu()});
+
+// Saran kata untuk editor bebas: potongan blok, kata kunci, tabel, kolom, dan nama di kodemu
+const POLA=[['LOOP AT … ENDLOOP','loop','LOOP AT $0 INTO DATA(ls_row).\n  \nENDLOOP.'],['IF … ENDIF','if','IF $0.\n  \nENDIF.'],['CASE … ENDCASE','case','CASE $0.\n  WHEN \'A\'.\n  WHEN OTHERS.\nENDCASE.'],['DO … ENDDO','do','DO $0 TIMES.\n  \nENDDO.'],['WHILE … ENDWHILE','while','WHILE $0.\n  \nENDWHILE.'],['TRY … CATCH','try','TRY.\n    $0\n  CATCH cx_root INTO DATA(lx).\n    WRITE lx->get_text( ).\nENDTRY.'],['SELECT … INTO TABLE','select','SELECT * FROM $0\n  INTO TABLE @DATA(lt_data).'],['CLASS … ENDCLASS','class','CLASS lcl_app DEFINITION.\n  PUBLIC SECTION.\n    METHODS run.\nENDCLASS.\n\nCLASS lcl_app IMPLEMENTATION.\n  METHOD run.\n    $0\n  ENDMETHOD.\nENDCLASS.'],['METHOD … ENDMETHOD','method','METHOD $0.\n  \nENDMETHOD.'],['out->write( )','out','out->write( $0 ).'],['cl_demo=>tampil( )','cl_demo','cl_demo=>tampil( $0 ).']];
+const KATA='DATA TYPES CONSTANTS TYPE REF TO VALUE WRITE SELECT FROM WHERE INTO TABLE APPEND INSERT UPDATE DELETE MODIFY READ LOOP ENDLOOP IF ELSEIF ELSE ENDIF CASE WHEN ENDCASE DO ENDDO WHILE ENDWHILE TRY CATCH ENDTRY CLASS ENDCLASS DEFINITION IMPLEMENTATION METHOD METHODS ENDMETHOD PUBLIC PRIVATE SECTION INTERFACES IMPORTING EXPORTING CHANGING RETURNING LENGTH DECIMALS STANDARD SORTED HASHED KEY WITH UNIQUE ASSIGNING FIELD-SYMBOL INITIAL LINES COND SWITCH REDUCE FILTER CORRESPONDING CONV OPTIONAL DEFAULT OPEN DATASET TRANSFER CLOSE ORDER GROUP INNER LEFT OUTER JOIN ASCENDING DESCENDING COUNT SUM CONTINUE EXIT RETURN CLEAR SORT COMMIT WORK ROLLBACK CONCATENATE SPLIT CONDENSE REPORT START-OF-SELECTION SY-SUBRC SY-TABIX SY-INDEX SY-DATUM SY-UZEIT SY-UNAME'.split(' ');
+const saran=$('#saran');let usul=[],pilihan=-1,diam=false;
+function tutupSaran(){saran.hidden=true;usul=[];src.removeAttribute('aria-activedescendant')}
+function sarankan(paksa){if(!cur||cur.id!=='bebas'||src.selectionStart!==src.selectionEnd)return tutupSaran();
+  const sebelum=src.value.slice(0,src.selectionStart),baris=sebelum.split('\n').pop(),w=/[A-Za-z_][\w-]*$/.exec(baris)?.[0]||'';
+  // Di dalam komentar atau teks tidak perlu saran
+  if(baris[0]==='*'||baris.includes('"')||(baris.split("'").length%2===0)||(!paksa&&w.length<2))return tutupSaran();
+  const q=w.toLowerCase(),ada=new Set(),hasil=[];const tambah=(label,ket,teks,kunci)=>{if(!(kunci||label).toLowerCase().startsWith(q)||ada.has(label.toLowerCase()))return;ada.add(label.toLowerCase());hasil.push({label,ket,teks:teks||label})};
+  POLA.forEach(p=>tambah(p[0],'blok',p[2],p[1]));
+  KATA.forEach(k=>{if(k.toLowerCase()!==q)tambah(k,'kata kunci')});
+  TBL.forEach(t=>{if(t!==q)tambah(t,'tabel')});
+  Object.values(last.tables||{}).forEach(t=>t.cols.forEach(c=>{const k=c.toLowerCase();if(k!==q)tambah(k,'kolom')}));
+  (src.value.slice(0,src.selectionStart-w.length)+' '+src.value.slice(src.selectionStart)).replace(/^\*.*$|'[^'\n]*'|`[^`\n]*`/gm,' ').match(/\b[a-z]{1,3}_\w+/gi)?.forEach(n=>{if(n.toLowerCase()!==q)tambah(n,'di kodemu')});
+  if(!hasil.length)return tutupSaran();
+  usul=hasil.slice(0,8);usul.awal=w.length;
+  // Kalau yang diketik sudah kata utuh, Enter tetap pindah baris
+  pilihan=KATA.some(k=>k.toLowerCase()===q)?-1:0;
+  saran.innerHTML=usul.map((x,i)=>`<div role="option" id="s${i}" data-i="${i}"><span>${esc(x.label)}</span><small>${x.ket}</small></div>`).join('');saran.hidden=false;tandaiSaran();
+  const r=src.getBoundingClientRect(),g=getComputedStyle(src),c=document.createElement('canvas').getContext('2d');c.font=`${g.fontSize} ${g.fontFamily}`;
+  const lh=parseFloat(g.lineHeight),x=r.left+parseFloat(g.paddingLeft)+c.measureText(baris.slice(0,baris.length-w.length)).width,y=r.top+parseFloat(g.paddingTop)+sebelum.split('\n').length*lh,t=saran.offsetHeight;
+  saran.style.left=Math.max(8,Math.min(x,innerWidth-saran.offsetWidth-8))+'px';saran.style.top=(y+t>innerHeight-8?Math.max(8,y-lh-t):y)+'px'}
+function tandaiSaran(){[...saran.children].forEach((d,i)=>d.setAttribute('aria-selected',i===pilihan));if(pilihan>=0){src.setAttribute('aria-activedescendant','s'+pilihan);saran.children[pilihan].scrollIntoView({block:'nearest'})}else src.removeAttribute('aria-activedescendant')}
+function terima(i){const x=usul[i];if(!x)return;const akhir=src.selectionStart,awal=akhir-usul.awal,indent=/^ */.exec(src.value.slice(0,awal).split('\n').pop())[0];
+  let t=x.teks.replace(/\n/g,'\n'+indent);const k=t.indexOf('$0');t=t.replace('$0','');
+  diam=true;src.focus();src.setSelectionRange(awal,akhir);ins(t);diam=false;if(k>=0)src.setSelectionRange(awal+k,awal+k);draw();DR.put(cur.id,src.value);tutupSaran();letakKursor()}
+src.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();sarankan(true);return}
+  if(saran.hidden)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();pilihan=e.key==='ArrowDown'?(pilihan+1)%usul.length:(pilihan<=0?usul.length:pilihan)-1;tandaiSaran()}
+  else if((e.key==='Tab'&&!e.shiftKey)||(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey&&pilihan>=0)){e.preventDefault();e.stopImmediatePropagation();terima(Math.max(0,pilihan))}
+  else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();tutupSaran()}
+  else if(e.key==='Enter'||e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='Home'||e.key==='End')tutupSaran()},true);
+saran.addEventListener('pointerdown',e=>e.preventDefault());saran.addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(d)terima(+d.dataset.i)});
+function letakKursor(){const b=src.value.slice(0,src.selectionStart).split('\n');$('#posisi').textContent=`Baris ${b.length}, kolom ${b.at(-1).length+1}`}
+src.addEventListener('input',()=>{if(!diam){sarankan(false);letakKursor()}});['click','keyup','focus'].forEach(n=>src.addEventListener(n,letakKursor));
+src.addEventListener('blur',tutupSaran);src.addEventListener('click',tutupSaran);$('#ed').addEventListener('scroll',tutupSaran);addEventListener('resize',tutupSaran);
 
 // Simpan isi simulator saat halaman diperbarui
 const hot=window.claude&&window.claude.hot;
