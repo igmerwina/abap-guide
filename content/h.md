@@ -1,0 +1,210 @@
+@@ gui-menu | Referensi | Menu penting di SAP GUI | 12 | Klasik
+SAP GUI bisa dipakai lewat **menu pohon** (SAP Easy Access) atau lewat **command field** dengan mengetik T-code. Developer biasanya pakai T-code karena lebih cepat. Menu yang tampil bergantung pada versi sistem dan role, jadi kalau jalur di bawah tidak ada di layarmu, pakai T-code-nya.
+
+## Perintah di command field
+
+| Ketik | Hasil |
+|---|---|
+| `/nSE80` | Tutup transaksi sekarang, buka `SE80` |
+| `/oSE80` | Buka `SE80` di jendela (session) baru |
+| `/n` | Kembali ke menu awal |
+| `/o` | Lihat daftar session yang terbuka |
+| `/i` | Tutup session sekarang |
+| `/nex` | Logoff semua tanpa konfirmasi |
+| `/h` | Nyalakan debugger untuk aksi berikutnya |
+
+::warn
+`/n` dan `/nex` tidak bertanya dulu. Data yang belum disimpan hilang.
+::end
+
+## Tombol keyboard
+
+| Tombol | Fungsi |
+|---|---|
+| `Enter` | Konfirmasi isian, belum menyimpan |
+| `Ctrl+S` | Save |
+| `F3` | Back |
+| `Shift+F3` | Exit |
+| `F12` | Cancel |
+| `F8` | Execute |
+| `F1` | Bantuan field |
+| `F4` | Daftar pilihan nilai |
+| `Ctrl+F2` | Cek syntax di editor |
+| `Ctrl+F3` | Aktivasi objek |
+
+Trik paling berguna: taruh kursor di field, tekan `F1`, lalu pilih **Technical Information**. Muncul nama tabel, nama field, dan program di balik layar itu.
+
+## Menu System
+
+Menu **System** ada di hampir semua layar.
+
+| Menu | Gunanya |
+|---|---|
+| System, Status | Lihat T-code, program, dan screen yang sedang dibuka |
+| System, User Profile, Own Data | Atur format tanggal, angka, dan printer default (`SU3`) |
+| System, Services, Jobs | Lihat background job |
+| System, List, Save, Local File | Unduh hasil report ke komputer |
+| System, Utilities, Debug ABAP | Masuk debugger |
+| Extras, Settings (di menu awal) | Tampilkan nama teknis (T-code) di menu pohon |
+
+## Menu untuk developer
+
+| Menu | T-code | Isi |
+|---|---|---|
+| Object Navigator | `SE80` | Semua objek dalam satu layar |
+| ABAP Dictionary | `SE11` | Tabel, structure, data element, domain |
+| ABAP Editor | `SE38` | Program dan report |
+| Function Builder | `SE37` | Function module dan BAPI |
+| Class Builder | `SE24` | Class dan interface |
+| Data Browser | `SE16N` | Lihat isi tabel |
+| Transport Organizer | `SE10` | Transport request |
+| Message Maintenance | `SE91` | Teks pesan |
+| Maintain Transaction | `SE93` | Buat dan cek T-code |
+| Menu Enhancement | `SE18`, `SE19` | Definisi dan implementasi BAdI |
+
+Jalur menunya ada di **Tools, ABAP Workbench**.
+
+## Menu untuk cek masalah
+
+| Kebutuhan | T-code |
+|---|---|
+| Program dump | `ST22` |
+| System log | `SM21` |
+| Background job | `SM37` |
+| Application log | `SLG1` |
+| Lock | `SM12` |
+| Update gagal | `SM13` |
+| Cek otorisasi gagal | `SU53` |
+| Trace SQL | `ST05` |
+| File di server | `AL11` |
+| Koneksi RFC dan HTTP | `SM59` |
+| Monitor IDoc | `WE02`, `BD87` |
+| Spool cetak | `SP01` |
+
+## Menu Finance yang sering diminta
+
+| Kebutuhan | T-code |
+|---|---|
+| Input jurnal GL | `FB50` |
+| Lihat dokumen | `FB03` |
+| Reversal dokumen | `FB08` |
+| Line item akun GL | `FBL3N` |
+| Master akun GL | `FS00` |
+| Buka tutup periode | `OB52` |
+| Semua konfigurasi | `SPRO` |
+
+Di S/4HANA sebagian layar ini punya pengganti berupa aplikasi Fiori.
+
+::lat Kenali layar yang sedang dibuka
+Buka `FB03`, lalu cari tahu nama program dan nama field "Document Number" tanpa bertanya ke siapa pun.
+::jawab
+Program dan T-code: menu **System, Status**. Nama field: taruh kursor di Document Number, tekan `F1`, pilih **Technical Information**.
+::end
+
+::quiz Kamu sedang di `SE38` dan mau membuka `SM37` tanpa menutup editor. Ketik apa?
+- /nSM37
++ /oSM37
+- /iSM37
+> `/o` membuka session baru. `/n` menutup transaksi yang sedang dibuka.
+::end
+
+@@ glosarium | Referensi | Glosarium SAP dan ABAP | 15 | Konsep
+Daftar istilah yang sering muncul di rapat, spesifikasi, dan tiket. Tekan `Ctrl K` untuk mencari.
+
+## Sistem dan landscape
+
+| Istilah | Arti sederhana |
+|---|---|
+| ECC | SAP ERP generasi lama |
+| S/4HANA | SAP ERP generasi sekarang, di atas database HANA |
+| Basis | Tim atau pekerjaan administrasi sistem SAP |
+| Client | Pemisah data dalam satu sistem, kolomnya `MANDT` |
+| Landscape | Rangkaian sistem DEV, QAS, dan PRD |
+| Transport request | Paket perubahan yang dipindahkan antar sistem |
+| Package | Folder pengelompokan objek development |
+| T-code | Kode pendek untuk membuka transaksi |
+| Customizing | Konfigurasi perilaku SAP lewat `SPRO`, tanpa koding |
+| SAP Note | Perbaikan atau petunjuk resmi dari SAP |
+| Clean core | Menambah fitur tanpa mengubah kode standar SAP |
+
+## Data dan bahasa ABAP
+
+| Istilah | Arti sederhana |
+|---|---|
+| DDIC | ABAP Dictionary, tempat definisi tabel dan tipe |
+| Domain | Aturan teknis nilai: tipe, panjang, pilihan |
+| Data element | Tipe field beserta labelnya |
+| Structure | Kumpulan field, mirip DTO |
+| Internal table | Tabel di memori, mirip `List` atau `Map` |
+| Work area | Satu baris data yang sedang diolah |
+| Field symbol | Penunjuk ke data yang sudah ada |
+| `sy-subrc` | Kode hasil perintah terakhir, 0 artinya berhasil |
+| CDS view | Definisi view dengan annotation |
+| AMDP | Method ABAP berisi SQLScript yang jalan di HANA |
+| Dynpro | Teknologi layar klasik SAP GUI |
+| ALV | Tampilan tabel standar dengan sort dan filter |
+| Dump | Program berhenti karena error, dilihat di `ST22` |
+
+## Proses dan runtime
+
+| Istilah | Arti sederhana |
+|---|---|
+| Work process | Pekerja di application server yang menjalankan request |
+| Dialog | Proses yang melayani user secara langsung |
+| Background job | Proses terjadwal tanpa layar |
+| Variant | Isian selection screen yang disimpan |
+| LUW | Satu unit transaksi: semua berhasil atau semua batal |
+| Enqueue | Lock logis milik SAP |
+| Number range | Penghasil nomor urut dokumen |
+| Spool | Antrean output cetak |
+| Application log | Log buatan aplikasi, dilihat di `SLG1` |
+
+## Extension dan integrasi
+
+| Istilah | Arti sederhana |
+|---|---|
+| RICEFW | Report, Interface, Conversion, Enhancement, Form, Workflow |
+| BAPI | Function module resmi untuk mengakses objek bisnis |
+| BAdI | Titik sisip resmi untuk menambah logika |
+| User exit | Cara enhancement lama |
+| RFC | Memanggil function di sistem lain |
+| IDoc | Dokumen pesan terstruktur untuk integrasi |
+| ALE | Mekanisme distribusi data antar sistem lewat IDoc |
+| OData | REST API dengan aturan baku |
+| RAP | Framework membuat business object dan service modern |
+| EML | Perintah ABAP untuk memakai business object RAP |
+| Fiori | Tampilan web SAP |
+| PI/PO | Middleware integrasi SAP generasi lama |
+| Integration Suite | Middleware integrasi di cloud |
+| BDC | Mengisi layar transaksi secara otomatis |
+| ATC | Pemeriksa kualitas kode |
+
+## Finance
+
+| Istilah | Arti sederhana |
+|---|---|
+| Company code | Satu entitas hukum yang punya pembukuan |
+| Chart of accounts | Daftar akun yang dipakai |
+| GL account | Akun buku besar |
+| Cost center | Tempat biaya dibebankan |
+| Profit center | Unit yang diukur laba ruginya |
+| Posting period | Periode akuntansi yang boleh diisi |
+| Document type | Jenis jurnal |
+| Posting key | Kode yang menentukan debit atau kredit |
+| Open item | Item yang belum dilunasi atau dipasangkan |
+| Reversal | Jurnal pembalik untuk membatalkan |
+| `ACDOCA` | Universal Journal, tabel jurnal utama S/4HANA |
+| `BKPF`, `BSEG` | Header dan item dokumen akuntansi |
+
+::lat Terjemahkan tiket
+"Jurnal gagal di QAS, posting period belum dibuka untuk company code 1000." Tulis ulang dengan bahasamu sendiri.
+::jawab
+Di sistem test, periode akuntansi untuk entitas hukum 1000 belum boleh diisi. Tim FI perlu membuka periodenya, biasanya lewat `OB52`. Ini bukan bug di kode.
+::end
+
+::quiz Apa beda domain dan data element?
+- Tidak ada bedanya
++ Domain mengatur tipe dan nilai, data element memberi makna dan label
+- Data element hanya untuk tabel standar
+> Beberapa data element bisa memakai domain yang sama.
+::end

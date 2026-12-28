@@ -171,3 +171,12 @@ REFS.update({
   ('SAP Learning: Explaining Flexible Workflow', 'https://learning.sap.com/courses/sap-workflow-overview-basics-strategy-and-extensibility/explaining-flexible-workflow', 'Cara kerja flexible workflow dan Manage Workflows.'),
   ('SAP Community: Flexible Workflow vs SAP Business Workflow', _SC + 'technology-blog-posts-by-sap/sap-s-4hana-flexible-workflow-overview-and-comparison-with-sap-business/ba-p/13390529', 'Perbandingan klasik dan flexible.')],
 })
+REFS.update({
+ 'gui-menu': [
+  ('SAP Learning: Describing SAP GUI Functions, Help, and Personalization', 'https://learning.sap.com/courses/technical-implementation-and-operation-i-of-sap-s-4hana-and-sap-business-suite/describing-sap-gui-functions-help-and-personalization', 'Command field, menu, bantuan, dan personalisasi.'),
+  ('SAP Help: Entering a Transaction Code', _HELP + 'saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm', 'Cara memakai command field.'),
+  ('SAP Help: System Function Bar', _HELP + 'saphelp_me60/helpdata/en/4d/692708a5bd1745e10000000a42189b/content.htm', 'Arti ikon dan tombol keyboardnya.')],
+ 'glosarium': [
+  ('SAP Corporate Glossary', 'https://www.sap.com/documents/2024/02/a889f80c-ae7e-0010-bca6-c68f7e60039b.html', 'Glosarium resmi SAP untuk istilah produk dan bisnis.'),
+  kd('abap-glossary', 'ABAP Glossary', 'Definisi resmi istilah ABAP.')],
+})

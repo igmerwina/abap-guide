@@ -6,7 +6,8 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 
 ## Isi
 
-- **58 bab dalam 9 modul**, urut dari prioritas: Fondasi, HANA dan data, ABAP modern, Finance dan GL, Integrasi, RICEFW, Clean code, Operasional, Penutup.
+- **60 bab dalam 10 modul**, urut dari prioritas: Fondasi, HANA dan data, ABAP modern, Finance dan GL, Integrasi, RICEFW, Clean code, Operasional, Penutup, Referensi.
+- **Referensi cepat**: menu penting SAP GUI (command field, tombol, T-code) dan glosarium SAP/ABAP.
 - **Modul RICEFW**: pengantar lalu satu bab rinci untuk Report, Interface, Conversion, Enhancement, Form, dan Workflow.
 - **Progres otomatis**: bab dicentang sendiri setelah dibuka minimal 15 detik dan dibaca sampai akhir. Tersimpan di localStorage.
 - **Lihat di layar**: tiap bab punya ilustrasi layar (SAP GUI, ADT, Fiori, atau alat lain) dengan nomor penanda yang menghubungkan syntax ke bagian layarnya. Didefinisikan di `screens.py`.

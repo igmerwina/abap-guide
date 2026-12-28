@@ -314,3 +314,10 @@ W['capstone'] = L(F(('Filter status', 'Gagal §1')), T(['External ID', 'Cabang',
 W['kamus'] = L(T(['Di IntelliJ', 'Di ADT', 'Di SAP GUI'], ['Ctrl+N cari class', 'Ctrl+Shift+A §1', 'SE24'], ['Run', 'F9 §2', 'F8'], ['Debug', 'Breakpoint §3', '/h'], ['Log', 'Console', 'SLG1 §4']),
     jenis='eks', judul='Padanan cepat', buka='simpan sebagai contekan', peta=[
     ('Open Development Object', 'Cari objek apa pun.'), ('if_oo_adt_classrun', 'Menjalankan class.'), ('BREAK-POINT', 'Berhenti di debugger.'), ('logger', 'Log aplikasi untuk support.')])
+
+W['gui-menu'] = L(F(('Command field', '/nSE80 §1')), P(R('SAP menu §2', '  Office', '  Accounting', '  Tools', '    ABAP Workbench §3'), B('Save', 'Back §4', 'Exit', 'Cancel'), H('System, Status, Utilities, Help')),
+    judul='SAP Easy Access', buka='layar pertama setelah login', peta=[
+    ('/n, /o', 'Ketik T-code di sini.'), ('SAP menu', 'Menu pohon sesuai modul.'), ('SE80, SE11, SE38', 'Menu developer ada di bawah Tools.'), ('F3', 'Kembali satu layar.')])
+W['glosarium'] = L(F(('Field', 'Company Code §1'), ('Technical name', 'BUKRS §2'), ('Data element', 'BUKRS §3'), ('Table', 'BKPF §4')),
+    judul='Technical Information', buka='F1 pada field, lalu Technical Information', peta=[
+    ('istilah bisnis', 'Label yang dibaca user.'), ('nama field', 'Nama yang dipakai di kode.'), ('data element', 'Tipe dan label dari DDIC.'), ('SELECT FROM', 'Tabel tempat datanya.')])
