@@ -38,6 +38,13 @@ a.luar::after{--ik:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.o
 #cek[hidden],#hint[hidden],#sol[hidden],#ulang[hidden]{display:none}
 /* Bacaan lanjutan: blok terpisah supaya jelas ini sumber luar */
 .ext{margin:48px 0 8px;padding:4px 18px 18px;border:2px dashed var(--ctl);border-radius:12px;background:var(--side)}.ext>h2{margin-top:18px!important}.ext>h2::before{content:"\1F4DA";margin-right:10px}.ext .refs li{background:var(--bg);border-left-width:1px;border-radius:8px}
+/* Layar mockup selalu terang, meniru warna SAP GUI, juga saat tema gelap */
+.ly .lyw{color-scheme:light;--bg:#fff;--side:#f2f2f2;--ink:#32363a;--mut:#515559;--line:#d9d9d9;--ctl:#89919a;--teal:#0854a0;--fill:#0854a0;--soft:#f3f7fb;--code:#fafafa;--field:#fff;--mark:#fff0a8;--markink:#4a3600;--bad:#b00;--badbg:#fff0f0;color:var(--ink);background:#fff;border:1px solid #89919a;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.14);font-family:Arial,Helvetica,sans-serif}
+.ly .lyh{background:#eff4f9;color:#1d2d3e;border-bottom:1px solid var(--line);justify-content:space-between;font-size:16px}.ly .lyj{border-color:#89919a;color:#515559;font:12px Arial,Helvetica,sans-serif}
+.ly .lyb{background:#fff}.ly .sf dd,.ly .st,.ly .sr{font-family:Arial,Helvetica,sans-serif}.ly .sf dd{border-radius:2px;padding:4px 8px}.ly .st th{color:#32363a}.ly .sb>span{background:#fff;color:#0854a0;border-radius:4px;font-weight:400}.ly .sr li::before{background:#f0c14b;border-color:#a87b00}
+.gm{display:flex;flex-wrap:wrap;gap:2px 16px;padding:4px 12px;font-size:13.5px;border-bottom:1px solid var(--line)}.gt{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:5px 12px;background:#f2f2f2;border-bottom:1px solid var(--line)}.gt svg{flex:none}.gt i{width:1px;height:18px;background:#bfbfbf}.gc{flex:0 1 190px;min-width:90px;height:24px;padding:1px 8px;background:#fff;border:1px solid #89919a;border-radius:2px;font:13.5px/20px Arial,Helvetica,sans-serif}
+.gs{display:flex;justify-content:flex-end;gap:0;padding:0 6px;background:#f2f2f2;border-top:1px solid var(--line);font-size:12.5px;color:#515559}.gs span{padding:3px 10px;border-left:1px solid #d9d9d9}
+.lyp button,.ly .pt{scroll-margin:90px 0}.ly .pt{cursor:pointer}
 </style>
 <style>
 /* Kuning --mark dan --field meniru field aktif SAP GUI: dipakai hanya untuk posisi sekarang, fokus, dan hasil cari */
@@ -681,7 +688,9 @@ drawGL();resCSV();addEventListener('hashchange',route);paint();route();
   const id=await user.id();if(!id)return;P0.attach(db.doc('data/users/'+id+'/progress'));DR.attach(db.doc('data/users/'+id+'/drafts'));
 }catch(e){}})();
 }// Mockup layar: menyorot bagian layar sesuai nomor yang dipilih
-document.addEventListener('click',e=>{const t=e.target.closest('.lyp button,.ly .pt');if(!t)return;const f=t.closest('.ly'),n=t.dataset.n,on=!f.querySelector(`.lyp button[data-n="${n}"][aria-pressed=true]`);
-  f.querySelectorAll('.lyp button').forEach(b=>b.setAttribute('aria-pressed',on&&b.dataset.n===n));f.querySelectorAll('.pt').forEach(p=>p.classList.toggle('on',on&&p.dataset.n===n));
-  if(on&&t.tagName==='BUTTON')f.querySelector('.pt.on').scrollIntoView({block:'nearest',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+document.addEventListener('click',e=>{const t=e.target.closest('.lyp button,.ly .pt');if(!t)return;const f=t.closest('.ly'),n=t.dataset.n;
+  f.querySelectorAll('.lyp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));f.querySelectorAll('.pt').forEach(p=>p.classList.toggle('on',p.dataset.n===n));
+  // Lompat ke pasangannya: dari layar ke penjelasan, atau sebaliknya
+  const tuju=f.querySelector(t.matches('button')?`.pt[data-n="${n}"]`:`.lyp button[data-n="${n}"]`);
+  tuju.scrollIntoView({block:'center',inline:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 </script></body></html>

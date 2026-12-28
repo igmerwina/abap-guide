@@ -59,15 +59,31 @@ def L(*layar, peta, jenis='gui', judul='', buka=''):
     return dict(jenis=jenis, judul=judul, buka=buka, isi=''.join(layar), peta=peta)
 
 
+def ik(d, warna):  # ikon toolbar, hiasan saja
+    return f'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="{warna}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg>'
+
+
+def gui_atas(buka):  # baris menu dan toolbar sistem seperti SAP GUI
+    cmd = buka if buka.startswith('/n') else ''
+    menu = ''.join(f'<span>{t}</span>' for t in ('Menu', 'Edit', 'Goto', 'Utilities', 'System', 'Help'))
+    simpan = ik('M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6', '#0854a0')
+    return (f'<div class="gm" aria-hidden="true">{menu}</div><div class="gt" aria-hidden="true">{ik("M5 13l4 4L19 7", "#188918")}'
+            f'<span class="gc">{E(cmd)}</span>{simpan}<i></i>{ik("M11 6l-6 6 6 6M5 12h14", "#188918")}{ik("M6 11l6-6 6 6M12 5v14", "#b07800")}{ik("M6 6l12 12M18 6L6 18", "#bb0000")}'
+            f'<i></i>{ik("M7 8V4h10v4M7 17H4v-7h16v7h-3M8 14h8v6H8z", "#515559")}{ik("M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l5 5", "#515559")}{ik("M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h.01", "#0854a0")}</div>')
+
+
 def render(s):
     nomor = set(re.findall(r'data-n="(\d)"', s['isi']))
     assert nomor == {str(i + 1) for i in range(len(s['peta']))}, (s['judul'], nomor, len(s['peta']))
     peta = ''.join(f'<li><button type="button" data-n="{i}" aria-pressed="false"><b>{i}</b><code>{E(a)}</code><span>{E(b)}</span></button></li>'
                    for i, (a, b) in enumerate(s['peta'], 1))
-    return (f'<h2>Lihat di layar</h2><figure class="ly {s["jenis"]}"><div class="lyw">'
-            f'<div class="lyh"><span class="lyj">{JENIS[s["jenis"]]}</span><span class="lyt">{E(s["judul"])}</span></div>'
-            f'<p class="lyb">Cara membuka: <code>{E(s["buka"])}</code></p><div class="lyi">{s["isi"]}</div></div>'
-            f'<figcaption>Ilustrasi sederhana, bukan tangkapan layar. Tata letak di sistemmu bisa berbeda. Pilih nomor di bawah untuk menyorot bagiannya.</figcaption>'
+    gui = s['jenis'] == 'gui'
+    atas = gui_atas(s['buka']) if gui else ''
+    bawah = '<div class="gs" aria-hidden="true"><span>SAP</span><span>DEV (1) 100</span><span>INS</span></div>' if gui else ''
+    return (f'<h2>Lihat di layar</h2><figure class="ly {s["jenis"]}"><div class="lyw">{atas}'
+            f'<div class="lyh"><span class="lyt">{E(s["judul"])}</span><span class="lyj">{JENIS[s["jenis"]]}</span></div>'
+            f'<p class="lyb">Cara membuka: <code>{E(s["buka"])}</code></p><div class="lyi">{s["isi"]}</div>{bawah}</div>'
+            f'<figcaption>Ilustrasi sederhana, bukan tangkapan layar. Tata letak di sistemmu bisa berbeda. Klik nomor di layar atau di daftar untuk lompat ke pasangannya.</figcaption>'
             f'<ul class="lyp">{peta}</ul></figure>')
 
 
