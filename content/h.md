@@ -208,3 +208,157 @@ Di sistem test, periode akuntansi untuk entitas hukum 1000 belum boleh diisi. Ti
 - Data element hanya untuk tabel standar
 > Beberapa data element bisa memakai domain yang sama.
 ::end
+
+@@ tabel | Referensi | Tabel penting di SAP | 20 | Keduanya
+Data SAP tersimpan di ribuan tabel. Di bawah ini tabel yang paling sering muncul saat membaca report, debugging, atau membuat interface. Tidak perlu dihafal. Pakai sebagai peta.
+
+## Cara membaca tabel
+
+| Yang mau dilihat | Buka | Catatan |
+|---|---|---|
+| Isi data | `SE16N` | Hanya lihat. Butuh otorisasi |
+| Struktur, key, dan relasi | `SE11` | Kolom Key menandai primary key |
+| Tabel di balik sebuah field | `F1` lalu Technical Information | Cara tercepat dari layar ke tabel |
+| Tabel yang dibaca program | `ST05` | Trace SQL |
+
+Tiga hal yang selalu berlaku:
+
+1. Hampir semua tabel bisnis punya `MANDT` (client). ABAP SQL menyaringnya otomatis, jadi jangan ditulis di `WHERE`.
+2. Dokumen biasanya dipecah dua: **header** (satu baris per dokumen) dan **item** (banyak baris). Ini mirip `@OneToMany` di JPA.
+3. Banyak field kode punya tabel teks terpisah, dipilih lewat kolom bahasa `SPRAS`.
+
+## Dictionary dan objek development
+
+| Tabel | Isinya | Key utama | Dipakai untuk |
+|---|---|---|---|
+| `T000` | Daftar client | `MANDT` | Cek client dan pengaturannya |
+| `TADIR` | Katalog semua objek development | `PGMID`, `OBJECT`, `OBJ_NAME` | Cari objek ada di package mana (`DEVCLASS`) |
+| `TRDIR` | Daftar program | `NAME` | Cari program `Z*`, pembuat, tanggal ubah |
+| `TSTC` | Daftar T-code | `TCODE` | Cari program di balik T-code (`PGMNA`) |
+| `DD02L` | Daftar tabel dan structure | `TABNAME` | Cek jenis tabel |
+| `DD03L` | Daftar field per tabel | `TABNAME`, `FIELDNAME` | Cari tabel yang punya field tertentu |
+| `E070` | Header transport request | `TRKORR` | Status dan pemilik transport |
+| `E071` | Objek di dalam transport | `TRKORR`, `AS4POS` | Cek objek apa saja yang ikut pindah |
+
+## Organisasi dan master Finance
+
+| Tabel | Isinya | Key utama | Field yang sering dipakai |
+|---|---|---|---|
+| `T001` | Company code | `BUKRS` | `BUTXT` nama, `WAERS` mata uang, `KTOPL` chart of accounts |
+| `SKA1` | Akun GL di level chart of accounts | `KTOPL`, `SAKNR` | Jenis akun |
+| `SKB1` | Akun GL di level company code | `BUKRS`, `SAKNR` | Pengaturan per perusahaan |
+| `SKAT` | Nama akun GL | `SPRAS`, `KTOPL`, `SAKNR` | `TXT20`, `TXT50` |
+| `T003` | Jenis dokumen | `BLART` | Aturan per document type |
+| `CSKS` | Cost center | `KOKRS`, `KOSTL`, `DATBI` | Berlaku sampai `DATBI` |
+| `CEPC` | Profit center | `PRCTR`, `DATBI`, `KOKRS` | Berlaku sampai `DATBI` |
+
+## Dokumen akuntansi
+
+| Tabel | Isinya | Key utama | Field yang sering dipakai |
+|---|---|---|---|
+| `BKPF` | Header jurnal | `BUKRS`, `BELNR`, `GJAHR` | `BLART`, `BUDAT`, `BLDAT`, `XBLNR` referensi, `USNAM`, `STBLG` nomor reversal, `AWKEY` kunci dokumen asal |
+| `BSEG` | Item jurnal | key `BKPF` + `BUZEI` | `HKONT` akun, `SHKZG` debit `S` atau kredit `H`, `DMBTR` nilai lokal, `WRBTR` nilai dokumen, `KOSTL`, `AUGBL` clearing |
+| `ACDOCA` | Universal Journal (S/4HANA) | `RLDNR`, `RBUKRS`, `GJAHR`, `BELNR`, `DOCLN` | `RACCT` akun, `HSL` nilai lokal, `WSL` nilai transaksi, `DRCRK`, `RCNTR`, `PRCTR`, `BUDAT` |
+
+::warn
+Di `BKPF` dan `BSEG`, nilai selalu positif dan sisi debit atau kredit ada di `SHKZG`. Di `ACDOCA`, nilai kredit tersimpan negatif. Salah baca tanda adalah sumber selisih rekonsiliasi yang umum.
+::end
+
+Di S/4HANA, report baru sebaiknya membaca `ACDOCA` atau CDS view resmi di atasnya, misalnya `I_JournalEntry` dan `I_JournalEntryItem`.
+
+Tabel indeks lama untuk item terbuka dan item lunas masih sering muncul di kode:
+
+| Tabel | Isinya |
+|---|---|
+| `BSIS`, `BSAS` | Item akun GL: terbuka, sudah clearing |
+| `BSID`, `BSAD` | Item customer: terbuka, sudah clearing |
+| `BSIK`, `BSAK` | Item vendor: terbuka, sudah clearing |
+
+## Customer, vendor, dan material
+
+| Tabel | Isinya | Key utama |
+|---|---|---|
+| `BUT000` | Business Partner (S/4HANA) | `PARTNER` |
+| `KNA1` | Customer, data umum | `KUNNR` |
+| `KNB1` | Customer per company code | `KUNNR`, `BUKRS` |
+| `LFA1` | Vendor, data umum | `LIFNR` |
+| `LFB1` | Vendor per company code | `LIFNR`, `BUKRS` |
+| `MARA` | Material, data umum | `MATNR` |
+| `MAKT` | Nama material | `MATNR`, `SPRAS` |
+| `MARC` | Material per plant | `MATNR`, `WERKS` |
+| `MARD` | Stok per lokasi gudang | `MATNR`, `WERKS`, `LGORT` |
+
+Di S/4HANA, customer dan vendor dibuat lewat transaksi `BP`. `KNA1` dan `LFA1` tetap terisi dan masih bisa dibaca.
+
+## Pembelian, penjualan, dan gudang
+
+| Tabel | Isinya | Key utama |
+|---|---|---|
+| `EKKO` | Header purchase order | `EBELN` |
+| `EKPO` | Item purchase order | `EBELN`, `EBELP` |
+| `MKPF` | Header dokumen material (ECC) | `MBLNR`, `MJAHR` |
+| `MSEG` | Item dokumen material (ECC) | `MBLNR`, `MJAHR`, `ZEILE` |
+| `MATDOC` | Dokumen material, header dan item (S/4HANA) | `KEY1` sampai `KEY6`, dicari lewat `MBLNR` |
+| `VBAK` | Header sales order | `VBELN` |
+| `VBAP` | Item sales order | `VBELN`, `POSNR` |
+| `LIKP`, `LIPS` | Header dan item delivery | `VBELN`, `POSNR` |
+| `VBRK`, `VBRP` | Header dan item billing | `VBELN`, `POSNR` |
+| `PRCD_ELEMENTS` | Harga dan kondisi (pengganti `KONV`) | `KNUMV`, `KPOSN` |
+
+## Integrasi, job, user, dan log
+
+| Tabel | Isinya | Key utama | Dipakai untuk |
+|---|---|---|---|
+| `EDIDC` | Header IDoc | `DOCNUM` | `STATUS`, `MESTYP`, arah `DIRECT` |
+| `EDID4` | Isi segment IDoc | `DOCNUM`, `SEGNUM` | Data yang dikirim |
+| `EDIDS` | Riwayat status IDoc | `DOCNUM`, `LOGDAT`, `LOGTIM`, `COUNTR` | Alasan gagal |
+| `TBTCO` | Status background job | `JOBNAME`, `JOBCOUNT` | `F` selesai, `A` batal, `R` jalan |
+| `TBTCP` | Step di dalam job | `JOBNAME`, `JOBCOUNT`, `STEPCOUNT` | Program dan variant |
+| `USR02` | Data logon user | `BNAME` | Status lock dan masa berlaku |
+| `AGR_USERS` | Role per user | `AGR_NAME`, `UNAME` | Siapa punya role apa |
+| `BALHDR` | Header application log | `LOGNUMBER` | `OBJECT`, `SUBOBJECT`. Baca lewat `SLG1` |
+
+::warn
+`USR02` berisi data sensitif. Akses dibatasi, jangan diekspor atau ditampilkan di report buatan sendiri.
+::end
+
+## Contoh join header dan item
+
+Cari item jurnal satu company code di bulan berjalan:
+
+```abap
+DATA(awal_bulan) = CONV d( |{ sy-datum(6) }01| ).
+
+SELECT h~belnr, h~budat, h~blart,
+       i~buzei, i~hkont, i~shkzg, i~dmbtr
+  FROM bkpf AS h
+  INNER JOIN bseg AS i
+    ON  i~bukrs = h~bukrs
+    AND i~belnr = h~belnr
+    AND i~gjahr = h~gjahr
+  WHERE h~bukrs = '1000'
+    AND h~budat BETWEEN @awal_bulan AND @sy-datum
+  INTO TABLE @DATA(items)
+  UP TO 100 ROWS.
+```
+
+::java
+Ini sama dengan `JOIN FETCH` antara entity header dan item. Bedanya, key-nya gabungan tiga kolom, bukan satu `id`.
+::end
+
+::warn
+Jangan `INSERT`, `UPDATE`, atau `DELETE` tabel standar SAP. Ubah data lewat BAPI, API resmi, atau transaksi, supaya validasi dan jejak perubahan tetap jalan. Di ABAP Cloud, tabel standar dibaca lewat CDS view yang sudah dirilis, bukan langsung.
+::end
+
+::lat Telusuri dari layar ke tabel
+Buka satu jurnal di `FB03`. Temukan nama tabel dan field untuk nomor akun, lalu lihat baris yang sama di `SE16N`.
+::jawab
+Taruh kursor di akun, tekan `F1`, buka Technical Information. Di `SE16N` isi `BUKRS`, `BELNR`, dan `GJAHR`. Isi ketiganya, karena nomor dokumen saja bisa berulang antar tahun dan company code.
+::end
+
+::quiz Kenapa `SELECT` ke `BKPF` sebaiknya menyertakan `BUKRS`, `BELNR`, dan `GJAHR`?
+- Supaya `MANDT` tersaring
++ Karena ketiganya membentuk identitas satu dokumen
+- Karena `BELNR` bukan field di `BKPF`
+> Nomor dokumen yang sama bisa dipakai lagi di tahun atau company code lain.
+::end

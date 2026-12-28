@@ -180,3 +180,8 @@ REFS.update({
   ('SAP Corporate Glossary', 'https://www.sap.com/documents/2024/02/a889f80c-ae7e-0010-bca6-c68f7e60039b.html', 'Glosarium resmi SAP untuk istilah produk dan bisnis.'),
   kd('abap-glossary', 'ABAP Glossary', 'Definisi resmi istilah ABAP.')],
 })
+REFS.update({'tabel': [
+  ('SAP Learning: Data Model Simplifications di S/4HANA Sales', 'https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/identifying-data-model-simplifications-in-sap-s-4hana_fd1c3867-7016-40f1-9e98-3d44a5e81f25', 'Tabel status yang dihapus dan PRCD_ELEMENTS.'),
+  ('SAP Community: Inventory Management Tables, New Simplified Data Model', 'https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-s-4hana-inventory-management-tables-new-simplified-data-model-nsdm/ba-p/13497469', 'Hubungan MATDOC dengan MKPF dan MSEG.'),
+  cs('26_ABAP_Dictionary.md', 'ABAP Dictionary', 'Tabel, key, dan tipe di DDIC.'),
+  cs('03_ABAP_SQL.md', 'ABAP SQL', 'SELECT dan JOIN dengan contoh.')]})

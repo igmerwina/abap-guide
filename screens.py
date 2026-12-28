@@ -321,3 +321,7 @@ W['gui-menu'] = L(F(('Command field', '/nSE80 §1')), P(R('SAP menu §2', '  Off
 W['glosarium'] = L(F(('Field', 'Company Code §1'), ('Technical name', 'BUKRS §2'), ('Data element', 'BUKRS §3'), ('Table', 'BKPF §4')),
     judul='Technical Information', buka='F1 pada field, lalu Technical Information', peta=[
     ('istilah bisnis', 'Label yang dibaca user.'), ('nama field', 'Nama yang dipakai di kode.'), ('data element', 'Tipe dan label dari DDIC.'), ('SELECT FROM', 'Tabel tempat datanya.')])
+
+W['tabel'] = L(F(('Table', 'BKPF §1'), ('BUKRS', '1000 §2'), ('GJAHR', '2026')), T(['BUKRS', 'BELNR §3', 'GJAHR', 'BUDAT §4'], ['1000', '100000045', '2026', '22.12.2026']),
+    judul='General Table Display', buka='/nSE16N', peta=[
+    ('FROM bkpf', 'Nama tabel yang dibaca.'), ('WHERE', 'Isian di atas menjadi kondisi.'), ('key', 'Kolom kunci dokumen.'), ('SELECT field', 'Kolom hasil.')])
