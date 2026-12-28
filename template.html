@@ -303,7 +303,7 @@ body.bebas .kerja[data-letak=kiri]{grid-template-columns:var(--p,40%) 7px minmax
 body.bebas .kerja[data-letak=bawah]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,var(--q,60fr)) 7px auto minmax(0,var(--p,40fr)) auto;grid-template-areas:"bar" "ed" "sp" "tab" "out" "st"}
 #batas{grid-area:sp;position:relative;z-index:2;background:var(--line);cursor:col-resize;touch-action:none}#batas::after{content:"";position:absolute;inset:0 -6px}[data-letak=bawah]>#batas{cursor:row-resize}[data-letak=bawah]>#batas::after{inset:-9px 0}#batas:hover,#batas.tarik,#batas:focus-visible{background:var(--teal)}#batas[hidden]{display:none}
 #tabbar{display:contents}body.bebas #tabbar{grid-area:tab;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:4px;border-bottom:1px solid var(--line);min-width:0}#letak{display:flex;gap:2px;padding-right:8px}#letak[hidden]{display:none}#letak button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;height:44px;padding:0 8px;font:600 13.5px var(--sans);border:0;border-radius:6px;background:none;color:var(--mut);cursor:pointer}#letak button[aria-pressed=true]{color:var(--ink);background:var(--soft)}
-#m-alat{display:contents}body.bebas .bp{z-index:25;top:64px;right:8px}body:not(.bebas) #bp-kode{display:none}body.bebas .bp .bpr:has([data-hf]),body.bebas .bp .bpr:has([data-lb]){display:none}
+#m-alat{display:contents}#ide button:disabled{opacity:.55}body.bebas .bp{z-index:25;top:64px;right:8px}body:not(.bebas) #bp-kode{display:none}body.bebas .bp .bpr:has([data-hf]),body.bebas .bp .bpr:has([data-lb]){display:none}
 body.bebas .ed pre,body.bebas .ed textarea,body.bebas .gut{font-size:calc(14px*var(--fz,1));line-height:calc(22px*var(--fz,1))}@media(max-width:700px){body.bebas .ed pre,body.bebas .ed textarea,body.bebas .gut{font-size:calc(16px*var(--fz,1));line-height:calc(24px*var(--fz,1))}}body.bebas #pane>*{zoom:var(--fz,1)}
 body.bebas .ed{grid-template-columns:auto minmax(0,1fr)}body.bebas .ed pre,body.bebas .ed textarea{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 body.bebas #pane pre{white-space:pre-wrap;overflow-wrap:anywhere}body.bebas #pane .htb td{white-space:normal}body.bebas #pane .htb td.p{overflow-wrap:anywhere;min-width:28ch}
@@ -317,7 +317,7 @@ html[data-kf=s] body.bebas{--mono:ui-monospace,Menlo,Consolas,monospace}html[dat
 body.bebas #ed{grid-area:ed;max-height:none;min-height:0;height:100%;border:2px solid transparent;border-radius:0;grid-template-rows:minmax(max-content,1fr)}body.bebas #ed:focus-within{outline:none;border-color:var(--teal)}.ed textarea::placeholder{color:var(--mut)}
 body.bebas .tabs{margin:0;padding:0 8px;border:0}body.bebas #pane{grid-area:out;overflow:auto;padding:12px 16px;margin:0;min-height:0}
 #status{grid-area:st;display:flex;flex-wrap:wrap;gap:2px 22px;padding:4px 12px;font-size:13.5px;color:var(--mut);background:var(--side);border-top:1px solid var(--line)}
-@media(max-width:900px){#letak{display:none}.berkas,#status span:not(:first-child){display:none}#ide{gap:6px;padding:6px 8px}#ide .keluar span{display:none}#ide .isi{display:none}#ide>button,#ide summary,#ide .keluar{padding:0 10px}#m-run{margin-left:auto}.mn>div{position:fixed;left:8px;right:8px;top:112px;width:auto}}
+@media(max-width:900px){#letak{display:none}.berkas,#status span:not(:first-child){display:none}#ide{gap:6px;padding:6px 8px}#ide .keluar span,#rapi span,#bersih span{display:none}#ide .isi{display:none}#ide>button,#ide summary,#ide .keluar{padding:0 10px}#m-run{margin-left:auto}.mn>div{position:fixed;left:8px;right:8px;top:112px;width:auto}}
 #saran{position:fixed;z-index:30;width:min(300px,92vw);max-height:236px;overflow:auto;padding:4px;background:var(--bg);border:1px solid var(--ctl);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.32)}#saran div{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:5px;font:14px var(--mono);cursor:pointer}#saran div small{color:var(--mut);font:12.5px var(--mono)}#saran div[aria-selected=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--teal)}
 #toast{z-index:40}
 </style>
@@ -344,7 +344,7 @@ body.bebas .tabs{margin:0;padding:0 8px;border:0}body.bebas #pane{grid-area:out;
 <ul class="berkas"><li><code>/interface/in/jurnal.csv</code><span>Jurnal dari sistem lain, termasuk baris yang sengaja rusak</span></li><li><code>/interface/in/mutasi_bank.csv</code><span>Mutasi bank untuk latihan rekonsiliasi</span></li></ul>
 <div class="box"><b>Yang perlu diketahui</b><p>Mesinnya compiler open source (abaplint dan open-abap), bukan sistem SAP asli. Sintaks bahasa, internal table, OOP, ABAP SQL, dan OPEN DATASET didukung. CDS, RAP, AMDP, Dynpro, dan ALV tidak ada.</p><p>BAPI posting hanya tiruan dengan aturan sederhana. Tabel pinjaman (ZLOAN_*) memakai tipe desimal biasa. Tabel flight model (SCARR, SPFLI, SFLIGHT, SBOOK, SCUSTOM) mengikuti SAP: harga IDR dan JPY tersimpan dibagi 100. Semua tabel di sini tanpa kolom client. Kode yang lolos tetap perlu dicek di sistem DEV.</p></div></div>
 <div id="work" hidden><div class="tugas"><a class="balik" href="#playground"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Soal dan playground</a><p class="meta" id="wmeta"></p><h1 id="wtitle"></h1><div id="wstory"></div></div><div class="kerja">
-<div id="ide" hidden><a class="keluar" href="#playground" aria-label="Keluar ke Soal dan playground"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Keluar</span></a><span class="berkas">main.abap</span><span class="isi"></span><details class="mn"><summary>Contoh</summary><div id="m-contoh"></div></details><details class="mn"><summary>Tabel</summary><div id="m-tabel"><p>Tambah SELECT di akhir kode</p><div class="chips" id="m-chips"></div><a href="#playground--data">Lihat relasi tabel</a></div></details><button type="button" id="bersih">Kosongkan</button><span id="m-alat"></span><span id="m-run"></span></div>
+<div id="ide" hidden><a class="keluar" href="#playground" aria-label="Keluar ke Soal dan playground"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Keluar</span></a><span class="berkas">main.abap</span><span class="isi"></span><details class="mn"><summary>Contoh</summary><div id="m-contoh"></div></details><details class="mn"><summary>Tabel</summary><div id="m-tabel"><p>Tambah SELECT di akhir kode</p><div class="chips" id="m-chips"></div><a href="#playground--data">Lihat relasi tabel</a></div></details><button type="button" id="rapi" title="Rapikan huruf kata kunci dan indentasi (Shift+F1)" aria-label="Pretty print"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M8 11h12M8 16h9M4 21h13"/></svg><span>Pretty print</span></button><button type="button" id="bersih" title="Kosongkan editor" aria-label="Kosongkan editor"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12M9 7V4h6v3"/></svg><span>Kosongkan</span></button><span id="m-alat"></span><span id="m-run"></span></div>
 <div class="acts" id="samples"></div>
 <label class="lbl" for="src">Kode ABAP. Tekan Esc lalu Tab untuk keluar dari editor.</label>
 <div class="ed" id="ed"><div class="gut" id="gut" aria-hidden="true"></div><pre aria-hidden="true" id="hl"></pre><textarea id="src" aria-controls="saran"spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
@@ -353,7 +353,7 @@ body.bebas .tabs{margin:0;padding:0 8px;border:0}body.bebas #pane{grid-area:out;
 <div id="batas" role="separator" tabindex="0" aria-label="Ubah ukuran panel hasil, pakai tombol panah" aria-valuemin="20" aria-valuemax="75" hidden></div>
 <div id="tabbar"><div class="tabs" role="tablist"><button type="button" role="tab" id="t0" aria-selected="true" aria-controls="pane">Hasil</button><button type="button" role="tab" id="t1" aria-selected="false" aria-controls="pane">Tabel</button><button type="button" role="tab" id="t2" aria-selected="false" aria-controls="pane">File AL11</button></div><div id="letak" role="group" aria-label="Posisi panel hasil" hidden><button type="button" data-letak="kiri" aria-pressed="false" aria-label="Hasil di kiri" title="Hasil di kiri"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16"/><path d="M3.5 5h6v14h-6z" fill="currentColor" opacity=".45" stroke="none"/></svg><span>Kiri</span></button><button type="button" data-letak="bawah" aria-pressed="false" aria-label="Hasil di bawah" title="Hasil di bawah"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 13h18"/><path d="M4 13.5h16v6H4z" fill="currentColor" opacity=".45" stroke="none"/></svg><span>Bawah</span></button><button type="button" data-letak="kanan" aria-pressed="false" aria-label="Hasil di kanan" title="Hasil di kanan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/><path d="M14.5 5h6v14h-6z" fill="currentColor" opacity=".45" stroke="none"/></svg><span>Kanan</span></button></div></div>
 <div class="pane" id="pane" role="tabpanel" aria-live="polite"></div>
-<div id="status" hidden><span id="posisi">Baris 1, kolom 1</span><span>Ctrl+Enter jalankan</span><span>Ctrl+Spasi saran kata</span><span>Draf tersimpan otomatis</span></div>
+<div id="status" hidden><span id="posisi">Baris 1, kolom 1</span><span>Ctrl+Enter jalankan</span><span>Shift+F1 pretty print</span><span>Ctrl+Spasi saran kata</span><span>Draf tersimpan otomatis</span></div>
 <div id="saran" role="listbox" aria-label="Saran kata" hidden></div>
 <div class="foot"><a class="btn alt" href="#playground">Semua soal</a><a class="btn alt" id="nextcase" href="#playground">Soal berikutnya</a></div></div></div>
 </article>
@@ -645,7 +645,7 @@ async function load(u,say){const r=await fetch(u);if(!r.ok)throw new Error('HTTP
 function engine(){return E||(E=(async()=>{const got={},say=(u,n)=>{got[u]=n;const m=Object.values(got).reduce((a,b)=>a+b,0)/1048576,e=$('#loadn');if(e)e.textContent=m.toFixed(1).replace('.',',')+' dari sekitar {{MB}} MB'};
   const [c,r]=await Promise.all([load('abap-compiler.js',say),load('abap-runtime.js',say)]);
   const cw=new Worker(blob(c)),wait=new Map();cw.onmessage=e=>{const f=wait.get(e.data.id);wait.delete(e.data.id);if(f)f(e.data)};
-  return{compile:src=>new Promise(ok=>{const id=++nid;wait.set(id,ok);cw.postMessage({id,src})}),runtime:r}})().catch(e=>{E=null;throw e}))}
+  const kirim=m=>new Promise(ok=>{const id=++nid;wait.set(id,ok);cw.postMessage({id,...m})});return{compile:src=>kirim({src}),rapi:src=>kirim({src,rapi:true}),runtime:r}})().catch(e=>{E=null;throw e}))}
 async function exec(src){const en=await engine(),o=await en.compile(src);if(!o.ok)return o;
   const u=blob('self.__ABAP_CLS='+JSON.stringify(o.cls)+';self.__ABAP_MAP='+JSON.stringify(o.map)+';self.__ABAP_N='+(o.js.split('\n').length+1)+';self.__ABAP_USER=async abap=>{'+o.pre+'\n'+o.js+'\n};\n'+en.runtime);
   return new Promise(ok=>{const w=new Worker(u),end=x=>{clearTimeout(k);w.terminate();URL.revokeObjectURL(u);ok({ok:true,...x})};
@@ -792,6 +792,24 @@ batas.addEventListener('dblclick',()=>{TL.w=TL.h=40;aturPanel(true)});
 batas.addEventListener('keydown',e=>{const l=letakKini(),naik={kanan:'ArrowLeft',kiri:'ArrowRight',bawah:'ArrowUp'}[l],turun={kanan:'ArrowRight',kiri:'ArrowLeft',bawah:'ArrowDown'}[l];
   if(e.key===naik||e.key===turun){e.preventDefault();TL[l==='bawah'?'h':'w']+=e.key===naik?5:-5;aturPanel(true)}});
 sempit.addEventListener('change',()=>{if(!$('#ide').hidden)aturPanel()});
+
+
+// Pretty print memakai mesin ABAP yang sama; posisi kursor dijaga di baris yang sama
+async function rapiKode(){const asal=src.value,b=$('#rapi');if(!asal.trim()){toast('Editor masih kosong.');return}
+  b.disabled=true;const tunggu=setTimeout(()=>toast('Memuat mesin ABAP untuk pretty print…'),300);
+  try{const o=await(await engine()).rapi(asal);clearTimeout(tunggu);
+    if(src.value!==asal||cur.id!=='bebas')return;
+    if(!o.ok){toast('Kode ini belum bisa dirapikan.');return}
+    const sisa=o.asing?` ${o.asing} statement tidak dikenali dan dibiarkan.`:'';
+    if(o.teks===asal){toast('Kode sudah rapi.'+sisa);return}
+    const sebelum=asal.slice(0,src.selectionStart).split('\n'),n=sebelum.length-1,indent=l=>/^ */.exec(l)[0].length,gulir=$('#ed').scrollTop;
+    const kol=sebelum[n].length-indent(asal.split('\n')[n]),baru=o.teks.split('\n');
+    ganti(o.teks);const awal=baru.slice(0,n).join('\n').length+(n?1:0),pos=awal+Math.max(0,Math.min(baru[n].length,indent(baru[n])+kol));
+    src.setSelectionRange(pos,pos);$('#ed').scrollTop=gulir;toast('Kode dirapikan. Ctrl+Z untuk mengembalikan.'+sisa)}
+  catch(e){clearTimeout(tunggu);toast('Mesin ABAP gagal dimuat. Cek koneksi, lalu coba lagi.')}
+  finally{b.disabled=false}}
+$('#rapi').onclick=rapiKode;
+addEventListener('keydown',e=>{if(e.key==='F1'&&e.shiftKey&&cur&&cur.id==='bebas'&&document.body.classList.contains('bebas')){e.preventDefault();rapiKode()}});
 
 // Simpan isi simulator saat halaman diperbarui
 const hot=window.claude&&window.claude.hot;

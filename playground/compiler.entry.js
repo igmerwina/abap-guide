@@ -1,4 +1,5 @@
 import {Transpiler} from '@abaplint/transpiler';
+import {Registry,MemoryFile,PrettyPrinter} from '@abaplint/core';
 import lib from './lib.json';
 import {Select} from '@abaplint/core/build/src/abap/5_syntax/expressions/select';
 import * as X from '@abaplint/core/build/src/abap/2_statements/expressions';
@@ -42,4 +43,16 @@ export async function compile(src){
     return {ok:false,issues:issues.sort((a,b)=>a.line-b.line)};
   }
 }
-if(typeof self!=='undefined'&&typeof postMessage==='function')self.onmessage=async e=>postMessage({id:e.data.id,...await compile(e.data.src)});
+// Pretty print: kata kunci jadi huruf besar dan indentasi mengikuti struktur blok
+export function rapikan(src){
+  try{
+    const reg=new Registry().addFile(new MemoryFile('zprog.prog.abap',src)).parse(),file=reg.getFirstObject().getABAPFiles()[0];
+    const lama=src.split('\n'),baru=new PrettyPrinter(file,reg.getConfig()).run().split('\n');
+    const masuk=l=>/^ */.exec(l)[0].length,akhir=new Map();let asing=0;
+    for(const st of file.getStatements()){const a=st.getFirstToken().getRow()-1,z=st.getLastToken().getRow()-1;akhir.set(a,Math.max(z,akhir.get(a)||a));if(st.get().constructor.name==='Unknown')asing++}
+    // Baris lanjutan ikut bergeser bersama baris pertama statement-nya
+    for(const [a,z] of akhir)for(let i=a+1;i<=z;i++){if(!baru[i].trim()||baru[i][0]==='*')continue;baru[i]=' '.repeat(masuk(baru[a])+Math.max(2,masuk(lama[i])-masuk(lama[a])))+baru[i].trimStart()}
+    return {ok:true,teks:baru.map(l=>l.trimEnd()).join('\n'),asing};
+  }catch(e){return {ok:false,teks:src,asing:0}}
+}
+if(typeof self!=='undefined'&&typeof postMessage==='function')self.onmessage=async e=>postMessage({id:e.data.id,...(e.data.rapi?rapikan(e.data.src):await compile(e.data.src))});

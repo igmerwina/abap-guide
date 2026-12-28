@@ -53,6 +53,8 @@ with sync_playwright() as p:
     g.evaluate("document.querySelector('#ed').scrollTop=9999");g.wait_for_timeout(150)
     cek('kode tetap tampil saat panel hasil dinaikkan',g.evaluate("(()=>{const h=document.querySelector('#hl');return h.clientHeight>=h.scrollHeight-1&&src.scrollTop===0&&h.lastElementChild.getBoundingClientRect().bottom<=document.querySelector('#ed').getBoundingClientRect().bottom+1})()"))
     g.dblclick('#batas');g.click('[data-letak=kanan]');g.click('#bersih')
+    g.fill('#src',"data value type i.\nif value = 0.\nwrite 'if data'.\nendif.");g.click('#rapi');g.wait_for_function("src.value.startsWith('DATA')",timeout=60000)
+    cek('pretty print merapikan kata kunci dan indentasi',g.input_value('#src')=="DATA value TYPE i.\nIF value = 0.\n  WRITE 'if data'.\nENDIF.");g.click('#bersih')
     cek('tombol huruf dan tema ada di editor',g.is_visible('#ide #aa') and g.is_visible('#ide #tema'))
     cek('editor bebas mulai kosong',g.input_value('#src')=='');cek('mode fokus tanpa header dan daftar bab',not g.is_visible('.top') and not g.is_visible('#nav'))
     g.click('#src');g.keyboard.type('loo');g.wait_for_timeout(80);g.keyboard.press('Enter');cek('saran blok LOOP','ENDLOOP.' in g.input_value('#src'));g.click('#bersih')
