@@ -377,7 +377,7 @@ $('#pct').textContent=n+' dari '+ids.length+' bab';
     const w=q.querySelector('.why');w.hidden=!on;w.querySelector('b').textContent=good?'Benar. ':'Belum tepat, coba lagi. ';w.querySelector('span').hidden=!good});
   $$('[data-case]').forEach(a=>a.classList.toggle('done',!!val('c:'+a.dataset.case)));
   const lolos=CS.cases.filter(c=>val('c:'+c.id)).length;$('#npg').textContent=lolos+'/'+CS.cases.length;
-  $$('.fin').forEach(b=>{const d=val('d:'+b.dataset.id);b.textContent=d?'Batalkan tanda selesai':'Tandai selesai dan lanjut';b.classList.toggle('alt',!!d)});
+  $$('.fin').forEach(b=>{const d=val('d:'+b.dataset.id);b.textContent=d?'Batalkan tanda selesai':'Tandai selesai dan lanjut';b.classList.toggle('alt',!!d);const x=b.parentElement.querySelector('.nxt');if(x)x.classList.toggle('alt',!d)});
   $('#stat').textContent=n||ok||lolos?`Sudah ${n} bab, ${L.filter(i=>i.checked).length} latihan, ${ok} kuis benar, dan ${lolos} soal kode lolos.`:`Tiap bab berisi penjelasan, padanan Java, latihan, dan kuis. Ada juga ${CS.cases.length} soal kasus nyata yang dicek otomatis.`;
   const last=val('last'),next=last&&ids.includes(last)&&!val('d:'+last)?last:ids.find(i=>!val('d:'+i));
   const r=$('#resume');r.href='#'+(next||ids[0]);r.textContent=!next?'Semua bab selesai. Ulangi dari awal':n||last?'Lanjut: '+title(next):'Mulai bab pertama';
@@ -452,9 +452,13 @@ $$('.cb').forEach(w=>{const c=w.querySelector('code'),t=c.textContent,ab=/abap/.
 // Klik kuis, latihan, selesai
 $$('.quiz button').forEach(b=>b.onclick=()=>{put(b.parentNode.dataset.k,[...b.parentNode.querySelectorAll('button')].indexOf(b));b.classList.remove('anim');void b.offsetWidth;b.classList.add('anim');setTimeout(()=>b.classList.remove('anim'),400)});
 $$('.lat input').forEach(i=>i.onchange=()=>put(i.dataset.k,i.checked));
-$$('.fin').forEach(b=>b.onclick=()=>{const i=b.dataset.id,d=!val('d:'+i);put('d:'+i,d);if(!d)return;
-  const n=ids.filter(x=>val('d:'+x)).length,a=$('nav a[data-ch="'+i+'"]'),o=$('#pct');a.classList.add('baru');setTimeout(()=>a.classList.remove('baru'),900);o.classList.remove('denyut');void o.offsetWidth;o.classList.add('denyut');
-  toast(n===ids.length?'Semua '+n+' bab selesai.':'Bab '+title(i)+' selesai. '+n+' dari '+ids.length+' bab.');location.hash=ids[ids.indexOf(i)+1]||'mulai'});
+// Centang otomatis: bab dibuka minimal 15 detik (tab aktif) dan pembaca sampai di akhir bab.
+const batal=new Set();let dibaca='',lama=0;
+function tandai(i){put('d:'+i,true);const n=ids.filter(x=>val('d:'+x)).length,a=$('nav a[data-ch="'+i+'"]'),o=$('#pct');a.classList.add('baru');setTimeout(()=>a.classList.remove('baru'),900);o.classList.remove('denyut');void o.offsetWidth;o.classList.add('denyut');
+  toast(n===ids.length?'Semua '+n+' bab selesai.':'Bab '+title(i)+' selesai. '+n+' dari '+ids.length+' bab.')}
+setInterval(()=>{const v=$('.view.ch:not([hidden])');if(!v||document.hidden)return;const f=v.querySelector('.fin');if(!f)return;const i=f.dataset.id;
+  if(i!==dibaca){dibaca=i;lama=0}if(++lama<15||val('d:'+i)||batal.has(i))return;const r=f.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)tandai(i)},1000);
+$$('.fin').forEach(b=>b.onclick=()=>{const i=b.dataset.id,d=!val('d:'+i);if(!d){batal.add(i);put('d:'+i,false);return}batal.delete(i);tandai(i);location.hash=ids[ids.indexOf(i)+1]||'mulai'});
 let arm=0;$('#reset').onclick=e=>{if(!arm){arm=setTimeout(()=>{arm=0;e.target.textContent='Reset progres'},4000);e.target.textContent='Yakin? Klik sekali lagi';return}
   clearTimeout(arm);arm=0;e.target.textContent='Reset progres';const t=Date.now(),st=P0.st;for(const k in st)st[k]=[k[0]==='q'?-1:k==='last'?'':false,t];P0.local();P0.push();paint()};
 
