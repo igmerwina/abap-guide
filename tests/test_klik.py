@@ -46,6 +46,8 @@ with sync_playwright() as p:
     buka('bebas');cek('tab hasil kosong punya petunjuk','Klik Jalankan' in g.inner_text('#pane'))
     w0=g.locator('#pane').bounding_box()['width'];g.focus('#batas');g.keyboard.press('ArrowLeft');cek('panel hasil bisa diperlebar',g.locator('#pane').bounding_box()['width']>w0)
     g.click('[data-letak=bawah]');cek('panel hasil pindah ke bawah',g.locator('#pane').bounding_box()['y']>g.locator('#ed').bounding_box()['y']+100);g.click('[data-letak=kanan]')
+    g.fill('#src',"WRITE 'x'. \" "+'panjang sekali '*30+"\nWRITE 'y'.");g.wait_for_timeout(150)
+    cek('baris panjang melipat ikut lebar editor',g.evaluate("(()=>{const e=document.querySelector('#ed'),n=document.querySelector('#gut').children,l=document.querySelector('#hl').children;return e.scrollWidth<=e.clientWidth+1&&n[0].offsetHeight>30&&Math.abs(n[1].getBoundingClientRect().top-l[1].getBoundingClientRect().top)<2&&Math.abs(src.scrollHeight-src.clientHeight)<2})()"));g.click('#bersih')
     cek('tombol huruf dan tema ada di editor',g.is_visible('#ide #aa') and g.is_visible('#ide #tema'))
     cek('editor bebas mulai kosong',g.input_value('#src')=='');cek('mode fokus tanpa header dan daftar bab',not g.is_visible('.top') and not g.is_visible('#nav'))
     g.click('#src');g.keyboard.type('loo');g.wait_for_timeout(80);g.keyboard.press('Enter');cek('saran blok LOOP','ENDLOOP.' in g.input_value('#src'));g.click('#bersih')

@@ -13,7 +13,7 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 - **Lihat di layar**: tiap bab punya ilustrasi layar (SAP GUI, ADT, Fiori, atau alat lain) dengan nomor penanda yang menghubungkan syntax ke bagian layarnya. Didefinisikan di `screens.py`.
 - **Padanan Java** di hampir semua bab, misalnya RAP dibanding Spring Boot.
 - **Playground ABAP** dengan tabel contoh, folder AL11 tiruan, dan BAPI posting tiruan.
-- **Editor bebas mode fokus**: layar penuh seperti compiler online, mulai dari kosong, contoh dan tabel dipilih dari menu, ada saran kata (blok, kata kunci, tabel, kolom, nama di kodemu) dengan Ctrl+Spasi. Panel hasil bisa ditarik dan dipindah ke kiri, bawah, atau kanan; ukuran dan jenis huruf kode bisa diatur.
+- **Editor bebas mode fokus**: layar penuh seperti compiler online, mulai dari kosong, contoh dan tabel dipilih dari menu, ada saran kata (blok, kata kunci, tabel, kolom, nama di kodemu) dengan Ctrl+Spasi. Baris panjang melipat mengikuti lebar editor. Panel hasil bisa ditarik dan dipindah ke kiri, bawah, atau kanan; ukuran dan jenis huruf kode bisa diatur.
 - **24 soal kasus nyata** yang dicek otomatis, termasuk soal refactor.
 - **Diagram di bab**: alur LUW, posting idempoten, status IDoc, perjalanan pesan PI/PO, lapisan RAP dan CDS, urutan save RAP, transport, dan lainnya. Didefinisikan di `diagrams.py`.
 - **Hasil sebagai tabel**: `cl_demo=>tampil` dan `out->write` menampilkan data sebagai tabel berwarna, lengkap dengan diagram relasi tabel di halaman playground.
@@ -27,9 +27,27 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 - Tema terang dan gelap, dan bisa dipakai penuh dengan keyboard.
 - Animasi yang menjawab aksi: kode ABAP muncul seperti diketik, jalur jurnal terisi, notifikasi bab selesai, neraca debit dan kredit. Mati otomatis kalau perangkat meminta gerak dikurangi.
 
-| Playground | Clean code |
+## Tampilan
+
+### Editor bebas
+
+![Editor bebas dengan hasil di kanan](docs/screenshots/editor.png)
+
+![Hasil dipindah ke bawah, dengan saran kata](docs/screenshots/editor-bawah.png)
+
+### Materi dan latihan
+
+| Ilustrasi layar SAP | Menu penting SAP GUI |
 |---|---|
-| ![Playground](docs/screenshots/playground.png) | ![Clean code](docs/screenshots/clean-code.png) |
+| ![Ilustrasi layar report di SAP GUI](docs/screenshots/layar-sap.png) | ![Menu penting di SAP GUI](docs/screenshots/menu-sap.png) |
+
+| Modul RICEFW | Soal dan playground |
+|---|---|
+| ![Pengantar RICEFW](docs/screenshots/ricefw.png) | ![Playground](docs/screenshots/playground.png) |
+
+| Clean code | Simulator jurnal |
+|---|---|
+| ![Clean code](docs/screenshots/clean-code.png) | ![Simulator jurnal](docs/screenshots/simulator-jurnal.png) |
 
 | Isi bab | Pencarian |
 |---|---|
@@ -39,9 +57,9 @@ Panduan interaktif SAP ABAP dan HANA modern berbahasa Indonesia, untuk developer
 |---|---|
 | ![Diagram alur status IDoc](docs/screenshots/diagram.png) | ![Pengaturan baca dengan huruf serif dan teks lebar](docs/screenshots/pengaturan-baca.png) |
 
-| Simulator jurnal | Tampilan HP |
-|---|---|
-| ![Simulator jurnal](docs/screenshots/simulator-jurnal.png) | <img src="docs/screenshots/hp.png" alt="Tampilan HP" width="260"> |
+### Tampilan HP
+
+<img src="docs/screenshots/hp.png" alt="Tampilan HP" width="260">
 
 ## Menjalankan di lokal
 
