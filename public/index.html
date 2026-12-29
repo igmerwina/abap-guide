@@ -8077,7 +8077,11 @@ src.addEventListener('keydown',e=>{if(e.key==='Escape'){esc1=true;return}
   if(e.key==='Tab'&&!esc1&&!e.shiftKey){e.preventDefault();ins('  ')}
   else if(e.key==='Enter'){e.preventDefault();if(e.ctrlKey||e.metaKey){go(cur.id!=='bebas');return}const b=src.value.slice(0,src.selectionStart).split('\n').pop();ins('\n'+/^ */.exec(b)[0])}
   if(e.key!=='Shift')esc1=false});
-src.addEventListener('input',()=>{draw();DR.put(cur.id,src.value)});
+// Baris kursor harus selalu kelihatan: tinggi editor baru berubah setelah draw(), jadi gulir sendiri
+function ikut(){if(document.activeElement!==src)return;const n=src.value.slice(0,src.selectionStart).split('\n').length-1,g=$('#gut').children[n],ed=$('#ed');if(!g)return;
+  src.scrollTop=0;const r=g.getBoundingClientRect(),e=ed.getBoundingClientRect(),atas=e.top+ed.clientTop,bawah=atas+ed.clientHeight,sela=Math.min(2*parseFloat(getComputedStyle(src).lineHeight),ed.clientHeight/4);
+  if(r.height>ed.clientHeight)return;if(r.bottom+sela>bawah)ed.scrollTop+=r.bottom+sela-bawah;else if(r.top<atas)ed.scrollTop-=atas-r.top}
+src.addEventListener('input',()=>{draw();ikut();DR.put(cur.id,src.value)});
 function setCode(s){src.value=s;draw();$('#ed').scrollTop=0}
 
 // Output program: baris yang diawali \x1e berisi data tabel dari cl_demo=>tampil dan out->write
