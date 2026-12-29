@@ -661,7 +661,11 @@ const TIP={CX_SY_ITAB_LINE_NOT_FOUND:'Baris internal table yang dicari tidak ada
 // Aturan gaya: [regex,pesan] terlarang; 'must' wajib ada; 'len' batas baris per method
 function broken(rs,code){const s=code.replace(/^\*.*$|"[^\n]*$/gm,'');return rs.filter(r=>r[2]==='len'?[...s.matchAll(/^\s*METHOD\s[^\n]*\n([\s\S]*?)^\s*ENDMETHOD/gim)].some(m=>m[1].split('\n').filter(l=>l.trim()).length>r[0]):new RegExp(r[0],'im').test(s)===(r[2]!=='must'))}
 const src=$('#src');
-function draw(bad=[]){const t=src.value,h=hl(t,true);$('#hl').innerHTML=cur&&cur.id==='bebas'?h.split('\n').map(x=>`<div>${x||'<br>'}</div>`).join(''):h+'\n';const s=new Set(bad);$('#gut').innerHTML=t.split('\n').map((_,i)=>s.has(i+1)?`<div class="er">${i+1}</div>`:`<div>${i+1}</div>`).join('');rata()}
+// Tab Tabel dan File AL11 hanya muncul kalau soal atau kodenya memang memakai tabel database atau file
+function aturTab(){if(!cur)return;const k=(cur.id==='bebas'?src.value:cur.code+'\n'+cur.sol).replace(/^\*.*$|"[^\n]*/gm,'');
+  $('#t1').hidden=!/\b(zloan_hdr|zloan_itm|scarr|spfli|sflight|sbook|scustom)\b/i.test(k);$('#t2').hidden=!/\bdataset\b/i.test(k);
+  if($('#t'+tab).hidden){tab=0;show()}}
+function draw(bad=[]){aturTab();const t=src.value,h=hl(t,true);$('#hl').innerHTML=cur&&cur.id==='bebas'?h.split('\n').map(x=>`<div>${x||'<br>'}</div>`).join(''):h+'\n';const s=new Set(bad);$('#gut').innerHTML=t.split('\n').map((_,i)=>s.has(i+1)?`<div class="er">${i+1}</div>`:`<div>${i+1}</div>`).join('');rata()}
 function rata(){const b=$('#hl').children,g=$('#gut').children;if(cur&&cur.id==='bebas'&&b.length&&b[0].tagName==='DIV')for(let i=0;i<g.length&&i<b.length;i++)g[i].style.height=b[i].getBoundingClientRect().height+'px'}
 new ResizeObserver(()=>rata()).observe($('#hl'));
 function goLine(n){const l=src.value.split('\n'),p=l.slice(0,n-1).join('\n').length+(n>1?1:0);src.focus();src.setSelectionRange(p,p+(l[n-1]||'').length);const g=$('#gut').children;$('#ed').scrollTop=Math.max(0,(g[Math.max(0,n-4)]||g[0]).offsetTop-14)}
@@ -698,7 +702,7 @@ const RX_OUT=/out->write\(\s*(?:data\s*=\s*)?(.+?)(?:\s+name\s*=\s*(?:'[^'\n]*'|
 function petunjuk(x){let h='';
   if(x.some(i=>/^"out" not found/i.test(i.text)))h+=`<p><code>out</code> hanya ada di dalam method <code>if_oo_adt_classrun~main</code> pada class console. Di luar itu pakai <code>WRITE / nilai.</code> untuk satu nilai, atau <code>cl_demo=&gt;tampil( data ).</code> untuk tabel (khusus playground ini).</p>${src.value.match(RX_OUT)?'<div class="acts"><button type="button" class="btn alt" id="gantiout">Ganti out-&gt;write( ) jadi cl_demo=&gt;tampil( )</button></div>':''}`;
   const f=x.map(i=>/^Component "(.+?)" not found/i.exec(i.text)).find(Boolean);
-  if(f)h+=`<p>Structure di baris itu tidak punya field <code>${esc(f[1])}</code>. Cek nama field di <code>TYPES</code> atau di kolom tabel yang kamu <code>SELECT</code> (lihat tab Data).</p>`;
+  if(f)h+=`<p>Structure di baris itu tidak punya field <code>${esc(f[1])}</code>. Cek nama field di <code>TYPES</code> atau di kolom tabel yang kamu <code>SELECT</code> (lihat tab Tabel).</p>`;
   return h&&`<div class="box"><b>Cara memperbaiki</b>${h}</div>`}
 async function go(test){const me=++seq,code=src.value,c=cur,n=code.split('\n').length;const bs=[$('#cek'),$('#run')];bs.forEach(b=>b.disabled=true);
   tab=0;paneHTML='<p class="small">Menjalankan… <span id="loadn"></span><span class="muat"></span></p>';show();let o;
@@ -746,7 +750,7 @@ function openWork(c){$('#pglist').hidden=!!c;$('#work').hidden=!c;cur=c?c.id==='
   ['cek','hint','sol','ulang'].forEach(k=>$('#'+k).hidden=free);modeIde(free);$('#run').classList.toggle('alt',!free);
   const nx=free?CS.cases.find(x=>!val('c:'+x.id))||CS.cases[0]:CS.cases[i+1];$('#nextcase').hidden=!nx;if(nx){$('#nextcase').href='#soal-'+nx.id;$('#nextcase').textContent=free?'Coba soal: '+nx.t:'Soal berikutnya'}
   hn=0;banding(false);$('#help').innerHTML='';$('#help').dataset.s='';$('#sol').textContent='Lihat solusi';setCode(DR.val(c.id)??cur.code);$('#run').disabled=$('#cek').disabled=false;
-  paneHTML='';tab=0;show();if(!last.tables)exec('REPORT zkosong.').then(o=>{if(!last.tables&&o.tables){last=o;if(tab)show()}}).catch(()=>{})}
+  paneHTML='';tab=0;aturTab();show();if(!last.tables)exec('REPORT zkosong.').then(o=>{if(!last.tables&&o.tables){last=o;if(tab)show()}}).catch(()=>{})}
 
 
 $('#bersih').onclick=()=>{ganti('');toast('Editor dikosongkan. Ctrl+Z untuk mengembalikan.')};

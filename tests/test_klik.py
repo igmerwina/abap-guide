@@ -63,6 +63,8 @@ with sync_playwright() as p:
     g.click('#ide summary >> nth=0');g.click('#m-contoh button >> nth=0');cek('contoh mengisi editor','REPORT' in g.input_value('#src'));g.click('#bersih')
     g.fill('#src',"WRITE 'halo'");g.click('#run');g.wait_for_selector('#pane .res,#pane .e',timeout=60000);cek('error compile menyebut baris','Baris' in g.inner_text('#pane'))
     g.fill('#src',"WRITE 'halo'.");g.click('#run');g.wait_for_function("document.querySelector('#pane').innerText.includes('halo')",timeout=60000);cek('program jalan',True)
+    cek('tanpa tabel dan file, tab disembunyikan',not g.is_visible('#t1') and not g.is_visible('#t2'))
+    g.fill('#src',"* scarr\nDATA a TYPE scarr. OPEN DATASET `/x` FOR INPUT IN TEXT MODE ENCODING DEFAULT.")
     g.click('#t1');a=g.inner_text('#pane');g.click('#t2');cek('tab Tabel dan File',a!=g.inner_text('#pane'))
     buka('soal-cicilan');g.click('#sol');g.wait_for_timeout(600)
     cek('solusi berdampingan dengan editor',g.locator('#help').bounding_box()['x']>g.locator('#ed').bounding_box()['x']+g.locator('#ed').bounding_box()['width']-2)
