@@ -8092,14 +8092,22 @@ function show(){['t0','t1','t2'].forEach((t,i)=>$('#'+t).setAttribute('aria-sele
   else if(tab===1)p.innerHTML='<p class="small">Isi database setelah program terakhir selesai. Tabel flight model hanya muncul kalau programmu mengubahnya. Setiap kali dijalankan, data kembali ke kondisi awal.</p>'+Object.entries(last.tables).map(([n,t])=>`<h3>${esc(n.toUpperCase())}</h3>`+(t.rows.length?kotak(t.cols.map(c=>c.toUpperCase()),t.rows.map(r=>r.map(v=>String(v??'').trimEnd())),t.rows.length):'<p class="small">Kosong.</p>')).join('');
   else p.innerHTML=Object.entries(last.files).map(([n,t])=>`<h2><code>${esc(n)}</code></h2><pre>${esc(t)||'(file kosong)'}</pre>`).join('')}
 ['t0','t1','t2'].forEach((t,i)=>$('#'+t).onclick=()=>{tab=i;show()});
-$('#pane').addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(b)goLine(+b.dataset.line)});
+$('#pane').addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(b)goLine(+b.dataset.line);
+  if(e.target.closest('#gantiout')){ganti(src.value.replace(RX_OUT,'cl_demo=>tampil( $1 ).'));go(false)}});
 
+// Petunjuk untuk error compile yang sering membingungkan
+const RX_OUT=/out->write\(\s*(?:data\s*=\s*)?(.+?)(?:\s+name\s*=\s*(?:'[^'\n]*'|`[^`\n]*`))?\s*\)\s*\./gi;
+function petunjuk(x){let h='';
+  if(x.some(i=>/^"out" not found/i.test(i.text)))h+=`<p><code>out</code> hanya ada di dalam method <code>if_oo_adt_classrun~main</code> pada class console. Di luar itu pakai <code>WRITE / nilai.</code> untuk satu nilai, atau <code>cl_demo=&gt;tampil( data ).</code> untuk tabel (khusus playground ini).</p>${src.value.match(RX_OUT)?'<div class="acts"><button type="button" class="btn alt" id="gantiout">Ganti out-&gt;write( ) jadi cl_demo=&gt;tampil( )</button></div>':''}`;
+  const f=x.map(i=>/^Component "(.+?)" not found/i.exec(i.text)).find(Boolean);
+  if(f)h+=`<p>Structure di baris itu tidak punya field <code>${esc(f[1])}</code>. Cek nama field di <code>TYPES</code> atau di kolom tabel yang kamu <code>SELECT</code> (lihat tab Data).</p>`;
+  return h&&`<div class="box"><b>Cara memperbaiki</b>${h}</div>`}
 async function go(test){const me=++seq,code=src.value,c=cur,n=code.split('\n').length;const bs=[$('#cek'),$('#run')];bs.forEach(b=>b.disabled=true);
   tab=0;paneHTML='<p class="small">Menjalankan… <span id="loadn"></span><span class="muat"></span></p>';show();let o;
   try{o=await exec(test?code+c.test:code)}catch(e){o={ok:false,issues:[{line:0,text:'Mesin ABAP gagal dimuat. Cek koneksi, lalu coba lagi. ('+(e.message||e)+')'}]}}
   bs.forEach(b=>b.disabled=false);if(me!==seq||cur!==c)return;
   if(!o.ok){const own=o.issues.filter(i=>!i.file||/^z/.test(i.file)),l=own.filter(i=>i.line<=n),x=l.length?l:[{line:0,text:'Test tidak cocok dengan kodemu. Jangan ubah nama class, method, parameter, atau tipe yang sudah ada.'}];
-    draw(l.map(i=>i.line));paneHTML=`<p class="e">Gagal di-compile.</p><ul class="res">${x.slice(0,12).map(i=>`<li>${i.line?`<button type="button" data-line="${i.line}">Baris ${i.line}</button>: `:''}<code>${esc(i.text)}</code></li>`).join('')}</ul>`;show();return}
+    draw(l.map(i=>i.line));paneHTML=`<p class="e">Gagal di-compile.</p><ul class="res">${x.slice(0,12).map(i=>`<li>${i.line?`<button type="button" data-line="${i.line}">Baris ${i.line}</button>: `:''}<code>${esc(i.text)}</code></li>`).join('')}</ul>${petunjuk(x)}`;show();return}
   if(o.tables&&Object.keys(o.tables).length)last=o;
   const lines=(o.out||'').split('\n'),ts=test?lines.filter(l=>l.startsWith('##')).map(l=>l.split('\t')):[];let h='';
   if(test){const rule=broken(c.rule,code),pass=ts.length>0&&!o.err&&!rule.length&&ts.every(t=>t[0]==='##1');
@@ -8157,7 +8165,9 @@ function sarankan(paksa){if(!cur||cur.id!=='bebas'||src.selectionStart!==src.sel
   // Di dalam komentar atau teks tidak perlu saran
   if(baris[0]==='*'||baris.includes('"')||(baris.split("'").length%2===0)||(!paksa&&w.length<2))return tutupSaran();
   const q=w.toLowerCase(),ada=new Set(),hasil=[];const tambah=(label,ket,teks,kunci)=>{if(!(kunci||label).toLowerCase().startsWith(q)||ada.has(label.toLowerCase()))return;ada.add(label.toLowerCase());hasil.push({label,ket,teks:teks||label})};
-  POLA.forEach(p=>tambah(p[0],'blok',p[2],p[1]));
+  const konsol=/method\s+if_oo_adt_classrun~main\s*\.(?![\s\S]*\bendmethod\b)/i.test(sebelum);
+  POLA.forEach(p=>{if(p[1]!=='out'||konsol)tambah(p[0],'blok',p[2],p[1])});
+  if(!konsol&&q.startsWith('ou'))tambah('WRITE / (pengganti out->write)','blok','WRITE / $0.','out');
   KATA.forEach(k=>{if(k.toLowerCase()!==q)tambah(k,'kata kunci')});
   TBL.forEach(t=>{if(t!==q)tambah(t,'tabel')});
   Object.values(last.tables||{}).forEach(t=>t.cols.forEach(c=>{const k=c.toLowerCase();if(k!==q)tambah(k,'kolom')}));
