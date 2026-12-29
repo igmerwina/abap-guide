@@ -670,6 +670,31 @@ function rata(){const b=$('#hl').children,g=$('#gut').children;if(cur&&cur.id===
 new ResizeObserver(()=>rata()).observe($('#hl'));
 function goLine(n){const l=src.value.split('\n'),p=l.slice(0,n-1).join('\n').length+(n>1?1:0);src.focus();src.setSelectionRange(p,p+(l[n-1]||'').length);const g=$('#gut').children;$('#ed').scrollTop=Math.max(0,(g[Math.max(0,n-4)]||g[0]).offsetTop-14)}
 function ins(s){if(!document.execCommand('insertText',false,s))src.setRangeText(s,src.selectionStart,src.selectionEnd,'end');}
+// Kurung otomatis. ABAP butuh spasi di dalam kurung, jadi hasilnya ( ▮ ) dengan kursor di tengah
+const BUKA={'(':')','[':']','{':'}'};
+// true kalau kursor ada di komentar, teks '…' / `…`, atau bagian teks dari |…|
+function diTeks(t){if(t[0]==='*')return true;const st=[];for(const c of t){const a=st[st.length-1];
+  if(a==="'"||a==='`'){if(c===a)st.pop()}else if(a==='|'){if(c==='|')st.pop();else if(c==='{')st.push('{')}else if(c==='"')return true;else if(c==="'"||c==='`'||c==='|')st.push(c);else if(c==='}')st.pop()}
+  return ['\'','`','|'].includes(st[st.length-1])}
+function kurung(e){const a=src.selectionStart,b=src.selectionEnd,v=src.value,kiri=v.slice(v.lastIndexOf('\n',a-1)+1,a),kanan=v.slice(b).split('\n')[0];
+  const ganti=(dari,sampai,teks,kursor)=>{e.preventDefault();src.setSelectionRange(dari,sampai);ins(teks);src.setSelectionRange(kursor,kursor)};
+  if(e.inputType==='deleteContentBackward'){const c=kiri.match(/([([{]) ?$/);if(a!==b||!c||diTeks(kiri.slice(0,-c[0].length)))return;
+    const d=kanan.match(/^ ?([)\]}])/);if(d&&BUKA[c[1]]===d[1]){e.preventDefault();src.setSelectionRange(a-c[0].length,a+d[0].length);document.execCommand('delete')||src.setRangeText('')}return}
+  if(e.inputType!=='insertText'||diTeks(kiri))return;const k=e.data;
+  // Spasi setelah "( " sudah ada, jadi spasi yang diketik dari kebiasaan tidak digandakan
+  if(k===' '&&a===b&&/[([{] $/.test(kiri)&&/^ [)\]}]/.test(kanan))return e.preventDefault();
+  if(BUKA[k]){
+    // Offset/length (lv+0(3)) dan DATA x(10) ditulis tanpa spasi
+    const rapat=k==='('&&/(\+\w+|\bDATA:?\s+\w+)$/i.test(kiri),sp=rapat?'':' ';
+    if(a!==b)return ganti(a,b,k+sp+v.slice(a,b)+sp+BUKA[k],a+1+sp.length+(b-a));
+    if(kanan&&!/^[\s.,)\]}]/.test(kanan))return;
+    return ganti(a,a,k+sp+sp+BUKA[k],a+1+sp.length)}
+  // Mengetik penutup yang sudah ada: lewati saja, jangan digandakan
+  const d=kanan.match(/^ ?([)\]}])/);if(a!==b||!d||d[1]!==k)return;
+  const o=Object.keys(BUKA).find(x=>BUKA[x]===k),baris=kiri+kanan;if(baris.split(o).length>baris.split(k).length)return;
+  if(d[0].length===1){e.preventDefault();src.setSelectionRange(a+1,a+1);return}
+  if(kiri.endsWith(' ')){e.preventDefault();src.setSelectionRange(a,a+1);document.execCommand('delete')||src.setRangeText('');src.setSelectionRange(a+1,a+1)}else{e.preventDefault();src.setSelectionRange(a+2,a+2)}}
+src.addEventListener('beforeinput',kurung);
 let esc1=false;
 src.addEventListener('keydown',e=>{if(e.key==='Escape'){esc1=true;return}
   if(e.key==='Tab'&&!esc1&&!e.shiftKey){e.preventDefault();ins('  ')}
@@ -679,6 +704,35 @@ src.addEventListener('keydown',e=>{if(e.key==='Escape'){esc1=true;return}
 function ikut(){if(document.activeElement!==src)return;const n=src.value.slice(0,src.selectionStart).split('\n').length-1,g=$('#gut').children[n],ed=$('#ed');if(!g)return;
   src.scrollTop=0;const r=g.getBoundingClientRect(),e=ed.getBoundingClientRect(),atas=e.top+ed.clientTop,bawah=atas+ed.clientHeight,sela=Math.min(2*parseFloat(getComputedStyle(src).lineHeight),ed.clientHeight/4);
   if(r.height>ed.clientHeight)return;if(r.bottom+sela>bawah)ed.scrollTop+=r.bottom+sela-bawah;else if(r.top<atas)ed.scrollTop-=atas-r.top}
+// Kurung dan tanda teks otomatis berpasangan: ( ) [ ] { } | | ' ' ` ` dan < > untuk field-symbol
+const PASANG={'(':')','[':']','{':'}','|':'|',"'":"'",'`':'`','<':'>'};
+// Kursor sedang di mana: '' kode, '"' komentar, atau tanda teks yang belum ditutup
+function konteks(b){if(b[0]==='*')return '"';const t=[];for(const c of b){const d=t.at(-1);
+    if(d==="'"||d==='`'){if(c===d)t.pop()}else if(d==='|'){if(c==='|')t.pop();else if(c==='{')t.push('{')}
+    else if(c==='"')return '"';else if(c==="'"||c==='`'||c==='|'||c==='{')t.push(c);else if(c==='}')t.pop()}
+  return t.at(-1)==='{'?'':t.at(-1)||''}
+src.addEventListener('keydown',e=>{if(e.isComposing||e.metaKey||(e.ctrlKey&&!e.altKey))return;
+  const a=src.selectionStart,z=src.selectionEnd,v=src.value,c=e.key,kiri=v[a-1]||'',kanan=v[a]||'',baris=v.slice(0,a).split('\n').pop(),sisa=v.slice(z).split('\n')[0];
+  const jalan=f=>{e.preventDefault();f()};
+  if(c==='Backspace'&&a===z){
+    // Hapus di dalam pasangan kosong: buang keduanya
+    if(PASANG[kiri]===kanan&&kanan)jalan(()=>{src.setSelectionRange(a-1,a+1);document.execCommand('delete')});
+    else if(kiri===' '&&kanan===' '&&v[a+1]&&PASANG[v[a-2]]===v[a+1])jalan(()=>{src.setSelectionRange(a-1,a+1);document.execCommand('delete')});
+    return}
+  if(c.length!==1)return;
+  const k=konteks(baris);
+  if(a!==z){if(PASANG[c]&&c!=='<')jalan(()=>{const isi=v.slice(a,z);ins(c+isi+PASANG[c]);src.setSelectionRange(a+1,a+1+isi.length)});return}
+  // Spasi di dalam kurung kosong jadi ( | ), gaya ABAP
+  if(c===' '&&k!=='"'&&'([{'.includes(kiri)&&kiri&&PASANG[kiri]===kanan)return jalan(()=>{ins('  ');src.setSelectionRange(a+1,a+1)});
+  // Mengetik penutup yang sudah ada: lompati saja
+  const teks=c==="'"||c==='`'||c==='|';
+  if(teks?k===c&&kanan===c:')]}>'.includes(c)&&k!=='"'){const m=teks?[c]:sisa.match(new RegExp('^ *\\'+c));
+    if(m&&(c!=='>'||kanan==='>'))return jalan(()=>{let x=a,y=a+m[0].length-1;if(kiri===' '&&y>x){src.setSelectionRange(x,y);document.execCommand('delete');y=x}src.setSelectionRange(y+1,y+1);letakKursor()})}
+  if(!PASANG[c]||k==='"'||(k&&!(k==='|'&&c==='{')))return;
+  if(c==='<'&&!/field-symbols?(\(|:)?\s*$/i.test(baris))return;
+  if(kanan&&!/[\s)\]}.,:|>]/.test(kanan))return;
+  if(teks&&/\w/.test(kiri))return;
+  jalan(()=>{ins(c+PASANG[c]);src.setSelectionRange(a+1,a+1)})});
 src.addEventListener('input',()=>{draw();ikut();DR.put(cur.id,src.value)});
 function setCode(s){src.value=s;draw();$('#ed').scrollTop=0}
 
