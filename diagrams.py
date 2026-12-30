@@ -72,8 +72,8 @@ D['luw'] = alur([
 
 D['rekon'] = alur([
     S('Baris vendor', 'Invoice diposting dengan baris <code>ACCOUNTPAYABLE</code> untuk vendor 100045.'),
-    S('Sub-ledger vendor', 'Saldo tercatat per vendor. Di sinilah kamu melihat hutang ke vendor 100045.'),
-    S('Akun rekonsiliasi', 'GL 211000 Hutang vendor terisi otomatis dengan total semua vendor.', nada='kunci',
+    S('Sub-ledger vendor', 'Saldo tercatat per vendor. Di sinilah kamu melihat utang ke vendor 100045.'),
+    S('Akun rekonsiliasi', 'GL 211000 Utang vendor terisi otomatis dengan total semua vendor.', nada='kunci',
       cabang=[('Ditolak:', 'posting langsung ke 211000 lewat baris GL.', 'gagal')]),
 ], 'Sub-ledger dan GL selalu cocok karena GL diisi otomatis dari baris vendor atau customer.', 'h', 'Alur akun rekonsiliasi')
 

@@ -27,7 +27,7 @@ Di Spring Boot, source code ada di Git, di-build jadi JAR, lalu di-deploy. Di AB
 
 ## Modul bisnis
 
-- **FI** (Financial Accounting): jurnal, GL, hutang, piutang. Fokus kita di bagian Finance.
+- **FI** (Financial Accounting): jurnal, GL, utang, piutang. Fokus kita di bagian Finance.
 - **CO** (Controlling): cost center, profit center.
 - **MM** (Materials Management): pembelian dan stok.
 - **SD** (Sales & Distribution): penjualan.

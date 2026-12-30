@@ -1,0 +1,410 @@
+{
+ "alpha": [
+  [
+   "rv_akun = condense",
+   "Trim leading and trailing spaces from the input"
+  ],
+  [
+   "IF rv_akun IS INITIAL",
+   "Empty input stays empty, not 0000000000"
+  ],
+  [
+   "rv_akun = |{ rv_akun ALPHA",
+   "Pad with leading zeros to 10 digits (SAP internal format)"
+  ]
+ ],
+ "rupiah": [
+  [
+   "CLEAR: ev_nilai",
+   "Clear the outputs first"
+  ],
+  [
+   "REPLACE ALL OCCURRENCES OF `.`",
+   "Remove thousands dots first, then turn the comma into a decimal point"
+  ],
+  [
+   "IF lv_teks IS INITIAL",
+   "Empty text is not a number"
+  ],
+  [
+   "TRY.",
+   "Converting text to a number can fail, so catch it"
+  ]
+ ],
+ "cicilan": [
+  [
+   "lv_normal = iv_pokok DIV",
+   "DIV divides to a whole number; the remainder goes into the last instalment"
+  ],
+  [
+   "IF sy-index = iv_tenor",
+   "Last instalment = principal minus all previous instalments"
+  ]
+ ],
+ "salinan": [
+  [
+   "LOOP AT ct_loan ASSIGNING",
+   "ASSIGNING points to the original row. INTO only makes a copy"
+  ],
+  [
+   "<ls_loan>-bunga =",
+   "This change is saved in the table right away"
+  ]
+ ],
+ "cabang": [
+  [
+   "SELECT FROM zloan_hdr",
+   "The database does the aggregation, not a LOOP"
+  ],
+  [
+   "WHERE h~status",
+   "Only active loans and unpaid instalments"
+  ],
+  [
+   "GROUP BY h~branch",
+   "One row per branch, sorted"
+  ]
+ ],
+ "rute": [
+  [
+   "DATA(lv_kota)",
+   "Data is stored in capitals, so normalise the input first"
+  ],
+  [
+   "ORDER BY deptime",
+   "Without ORDER BY the result order is not guaranteed"
+  ]
+ ],
+ "driver": [
+  [
+   "IF it_loan IS INITIAL",
+   "FOR ALL ENTRIES with an empty table reads ALL rows"
+  ]
+ ],
+ "okupansi": [
+  [
+   "SELECT carrid, connid, fldate",
+   "Add up the seats of all three classes: economy, business, first"
+  ],
+  [
+   "SORT rt_hasil",
+   "Fullest on top, then the earliest date"
+  ]
+ ],
+ "omzet": [
+  [
+   "LEFT OUTER JOIN sbook",
+   "LEFT JOIN: airlines without bookings still appear"
+  ],
+  [
+   "ON b~carrid",
+   "The cancelled filter goes in ON. In WHERE, a LEFT JOIN becomes INNER"
+  ],
+  [
+   "FIELDS c~carrid",
+   "Sum in the airline's local currency, never mixed"
+  ]
+ ],
+ "nplus": [
+  [
+   "SELECT loan_id, SUM",
+   "One query for all loans, outside the LOOP"
+  ],
+  [
+   "READ TABLE lt_total",
+   "Inside the LOOP just read from memory"
+  ],
+  [
+   "IF sy-subrc <> 0.",
+   "Not found: clear it so the old value does not carry over"
+  ]
+ ],
+ "umur": [
+  [
+   "rt_umur = VALUE",
+   "Prepare the three age buckets first"
+  ],
+  [
+   "lv_hari = iv_acuan",
+   "Subtracting two dates gives the number of days"
+  ],
+  [
+   "IF lv_hari <= 0",
+   "Items not yet due are not counted"
+  ],
+  [
+   "DATA(lv_label)",
+   "COND picks the bucket, like a nested ternary"
+  ],
+  [
+   "READ TABLE rt_umur",
+   "Add the amount to its bucket"
+  ]
+ ],
+ "alokasi": [
+  [
+   "SORT ct_angsur",
+   "The oldest instalment is paid first"
+  ],
+  [
+   "IF lv_sisa >=",
+   "Pay in full if there is enough, otherwise partially"
+  ],
+  [
+   "lv_sisa = lv_sisa -",
+   "Subtract the money already used"
+  ],
+  [
+   "ev_lebih =",
+   "Remaining money is returned as excess"
+  ]
+ ],
+ "balance": [
+  [
+   "LOOP AT it_baris INTO",
+   "GROUP BY groups the lines per journal"
+  ],
+  [
+   "CLEAR lv_total",
+   "Reset the total for each journal"
+  ],
+  [
+   "IF lv_total <> 0",
+   "Debit and credit must add up to zero"
+  ],
+  [
+   "rv_daftar =",
+   "Join the problem IDs, comma-separated"
+  ]
+ ],
+ "status": [
+  [
+   "CASE |{ status }",
+   "Join the old and new status into two letters"
+  ],
+  [
+   "WHEN `PA`",
+   "Only these two transitions are allowed"
+  ],
+  [
+   "RAISE EXCEPTION",
+   "Anything else is rejected with an exception"
+  ]
+ ],
+ "csv": [
+  [
+   "CLEAR: et_baris",
+   "Clear the outputs"
+  ],
+  [
+   "OPEN DATASET",
+   "Open the file on the server (AL11). On failure, exit immediately"
+  ],
+  [
+   "IF lv_nomor = 1",
+   "Skip the header and empty lines"
+  ],
+  [
+   "SPLIT lv_teks",
+   "Split one CSV line into columns"
+  ],
+  [
+   "ls_baris-akun   = |",
+   "Pad the account with leading zeros"
+  ],
+  [
+   "CATCH cx_sy",
+   "Record the number of a broken line, keep processing the file"
+  ],
+  [
+   "CLOSE DATASET",
+   "Always close the file"
+  ]
+ ],
+ "tulis": [
+  [
+   "OPEN DATASET",
+   "FOR OUTPUT overwrites the old file"
+  ],
+  [
+   "TRANSFER |D",
+   "D line = detail. \\| writes a literal | character"
+  ],
+  [
+   "TRANSFER |T",
+   "T line = control: line count and total for the bank to check"
+  ]
+ ],
+ "return": [
+  [
+   "LOOP AT it_return",
+   "Take only error (E) and abort (A) messages"
+  ],
+  [
+   "IF ls-id = 'RW'",
+   "RW 609 is just the wrapper message \"Error in document\""
+  ],
+  [
+   "APPEND |{",
+   "Include the message ID and number so it can be searched"
+  ],
+  [
+   "rv_teks =",
+   "Join everything into one text"
+  ]
+ ],
+ "posting": [
+  [
+   "DATA(lt_gl)",
+   "Account lines. itemno_acc links them to the amounts"
+  ],
+  [
+   "DATA(lt_cur)",
+   "Debit positive, credit negative, the total must be zero"
+  ],
+  [
+   "IF line_exists",
+   "There is an error: cancel everything"
+  ],
+  [
+   "CALL FUNCTION 'BAPI_TRANSACTION_COMMIT'",
+   "The BAPI does not commit on its own, you must call this"
+  ],
+  [
+   "rv_belnr =",
+   "The first 10 characters of the key are the document number"
+  ]
+ ],
+ "dobel": [
+  [
+   "SELECT SINGLE",
+   "First check whether this ID already succeeded"
+  ],
+  [
+   "IF sy-subrc = 0.",
+   "Already there: return the old number, do not post again"
+  ],
+  [
+   "CLEAR ls_log",
+   "Prepare the log record for this request"
+  ],
+  [
+   "IF rv_belnr IS INITIAL",
+   "Failed: rollback and mark E"
+  ],
+  [
+   "MODIFY zfi_post_log",
+   "The log is saved together with the COMMIT below"
+  ]
+ ],
+ "rekon": [
+  [
+   "TYPES: BEGIN OF ty_log",
+   "Fetch only the columns you need"
+  ],
+  [
+   "SELECT external_id",
+   "Read both sides just once, outside any LOOP"
+  ],
+  [
+   "LOOP AT lt_log",
+   "In the log but no journal: MISSING"
+  ],
+  [
+   "LOOP AT lt_dok",
+   "A journal without a log: ORPHAN"
+  ]
+ ],
+ "import": [
+  [
+   "PRIVATE SECTION",
+   "Split into two helper methods: read and post"
+  ],
+  [
+   "DATA(lt_baris) = baca",
+   "1. Read the whole file"
+  ],
+  [
+   "LOOP AT lt_baris INTO",
+   "2. Group by journal ID"
+  ],
+  [
+   "IF posting(",
+   "3. One journal, one posting. A failure does not stop the others"
+  ],
+  [
+   "READ DATASET iv_path INTO lv_teks.       \"",
+   "Read the header and ignore it"
+  ],
+  [
+   "CATCH cx_sy",
+   "Flag broken lines, do not drop them"
+  ],
+  [
+   "IF line_exists( it_baris",
+   "One broken line cancels the whole journal"
+  ],
+  [
+   "CALL FUNCTION 'BAPI_ACC",
+   "Send the document to the BAPI"
+  ],
+  [
+   "IF line_exists( lt_ret",
+   "Error: rollback. Success: commit"
+  ]
+ ],
+ "rata": [
+  [
+   "CONSTANTS batas",
+   "The number 30 gets a name"
+  ],
+  [
+   "IF status <> 'A'",
+   "Guard clause: exit early, no nested IF needed"
+  ],
+  [
+   "DATA(persen)",
+   "COND replaces IF for choosing a value"
+  ]
+ ],
+ "ajaib": [
+  [
+   "CONSTANTS status_aktif",
+   "Magic numbers and letters get names"
+  ],
+  [
+   "DATA(sisa_hari)",
+   "Inline declaration, immediately meaningful"
+  ],
+  [
+   "result = xsdbool",
+   "xsdbool turns a condition into abap_true or abap_false"
+  ]
+ ],
+ "raksasa": [
+  [
+   "CLASS lcx_invalid DEFINITION",
+   "Our own exception for all validation failures"
+  ],
+  [
+   "PRIVATE SECTION",
+   "Each job becomes one small method"
+  ],
+  [
+   "TRY.",
+   "The main method just tells the flow"
+  ],
+  [
+   "METHOD validasi",
+   "All input checks are collected here"
+  ],
+  [
+   "METHOD total.",
+   "Only calculates the total"
+  ],
+  [
+   "METHOD label_status",
+   "Only determines the label"
+  ]
+ ]
+}

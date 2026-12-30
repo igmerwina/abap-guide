@@ -64,7 +64,7 @@ Ambil kebutuhan "rekap angsuran jatuh tempo per cabang". Tulis TS singkat memaka
 Contoh: ID `LN-R-001`. Objek: CDS `ZI_DueInstallment`, class `ZCL_DUE_REPORT`, report `ZLN_DUE_REPORT`, T-code `ZLNDUE`. Sumber: `ZLOAN_HDR` join `ZLOAN_ITM` lewat `LOAN_ID`. Filter: tanggal jatuh tempo dan cabang. Otorisasi per cabang. Data kosong menampilkan pesan, bukan dump. Test: cabang tanpa data, 100 ribu baris, user tanpa otorisasi.
 ::end
 
-::quiz Saldo hutang dari sistem lama dipindahkan sekali saat go-live. Itu objek jenis apa?
+::quiz Saldo utang dari sistem lama dipindahkan sekali saat go-live. Itu objek jenis apa?
 - Interface
 + Conversion
 - Report

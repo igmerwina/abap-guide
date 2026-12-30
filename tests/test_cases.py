@@ -2,6 +2,8 @@
 from eng import *
 import re,sys
 p,b,g=session();d=json.load(open(ROOT+'/playground/cases.json'))
+if '--en' in sys.argv:
+    sys.path.insert(0,ROOT);from i18n.cases_en import terjemah;terjemah(d)
 bad=0
 def brk(rs,s):
     s=re.sub(r'^\*.*$|"[^\n]*$','',s,flags=re.M);o=[]

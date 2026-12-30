@@ -17,7 +17,7 @@ Contoh: perusahaan mencairkan pinjaman Rp10.000.000 ke nasabah lewat bank, denga
 |---|---|---|
 | Aset | Debit | Kas, bank, piutang |
 | Beban | Debit | Gaji, sewa |
-| Kewajiban | Kredit | Hutang |
+| Kewajiban | Kredit | Utang |
 | Modal | Kredit | Modal disetor |
 | Pendapatan | Kredit | Bunga, admin |
 
@@ -74,7 +74,7 @@ Selalu filter `Ledger`. Tanpa itu, kalau perusahaan punya lebih dari satu ledger
 
 ## Akun rekonsiliasi dan sub-ledger
 
-Hutang dan piutang dicatat per vendor/customer di **sub-ledger**, otomatis masuk ke **reconciliation account** di GL. Kamu **tidak bisa** posting langsung ke akun rekonsiliasi lewat baris GL. Pakai baris vendor atau customer.
+Utang dan piutang dicatat per vendor/customer di **sub-ledger**, otomatis masuk ke **reconciliation account** di GL. Kamu **tidak bisa** posting langsung ke akun rekonsiliasi lewat baris GL. Pakai baris vendor atau customer.
 
 {{D:rekon}}
 
@@ -114,7 +114,7 @@ Debit Bank 1.200.000. Kredit Piutang pinjaman 1.000.000. Kredit Pendapatan bunga
 ::end
 
 @@ glbapi | Finance dan GL | GL posting dengan BAPI | 20 | Klasik
-`BAPI_ACC_DOCUMENT_POST` adalah BAPI posting paling umum di proyek SAP. Dengan satu fungsi kamu bisa posting GL, hutang, piutang, dan pajak.
+`BAPI_ACC_DOCUMENT_POST` adalah BAPI posting paling umum di proyek SAP. Dengan satu fungsi kamu bisa posting GL, utang, piutang, dan pajak.
 
 ## Coba dulu logikanya
 
